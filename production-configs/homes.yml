@@ -1,0 +1,173 @@
+# ============================================================
+# SHOTZOKCORE - HOMES
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Sound volume is 0.0-10.0 and pitch 0.0-2.0.
+# Disable one sound event with enabled: false.
+# Lore "" is omitted, " " is a visible blank separator, and [] is no lore.
+# Reload with /home reload.
+# OWNER-MANAGED paths stay removed: limits.permission-limits, teleport.cooldown-permissions, fallback-gui.home-slots, and messages.help.
+
+# ------------------------------------------------------------
+# LIMITS
+# ------------------------------------------------------------
+# Rank limit example: permission: shotzokhomes.limit.vip with homes: 6.
+limits:
+  default: 3
+  permission-limits:
+    - permission: shotzokhomes.limit.9
+      homes: 9
+
+# ------------------------------------------------------------
+# CLIENT SUPPORT
+# ------------------------------------------------------------
+client-support:
+  dialogs:
+    enabled: true
+    minimum-protocol: 771
+
+# ------------------------------------------------------------
+# TELEPORT
+# ------------------------------------------------------------
+teleport:
+  warmup-seconds: 5
+  bypass-warmup-permission: shotzokhomes.teleport.instant
+  cooldown-seconds: 30
+  cooldown-permissions:
+    - permission: shotzokhomes.cooldown.fast
+      seconds: 5
+  sounds:
+    countdown:
+      enabled: true
+      sound: BLOCK_NOTE_BLOCK_HAT
+      volume: 0.9
+      pitch: 1.2
+    success:
+      enabled: true
+      sound: ENTITY_ENDERMAN_TELEPORT
+      volume: 0.9
+      pitch: 1.1
+    cancel:
+      enabled: true
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.8
+      pitch: 1.1
+
+# ------------------------------------------------------------
+# DIALOGS
+# ------------------------------------------------------------
+dialog:
+  title: "&fʜᴏᴍᴇꜱ"
+  admin-title: "&f%player%'s Homes"
+  home-title: "&f%home%"
+  rename-title: "&6Rename %home%"
+  delete-title: "&cDelete %home%"
+  button-width: 120
+  columns: 3
+  existing-home-label: "%home%"
+  empty-home-label: "&7Create New"
+  rename-input-label: "Home name"
+  delete-body:
+    - "&cDelete \"%home%\"?"
+    - "&7This cannot be undone"
+  buttons:
+    teleport: "Teleport"
+    rename: "Rename"
+    delete: "&cDelete"
+    back: "Back"
+    save: "Save"
+    confirm-delete: "&cDelete"
+    cancel: "Cancel"
+
+# ------------------------------------------------------------
+# FALLBACK GUI
+# ------------------------------------------------------------
+# GUI slots are zero-based inventory indexes; they are not world coordinates.
+fallback-gui:
+  title: "&fʜᴏᴍᴇꜱ"
+  home-title: "&f%home%"
+  delete-title: "&cDelete %home%"
+  size: 27
+  home-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+  detail:
+    teleport-slot: 10
+    rename-slot: 12
+    delete-slot: 14
+    back-slot: 22
+  delete:
+    confirm-slot: 11
+    cancel-slot: 15
+  home-material: LIGHT_BLUE_BED
+  new-home-material: WHITE_BED
+  teleport-material: ENDER_PEARL
+  rename-material: NAME_TAG
+  delete-material: BARRIER
+  back-material: ARROW
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  rename-lore:
+    - "&7Use &6/home rename %slot% <name>"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command"
+  reloaded: "&aHomes config reloaded"
+  invalid-slot: "&cThat home slot is not available"
+  home-created: "&aCreated home"
+  home-missing: "&cThat home is not set"
+  home-renamed: ""
+  home-deleted: "&aDeleted %home%"
+  admin-player-not-found: "&cThat player could not be found in the server cache"
+  admin-no-homes: "&c%player% has no homes set"
+  admin-teleported: "&aTeleported to &e%player%'s home"
+  teleport-starting: "&fTeleporting in &#00ACFF%seconds%s"
+  teleport-countdown: "&fTeleporting in &#00ACFF%seconds%s"
+  teleport-cancelled: "&cTeleport cancelled because you moved"
+  teleport-cooldown: "&cWait %seconds%s before teleporting again"
+  teleport-already-pending: "&cYou are already teleporting"
+  teleporting: ""
+  missing-world: "&cThe world for that home is not loaded"
+  invalid-name: "&cPlease enter a home name from 1 to %max% characters"
+  rename-help: "&fUse /home rename %slot% <name>"
+  help:
+    - "&9Homes Commands"
+    - "&f/home &7- Open the homes menu"
+    - "&f/home set <slot> &7- Set a home at your location"
+    - "&f/home tp <slot|name> &7- Teleport to a home"
+    - "&f/home rename <slot> <name> &7- Rename a home"
+    - "&f/home delete <slot> &7- Delete a home"
+  teleport-failed: "&cTeleport failed or was blocked. You were not charged a cooldown."
+
+# ------------------------------------------------------------
+# LOCKED HOMES
+# ------------------------------------------------------------
+locked-homes:
+  enabled: true
+  display-slots: 5
+  store-link: https://store.shotsurvival.net
+  chat-message: "&7Unlock more homes with &#0077FFSurvival+ rank &7{storelink}"
+  actionbar: "&aLink sent in chat"
+  dialog-label: "&cLOCKED"
+  sound:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.1
+  item:
+    material: RED_BED
+    name: "&cLOCKED"
+    lore:
+    - "&7Unlock more homes with &#0077FFSurvival+ &7rank"
+    - "&6Click to access store"

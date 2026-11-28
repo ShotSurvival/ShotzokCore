@@ -1,0 +1,239 @@
+# ============================================================
+# SHOTZOKCORE - WORTH
+# ============================================================
+# Formatting uses ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and are never relocated automatically.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /worth reload; owner-managed aliases and presentation stay removed when deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 2
+enabled: true
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permission: "shotzokcore.worth.use"
+
+# ------------------------------------------------------------
+# SEARCH
+# ------------------------------------------------------------
+search:
+  maximum-query-length: 64
+  aliases:
+    pearl: "ENDER_PEARL"
+    pearls: "ENDER_PEARL"
+    epearl: "ENDER_PEARL"
+    epearls: "ENDER_PEARL"
+    gap: "GOLDEN_APPLE"
+    gaps: "GOLDEN_APPLE"
+    gapple: "GOLDEN_APPLE"
+    gapples: "GOLDEN_APPLE"
+    egap: "ENCHANTED_GOLDEN_APPLE"
+    egaps: "ENCHANTED_GOLDEN_APPLE"
+    egapple: "ENCHANTED_GOLDEN_APPLE"
+    egapples: "ENCHANTED_GOLDEN_APPLE"
+    godapple: "ENCHANTED_GOLDEN_APPLE"
+    godapples: "ENCHANTED_GOLDEN_APPLE"
+    obby: "OBSIDIAN"
+    echest: "ENDER_CHEST"
+    echests: "ENDER_CHEST"
+    enderchest: "ENDER_CHEST"
+    enderchests: "ENDER_CHEST"
+    rocket: "FIREWORK_ROCKET"
+    rockets: "FIREWORK_ROCKET"
+    firework: "FIREWORK_ROCKET"
+    fireworks: "FIREWORK_ROCKET"
+    totem: "TOTEM_OF_UNDYING"
+    totems: "TOTEM_OF_UNDYING"
+    crystal: "END_CRYSTAL"
+    crystals: "END_CRYSTAL"
+    xp: "EXPERIENCE_BOTTLE"
+    xpbottle: "EXPERIENCE_BOTTLE"
+    xpbottles: "EXPERIENCE_BOTTLE"
+    xp_bottle: "EXPERIENCE_BOTTLE"
+    xp_bottles: "EXPERIENCE_BOTTLE"
+    netherstar: "NETHER_STAR"
+    netherstars: "NETHER_STAR"
+    dia: "DIAMOND"
+    dias: "DIAMOND"
+    emeralds: "EMERALD"
+    redstone: "REDSTONE"
+    gunpowder: "GUNPOWDER"
+    cane: "SUGAR_CANE"
+    sugarcane: "SUGAR_CANE"
+    pickles: "SEA_PICKLE"
+    pickle: "SEA_PICKLE"
+    bamboo: "BAMBOO"
+    spawner: "SPAWNER"
+    elytra: "ELYTRA"
+    wings: "ELYTRA"
+
+# ------------------------------------------------------------
+# GUI AND SEARCH INPUT
+# ------------------------------------------------------------
+gui:
+  title: "&8ɪᴛᴇᴍ ᴘʀɪᴄᴇꜱ [%page%/%pages%]"
+  search-none: "None"
+  price-lore: "&#80FF00%price%"
+  slots:
+    search: 46
+    filter: 47
+    previous: 48
+    refresh: 49
+    next: 50
+    sort: 51
+  items:
+    filler:
+      enabled: false
+      material: BLACK_STAINED_GLASS_PANE
+      name: "&0."
+      lore: []
+    search:
+      material: OAK_SIGN
+      name: "&fSearch"
+      lore:
+        - "&7Search: %query%"
+        - "%query-clear%&#FFF000Right-click to clear"
+    filter:
+      material: HOPPER
+      name: "&fFilter"
+      lore:
+        - "%all% &7All"
+        - "%blocks% &7Blocks"
+        - "%tools% &7Tools"
+        - "%food% &7Food"
+        - "%combat% &7Combat"
+        - "%potions% &7Potions"
+        - "%books% &7Books"
+        - "%ingredients% &7Ingredients"
+        - "%utilities% &7Utilities"
+    previous:
+      material: ARROW
+      name: "&fPrevious Page"
+      lore: []
+    refresh:
+      material: HEAVY_CORE
+      name: "&fRefresh"
+      lore: []
+    next:
+      material: ARROW
+      name: "&fNext Page"
+      lore: []
+    sort:
+      material: HOPPER
+      name: "&fSort"
+      lore:
+        - "%highest% &7Highest Price"
+        - "%lowest% &7Lowest Price"
+        - "%name% &7By Name"
+search-input:
+  modern-java: DIALOG
+  bedrock: FORM
+  legacy-java: SIGN
+  fallback: ANVIL
+  timeout-seconds: 60
+  dialog:
+    title: "&fꜱᴇᴀʀᴄʜ"
+    label: "Search"
+    placeholder: "diamond, pearls, golden apple"
+    cancel: "&cCancel"
+    search: "&aSearch"
+    width: 300
+  bedrock-form:
+    title: "Search Item Prices"
+    label: "Search"
+    placeholder: "diamond, pearls, golden apple"
+  sign:
+    prompt: "Enter search"
+    default-line: ""
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  player-only:
+    text: "&cThis command is player-only."
+    delivery: CHAT
+  no-permission:
+    text: "&cYou do not have permission to view item prices."
+    delivery: CHAT
+  unavailable:
+    text: "&cItem prices are temporarily unavailable."
+    delivery: ACTION_BAR
+  no-match:
+    text: "&cNo items found"
+    delivery: ACTION_BAR
+  price:
+    text: "&f%item%: &#80FF00%price%"
+    delivery: ACTION_BAR
+  invalid-search:
+    text: "&cThat search is invalid or too long."
+    delivery: ACTION_BAR
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: false
+    sound: BLOCK_CHEST_OPEN
+    volume: 0.7
+    pitch: 1.0
+  navigate:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.0
+  # These controls used navigate before they received independent cues. Each
+  # falls back to navigate when absent, so older live files keep working.
+  page-next:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.2
+  page-previous:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 0.8
+  filter:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 1.1
+  sort:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 1.3
+  refresh:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.4
+  back:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 0.7
+  search:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.65
+    pitch: 1.3
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 1.0
+    pitch: 1.0
+  failure:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.7
+    pitch: 1.0

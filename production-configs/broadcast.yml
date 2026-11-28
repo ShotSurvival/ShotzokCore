@@ -1,0 +1,97 @@
+# ============================================================
+# SHOTZOKCORE - BROADCAST
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Player input and placeholders remain literal unless explicitly configured.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /broadcast reload.
+# OWNER-MANAGED presets stay removed when an owner deletes them.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+audit:
+  enabled: true
+
+# ------------------------------------------------------------
+# GUI AND PRESETS
+# ------------------------------------------------------------
+menu:
+  title: "&8ʙʀᴏᴀᴅᴄᴀꜱᴛ"
+  size: 27
+  custom:
+    enabled: true
+    slot: 10
+    material: WRITABLE_BOOK
+    name: "&fCustom Broadcast"
+    lore: []
+  # OWNER-MANAGED: preset order, slots, items, and messages remain owner authority.
+  # Example entry: enabled, slot, material, name, message, and lore.
+  presets:
+    restart-soon:
+      enabled: true
+      slot: 11
+      material: CLOCK
+      name: "&cQuick Restart"
+      message: "&c[QUICK-RESTART SOON] &7Please finish up and get somewhere safe. Estimated time: 1 minute"
+      lore: []
+    maintenance-soon:
+      enabled: true
+      slot: 13
+      material: REDSTONE_TORCH
+      name: "&6Maintenance"
+      message: "&6[Maintenance soon] &7The server may temporarily go offline shortly. Please join the Discord for updates"
+      lore: []
+    event-starting:
+      enabled: true
+      slot: 15
+      material: FIREWORK_ROCKET
+      name: "&aEvent Starting"
+      message: "&a[EVENT STARTING] &7Check chat and get ready.."
+      lore: []
+    stream-live:
+      enabled: true
+      slot: 16
+      material: REDSTONE_TORCH
+      name: "&cShotzok Stream"
+      message: "&#FF007A[SHOTZOK IS LIVE!] &fhttps://www.youtube.com/@shotzok/live"
+      lore: []
+  close:
+    enabled: false
+    slot: 26
+    material: BARRIER
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  usage: "&cUsage: /broadcast gui or /broadcast <message>"
+  empty-message: "&cThe broadcast message cannot be empty"
+  custom-prompt: "&eType the broadcast message in chat, or type &ccancel&e."
+  input-cancelled: "&7Broadcast cancelled"
+  reloaded: "&aBroadcast configuration reloaded"
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.6
+    pitch: 1.0
+  confirm:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.2

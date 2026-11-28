@@ -1,0 +1,53 @@
+# ============================================================
+# SHOTZOKCORE - STARTUP BANNER
+# ============================================================
+# Printed once after authoritative Money storage and routing checks succeed.
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# %version% and %boot_ms% are inserted literally and safely.
+# Startup-only: changes require a full restart.
+# Existing owner lines are never cosmetically merged or rewritten.
+# OWNER-MANAGED enabled state and banner lines stay removed when deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+
+# ------------------------------------------------------------
+# OWNER-MANAGED BANNER
+# ------------------------------------------------------------
+# Keep the |- block indentation and visible spaces; each logical line is emitted once.
+# Example block: lines: |- followed by indented, color-formatted console lines.
+lines: |-
+
+  &b  ____  _           _             _     _____
+  &b / ___|| |__   ___ | |_ _______  | | __/ ____|___  _ __ ___
+  &b \___ \| '_ \ / _ \| __|_  / _ \ | |/ / |   / _ \| '__/ _ \
+  &b  ___) | | | | (_) | |_ / / (_) ||   <| |__| (_) | | |  __/
+  &b |____/|_| |_|\___/ \__/___\___/ |_|\_\\_____\___/|_|  \___|
+
+  &f                    SHOTZOK CORE
+  &7              ShotSurvival Runtime Engine
+  &7                     Version &f%version%
+
+  &8  ┌──────────────────────────────────────────────────────────┐
+  &8  │ &fBOOT SEQUENCE                                            &8│
+  &8  ├──────────────────────────────────────────────────────────┤
+  &8  │ &b CORE       &7Runtime services initialized                 &8│
+  &8  │ &b DATA       &7Persistent stores verified                  &8│
+  &8  │ &b ECONOMY    &7Transaction ledger verified                 &8│
+  &8  │ &b COMMANDS   &7Command network registered                   &8│
+  &8  │ &b EVENTS     &7Listener pipeline armed                      &8│
+  &8  │ &b LINKS      &7External integrations synchronized           &8│
+  &8  └──────────────────────────────────────────────────────────┘
+
+  &7  Runtime integrity ............................... &aVERIFIED
+  &7  Data consistency ................................ &aVERIFIED
+  &7  Economy state ................................... &aBALANCED
+
+  &8  ────────────────────────────────────────────────────────────
+  &b  SHOTZOK CORE &8// &aONLINE
+  &7  ShotSurvival is now under core control.
+  &7  Boot completed in &f%boot_ms%ms
+  &8  ────────────────────────────────────────────────────────────
+  &7 Made by Noah

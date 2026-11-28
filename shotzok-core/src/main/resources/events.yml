@@ -1,0 +1,717 @@
+# ============================================================
+# SHOTZOKCORE - EVENTS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Sound volume is 0.0-10.0 and pitch 0.0-2.0.
+# Disable one sound event with enabled: false.
+# Lore "" is omitted, " " is a visible blank separator, and [] is no lore.
+# Reload with /event admin reload.
+# OWNER-MANAGED paths stay removed: phases, join.countdown-broadcast-seconds,
+# pre-game.allowed-commands, live.countdown-sound-seconds, live.allowed-commands,
+# text, disconnect-policies, validation-labels, defaults.winner-commands,
+# world-themes, messages, menus, and sounds.
+
+config-version: 4
+
+# ------------------------------------------------------------
+# LIMITS
+# ------------------------------------------------------------
+limits:
+  maximum-name-length: 40
+
+# ------------------------------------------------------------
+# PHASE PRESENTATION
+# ------------------------------------------------------------
+phases:
+  preparing: "&ePreparing"
+  joining: "&aJoining"
+  ready: "&6Ready"
+  live: "&cLive"
+  finishing: "&eFinishing"
+
+# ------------------------------------------------------------
+# WORLD GENERATION
+# ------------------------------------------------------------
+world-generation:
+  preload-chunk-radius: 2
+  time: 6000
+  border-warning-distance: 10
+
+# ------------------------------------------------------------
+# JOIN PHASE
+# ------------------------------------------------------------
+# The announced join countdown transitions into READY and then the actual LIVE fight.
+join:
+  countdown-broadcast-seconds: [120, 60, 30, 10, 5, 4, 3, 2, 1]
+
+# ------------------------------------------------------------
+# PRE-GAME
+# ------------------------------------------------------------
+pre-game:
+  allowed-commands:
+    - "event"
+
+# ------------------------------------------------------------
+# LIVE PHASE
+# ------------------------------------------------------------
+live:
+  countdown-seconds: 10
+  countdown-sound-seconds: [10, 5, 4, 3, 2, 1]
+  smooth-border: true
+  border-damage-per-block: 0.2
+  border-safe-zone: 5.0
+  allowed-commands:
+    - "event"
+
+# ------------------------------------------------------------
+# KILLS, ARENA CONTROLS, AND VICTORY
+# ------------------------------------------------------------
+# Kill credit includes direct hits, projectiles, TNT, crystals and the player detonating a charged anchor.
+# A recent attacker may receive credit for a subsequent environmental death; self-kills never count.
+# The kills label is appended to an older live-actionbar unless it already contains %kills%.
+combat:
+  kill-credit-seconds: 60
+  kills-actionbar: "&eKills: &f%kills%"
+
+# /event admin border <radius> [seconds], or border shrink <blocks> [seconds].
+# /event admin floor <layers|bedrock> removes arena ground gradually, preserving bedrock.
+# Newly generated or reloaded chunks also respect the lowered floor. Never edits survival worlds.
+ground-removal:
+  blocks-per-tick: 2048
+
+# Winners and eliminated spectators stay in the arena during this celebration.
+# Event rewards run only after the saved survival inventory has been restored and verified.
+celebration:
+  duration-seconds: 10
+  title: "&6&lVICTORY ROYALE"
+  subtitle: "&f%winners% won %event%!"
+  actionbar: "&6&lVictory Royale! &8| &eKills: &f%kills%"
+  fireworks:
+    enabled: true
+    color: 16755200 # RGB 0xFFAA00; fireworks cause no damage.
+
+# ------------------------------------------------------------
+# STATUS TEXT
+# ------------------------------------------------------------
+text:
+  cancel-word: "cancel"
+  copy-prefix: "Copy of "
+  random: "&aRandom"
+  not-selected: "&cNot selected"
+  enabled: "&aEnabled"
+  disabled: "&cDisabled"
+  valid: "&aReady to save"
+  invalid: "&cMissing or invalid settings"
+  click-select: "&eClick to select."
+
+# ------------------------------------------------------------
+# DISCONNECT POLICIES
+# ------------------------------------------------------------
+disconnect-policies:
+  eliminate: "&cDirect elimination"
+  grace: "&eReconnect grace"
+
+# ------------------------------------------------------------
+# VALIDATION LABELS
+# ------------------------------------------------------------
+validation-labels:
+  name: "name"
+  theme: "world theme"
+  kit: "kit"
+  radius: "border radii"
+  shrink: "border shrink"
+  players: "player limits"
+  winners: "winner limit"
+  join-time: "join time"
+  disconnect: "disconnect grace"
+
+# ------------------------------------------------------------
+# EVENT DEFAULTS
+# ------------------------------------------------------------
+defaults:
+  name: "New Event"
+  theme: "plains"
+  border:
+    start-radius: 500
+    minimum-radius: 25
+    shrink-delay-seconds: 120
+    shrink-blocks: 25
+    shrink-interval-seconds: 30
+  players:
+    minimum: 2
+    maximum: 50
+    maximum-winners: 1
+  join-seconds: 300
+  disconnect-policy: "ELIMINATE"
+  disconnect-grace-seconds: 60
+  rules:
+    allow-ender-pearls: false
+    allow-block-break: true
+    allow-block-place: true
+  winner-commands: []
+
+# These are thick flat arena definitions, not vanilla three-layer superflat.
+# This entire section is owner-managed: removed themes are not restored on reload.
+
+# ------------------------------------------------------------
+# OWNER-MANAGED WORLD THEMES
+# ------------------------------------------------------------
+# Theme example: name/material/biome/base-y plus ordered material/height layers.
+# Removed themes and layers are never restored by runtime merge.
+world-themes:
+  plains:
+    name: "&aPlains"
+    material: "GRASS_BLOCK"
+    biome: "PLAINS"
+    base-y: 0
+    lore:
+      - "&7Deep stone and dirt terrain"
+      - "&7with a grass surface."
+    layers:
+      - material: "BEDROCK"
+        height: 1
+      - material: "DEEPSLATE"
+        height: 16
+      - material: "STONE"
+        height: 43
+      - material: "DIRT"
+        height: 4
+      - material: "GRASS_BLOCK"
+        height: 1
+  desert:
+    name: "&eDesert"
+    material: "SAND"
+    biome: "DESERT"
+    base-y: 0
+    lore:
+      - "&7Deep stone and sandstone"
+      - "&7with a sand surface."
+    layers:
+      - material: "BEDROCK"
+        height: 1
+      - material: "DEEPSLATE"
+        height: 16
+      - material: "STONE"
+        height: 38
+      - material: "SANDSTONE"
+        height: 8
+      - material: "SAND"
+        height: 2
+  snow:
+    name: "&bSnow"
+    material: "SNOW_BLOCK"
+    biome: "SNOWY_PLAINS"
+    base-y: 0
+    lore:
+      - "&7Deep stone and dirt terrain"
+      - "&7with a snowy surface."
+    layers:
+      - material: "BEDROCK"
+        height: 1
+      - material: "DEEPSLATE"
+        height: 16
+      - material: "STONE"
+        height: 43
+      - material: "DIRT"
+        height: 4
+      - material: "SNOW_BLOCK"
+        height: 1
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  eliminated-spectating: "&cEliminated in place #%place% &8| &eKills: %kills% &7— spectating. Use /event leave to return."
+  kill-credited: "&aYou eliminated %player%! &eEvent kills: %kills%"
+  arena-controls-live-only: "&cArena controls require a live event."
+  border-control-usage: "&cUse /event admin border <radius> [seconds] or border shrink <blocks> [seconds]. Radius must be at least 1 and cannot increase."
+  border-controlled: "&aEvent border shrinking to radius %radius% over %seconds%s."
+  floor-control-usage: "&cUse /event admin floor <layers|bedrock>. Layers must be positive."
+  floor-no-bedrock: "&cThis event theme has no bedrock floor; ground removal was refused."
+  floor-controlled: "&aRemoving %layers% event ground layers to Y=%y%. Bedrock is preserved."
+  prefix: "&8[&eEvents&8] "
+  no-active-event: "&eThere is currently no active event."
+  usage: "&cUsage: /event [leave|spectate|status] or /event admin"
+  admin-usage: "&cUsage: /event admin [create|saved|kits|tournament|stop|status|reload]"
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can open this menu."
+  reloaded: "&aEvent configuration and saved data reloaded."
+  reload-active-blocked: "&cStop the active event or tournament before reloading event data."
+  event-already-active: "&c%event% is already active."
+  world-preparing: "&ePreparing the world for &f%event%&e."
+  world-generation-failed: "&cThe event world could not be generated. Check the console."
+  runtime-save-failed: "&cThe event recovery state could not be saved, so that action was cancelled."
+  event-preparing: "&e%event% is still preparing. Try again shortly."
+  already-joined: "&eYou already joined &f%event%&e."
+  joining-closed: "&cJoining for %event% is closed."
+  event-full: "&c%event% is full."
+  join-failed: "&cYou could not be teleported to the event lobby."
+  joined: "&aYou joined &f%event%&a. Use &f/event leave &ato leave safely."
+  left: "&aYou left the event and returned to your previous location."
+  not-in-event: "&eYou are not participating in an event."
+  spectating: "&aYou are now spectating &f%event%&a. Use &f/event leave &ato return safely."
+  spectate-left: "&aYou stopped spectating and returned to your previous location."
+  spectate-failed: "&cYou could not be moved into spectator mode safely."
+  spectate-participant-denied: "&cLeave the event as a participant before spectating it."
+  spectate-leave-first: "&cUse &f/event leave &cto stop spectating before joining the event."
+  spectate-teleport-blocked: "&cSpectators cannot leave the event world. Use &f/event leave&c."
+  spectate-gamemode-locked: "&cUse &f/event leave &cbefore changing game mode."
+  return-failed: "&cYour return teleport failed. Try &f/event leave &cagain."
+  event-stopped-admin: "&eStopping &f%event%&e."
+  event-stop-in-progress: "&eThe active event is already stopping."
+  event-transition-busy: "&eYour event inventory is already being moved. Try again in a moment."
+  event-status: "&e%event% &8| &f%phase% &8| &f%players%&7/&f%max_players% players &8| &f%time%"
+  snapshot-missing: "&cYour saved survival inventory is missing. Contact staff before continuing."
+  join-cursor-not-empty: "&cPlace the item on your cursor back into your inventory before joining."
+  inventory-swap-failed: "&cYour event kit could not be applied. Your survival inventory was restored."
+  inventory-restore-failed: "&cYour survival inventory could not be restored. Try &f/event leave &cagain and contact staff."
+  start-teleport-failed: "&cYour event start position could not be loaded. You are being returned safely."
+  pearls-disabled: "&cEnder Pearls are disabled in this event."
+  ready-actionbar: "&eFight starts in &f%time% &8| &f%players% alive"
+  live-actionbar: "&c%players% alive &8| &eBorder: &f%border% &8| &7%time%"
+  eliminated: "&cYou were eliminated in place &f#%place%&c. Your survival inventory was restored."
+  forfeited: "&eYou left the live event in place &f#%place%&e."
+  reconnected: "&aYou reconnected to &f%event%&a."
+  winner: "&6You finished &f#%place% &6in %event%!"
+  broadcast-open: "&a%event% is open! &fUse /event to join. &7Joining closes in %time%."
+  broadcast-countdown: "&e%event% starts in &f%time%&e. &fUse /event to join."
+  broadcast-ready: "&6%event% is ready with &f%players% players&6. The fight starts in %time%."
+  broadcast-live: "&c%event% is now LIVE! &f%players% players remain."
+  broadcast-border-shrink: "&e%event% border is shrinking to &f%border% blocks&e."
+  broadcast-not-enough-players: "&c%event% was cancelled because only %players%/%minimum_players% players joined."
+  broadcast-stopped: "&e%event% was stopped by staff."
+  broadcast-generation-failed: "&c%event% was cancelled because its world could not be prepared."
+  broadcast-player-joined: "&f%players%&7/&f%max_players% players joined %event%."
+  broadcast-player-left: "&f%players%&7/&f%max_players% players remain in %event%."
+  broadcast-player-death-eliminated: "&c%player% was eliminated in &f#%place%&c. &f%players% remain."
+  broadcast-player-disconnect-eliminated: "&c%player% disconnected and was eliminated in &f#%place%&c."
+  broadcast-player-forfeit: "&e%player% left the event in &f#%place%&e."
+  broadcast-player-disconnected: "&e%player% disconnected and has &f%reconnect_time% &eto return."
+  broadcast-player-reconnected: "&a%player% reconnected to %event%."
+  broadcast-player-grace-expired: "&c%player% did not reconnect and was eliminated in &f#%place%&c."
+  broadcast-winner: "&6#%place% &f%player% &7- %event%"
+  broadcast-no-winner: "&e%event% ended without a winner."
+  broadcast-finished: "&6%event% has finished."
+  join-countdown-actionbar: "&eEvent starts in &f%time% &8| &f%players%&7/&f%max_players%"
+  join-hover: "&eClick to join the event."
+  portals-disabled: "&cPortals are disabled in event worlds."
+  beds-disabled: "&cBeds cannot set your spawn in event worlds."
+  use-event-leave: "&cUse /event leave to leave the event safely."
+  command-blocked: "&cThat command is disabled in the event lobby."
+  draft-missing: "&cYour event draft expired. Create a new one."
+  preset-not-found: "&cThat event preset no longer exists."
+  kit-not-found: "&cThat event kit no longer exists."
+  preset-invalid: "&cFix these settings before saving: &f%errors%&c."
+  preset-saved: "&aSaved event preset &f%name%&a."
+  preset-deleted: "&aDeleted event preset &f%name%&a."
+  kit-saved: "&aSaved event kit &f%name%&a."
+  kit-deleted: "&aDeleted event kit &f%name%&a."
+  kit-in-use: "&c%name% is used by a saved event and cannot be deleted."
+  kit-discarded: "&eDiscarded the unsaved kit."
+  save-failed: "&cThe data could not be saved. Check the console."
+  input-cancelled: "&eInput cancelled."
+  tournament-storage-unavailable: "&cTournament storage is unavailable. Fix the data file and restart before creating one."
+  tournament-already-active: "&cA tournament is already active at stage &f%stage%&c."
+  tournament-invalid: "&cTournament setup is invalid: &f%errors%&c."
+  tournament-save-failed: "&cTournament progress could not be saved. Check the console."
+  tournament-created: "&aCreated the tournament and started preparing stage &f%stage%&a: &f%event%&a."
+  tournament-created-paused: "&eCreated the tournament, but stage &f%stage% &ecould not start. Staff can retry it from Tournament Control."
+  tournament-already-finished: "&eThat tournament has already finished."
+  no-active-tournament: "&eThere is no active tournament."
+  tournament-preset-missing: "&cThe saved event for tournament stage &f%stage% &cno longer exists."
+  tournament-preset-invalid: "&cTournament event &f%event% &cis invalid: &f%errors%&c."
+  tournament-not-enough-eligible: "&cStage &f%stage% &cdoes not have enough eligible players to start."
+  tournament-not-eligible: "&cYou are not eligible for this tournament stage."
+  tournament-preset-in-use: "&cThat event is used by the active tournament and cannot be deleted."
+  tournament-draft-missing: "&cYour tournament draft expired. Create it again."
+  tournament-one-winner-required: "&cA tournament stage must use an event configured for exactly one winner."
+  tournament-status: "&eTournament stage &f%stage%&e/3: &f%event% &8| &f%roster% &7registered"
+  broadcast-tournament-roster-locked: "&6Tournament registration closed with &f%roster% players&6."
+  broadcast-tournament-save-failed: "&cTournament progress could not be saved. The current stage is stopping safely."
+  broadcast-tournament-stage-paused: "&eTournament stage &f%stage% &ewas stopped. Staff can retry the same stage."
+  broadcast-tournament-stage-complete: "&6Round %completed_round% is finished. Round %round% will start soon."
+  broadcast-tournament-final-point: "&6Final score: &f%finalist_one% &e%finalist_one_wins% &8- &e%finalist_two_wins% &f%finalist_two% &8(first to %final_first_to%)"
+  broadcast-tournament-final-rematch: "&eFinal match &f%final_match% &estarts automatically in a fresh arena."
+  broadcast-tournament-final-rematch-paused: "&eThe next final match is paused until both finalists are online. Staff can retry it."
+  broadcast-tournament-champion: "&6&lTOURNAMENT CHAMPION: &f%winner%"
+  broadcast-tournament-cancelled: "&cThe tournament was cancelled by staff."
+  invalid-input: "&cThat value is invalid. Try again."
+  cursor-not-empty: "&cPlace the item on your cursor down before using the kit editor."
+  prompt-preset-name: "&eEnter the event name in chat, or type &fcancel&e."
+  prompt-seed: "&eEnter a numeric seed, &frandom&e, or &fcancel&e."
+  prompt-start-radius: "&eEnter the starting border radius in blocks, or &fcancel&e."
+  prompt-minimum-radius: "&eEnter the minimum border radius in blocks, or &fcancel&e."
+  prompt-shrink-delay: "&eEnter the delay before shrinking in seconds, or &fcancel&e."
+  prompt-shrink-blocks: "&eEnter how many blocks to shrink each interval, or &fcancel&e."
+  prompt-shrink-interval: "&eEnter the shrink interval in seconds, or &fcancel&e."
+  prompt-minimum-players: "&eEnter the minimum number of players, or &fcancel&e."
+  prompt-maximum-players: "&eEnter the maximum number of players, or &fcancel&e."
+  prompt-maximum-winners: "&eEnter the maximum number of winners, or &fcancel&e."
+  prompt-join-seconds: "&eEnter how long joining stays open in seconds, or &fcancel&e."
+  prompt-disconnect-grace: "&eEnter the reconnect grace in seconds, or &fcancel&e."
+  prompt-winner-command: "&eEnter a console command using %player% and optionally %place%, or type &fcancel&e."
+  prompt-kit-name: "&eEnter the kit name in chat, or type &fcancel&e."
+
+# ------------------------------------------------------------
+# GUI ITEMS
+# ------------------------------------------------------------
+# Lore "" is omitted, " " is a visible separator, and [] means no custom lore.
+# Any GUI slots used by consumers are zero-based; world coordinates are separate fields.
+menus:
+  filler:
+    enabled: true
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: " "
+    lore: []
+  common:
+    back:
+      material: "ARROW"
+      name: "&eBack"
+      lore: []
+    close:
+      material: "BARRIER"
+      name: "&cClose"
+      lore: []
+    previous:
+      material: "ARROW"
+      name: "&ePrevious Page"
+      lore: []
+    next:
+      material: "ARROW"
+      name: "&eNext Page"
+      lore: []
+  admin:
+    title: "&8Event Admin"
+    active:
+      material: "BEACON"
+      name: "&aActive Event: &f%event%"
+      lore:
+        - "&7Phase: &f%phase%"
+        - "&7Players: &f%players%"
+        - " "
+        - "&cClick to stop."
+    create:
+      material: "LIME_DYE"
+      name: "&aCreate Event"
+      lore:
+        - "&7Build a reusable event preset."
+    saved:
+      material: "BOOK"
+      name: "&eSaved Events"
+      lore:
+        - "&7Edit and reuse saved presets."
+        - " "
+        - "&fSaved: &e%count%"
+    kits:
+      material: "CHEST"
+      name: "&bEvent Kits"
+      lore:
+        - "&7Create and edit reusable kits."
+        - " "
+        - "&fSaved: &b%count%"
+    tournament:
+      material: "NETHER_STAR"
+      name: "&dTournament"
+      lore:
+        - "&7Select three saved events"
+        - "&7and run one shared roster."
+        - " "
+        - "&eClick to manage."
+    tournament-active:
+      material: "NETHER_STAR"
+      name: "&6Active Tournament"
+      lore: ["&7Stage: &f%stage%&7/3", "&7Current: &f%event%", " ", "&eClick to manage."]
+  tournament-builder:
+    title: "&8Tournament Builder"
+    stage-1:
+      material: "END_CRYSTAL"
+      name: "&eStage %stage%"
+      lore: ["&f%event%", " ", "&eClick to select an event."]
+    stage-2:
+      material: "DIAMOND_CHESTPLATE"
+      name: "&eStage %stage%"
+      lore: ["&f%event%", " ", "&eClick to select an event."]
+    stage-3:
+      material: "MACE"
+      name: "&eStage %stage% - Final"
+      lore: ["&f%event%", " ", "&eClick to select an event."]
+    first-to:
+      slot: 20
+      material: "TARGET"
+      name: "&dFinal: First to %final_first_to%"
+      lore:
+        - "&7Each point uses a fresh event world"
+        - "&7with reset kits and the same finalists."
+        - " "
+        - "&eLeft-click: +1"
+        - "&eRight-click: -1"
+        - "&eShift-click: reset to 1"
+    start:
+      material: "LIME_CONCRETE"
+      name: "&aStart Tournament"
+      lore: ["&f%errors%", " ", "&eClick to start stage 1."]
+    start-invalid:
+      material: "RED_CONCRETE"
+      name: "&cTournament Not Ready"
+      lore: ["&c%errors%", " ", "&7Select three valid events first."]
+  tournament-presets:
+    title: "&8Select Stage %stage% Event"
+  tournament-control:
+    title: "&8Tournament Control"
+    summary:
+      material: "NETHER_STAR"
+      name: "&6Tournament Status"
+      lore:
+        - "&7Stage 1: &f%stage_one%"
+        - "&7Stage 2: &f%stage_two%"
+        - "&7Stage 3: &f%stage_three%"
+        - " "
+        - "&7Roster: &f%roster%"
+        - "&7Winner 1: &f%stage_one_winner%"
+        - "&7Winner 2: &f%stage_two_winner%"
+    start-stage:
+      material: "LIME_CONCRETE"
+      name: "&aStart Stage %stage%"
+      lore: ["&f%event%", " ", "&eClick to open this stage."]
+    running:
+      material: "CLOCK"
+      name: "&eStage %stage% Running"
+      lore: ["&f%event%", " ", "&7Finish or stop the active event first."]
+    cancel:
+      material: "RED_CONCRETE"
+      name: "&cCancel Tournament"
+      lore: ["&7Stops the active stage and", "&7clears the tournament roster."]
+  cancel-tournament:
+    title: "&8Cancel Tournament?"
+    confirm:
+      material: "RED_CONCRETE"
+      name: "&cCancel Tournament"
+      lore: ["&7Stop the current stage and", "&7clear all tournament progress."]
+    cancel:
+      material: "LIME_CONCRETE"
+      name: "&aKeep Tournament"
+      lore: []
+  builder:
+    title: "&8Event Builder"
+    name:
+      name: "&eEvent Name"
+      lore: ["&f%name%", " ", "&eClick to change."]
+    theme:
+      name: "&eWorld Theme"
+      lore: ["&f%theme%", " ", "&eClick to select."]
+    seed:
+      name: "&eWorld Seed"
+      lore: ["&f%seed%", " ", "&eLeft-click to change.", "&7Right-click for random."]
+    border:
+      name: "&eWorld Border"
+      lore:
+        - "&7Start: &f%start_radius% blocks"
+        - "&7Minimum: &f%minimum_radius% blocks"
+        - "&7Shrink: &f%shrink_blocks% every %shrink_interval%s"
+        - " "
+        - "&eClick to configure."
+    kit:
+      name: "&eKit"
+      lore: ["&f%kit%", " ", "&eClick to select or create."]
+    minimum-players:
+      material: "PLAYER_HEAD"
+      name: "&eMinimum Players"
+      lore: ["&f%minimum_players%", " ", "&eClick to change."]
+    maximum-players:
+      material: "PLAYER_HEAD"
+      name: "&eMaximum Players"
+      lore: ["&f%maximum_players%", " ", "&eClick to change."]
+    maximum-winners:
+      material: "GOLDEN_HELMET"
+      name: "&eMaximum Winners"
+      lore: ["&f%maximum_winners%", " ", "&eClick to change."]
+    join-time:
+      material: "CLOCK"
+      name: "&eJoin Time"
+      lore: ["&f%join_time%", " ", "&eClick to change."]
+    disconnect:
+      material: "REDSTONE_TORCH"
+      name: "&eDisconnect Policy"
+      lore: ["&f%disconnect_policy%", " ", "&eClick to toggle."]
+    disconnect-grace:
+      material: "RECOVERY_COMPASS"
+      name: "&eReconnect Grace"
+      lore:
+        - "&f%disconnect_grace%"
+        - " "
+        - "&7Used only when the policy is Grace."
+        - "&eClick to change."
+    rules:
+      material: "REPEATER"
+      name: "&eEvent Rules"
+      lore:
+        - "&7Pearls: %pearls%"
+        - "&7Break: %block_break%"
+        - "&7Place: %block_place%"
+        - " "
+        - "&eClick to configure."
+    rewards:
+      material: "EMERALD"
+      name: "&eWinner Rewards"
+      lore: ["&f%reward_count% console command(s)", " ", "&eClick to configure."]
+    save:
+      name: "&aSave Event"
+      lore: ["%validation%", " ", "&eClick to save."]
+  border:
+    title: "&8Border Settings"
+  rules:
+    title: "&8Event Rules"
+    pearls:
+      name: "&eEnder Pearls"
+      lore: ["&7Status: %status%", " ", "&eClick to toggle."]
+    block-break:
+      name: "&eBlock Breaking"
+      lore: ["&7Status: %status%", " ", "&eClick to toggle."]
+    block-place:
+      name: "&eBlock Placing"
+      lore: ["&7Status: %status%", " ", "&eClick to toggle."]
+  themes:
+    title: "&8Select World Theme"
+  kits:
+    select-title: "&8Select Event Kit"
+    manage-title: "&8Event Kits"
+    create:
+      material: "LIME_DYE"
+      name: "&aCreate Kit"
+      lore:
+        - "&7Captures your current inventory,"
+        - "&7armor and offhand."
+        - " "
+        - "&eClick to create."
+  kit-editor:
+    title: "&8Kit Editor: %kit%"
+    import:
+      material: "HOPPER"
+      name: "&eImport Current Loadout"
+      lore:
+        - "&7Copies your current inventory,"
+        - "&7armor and offhand into this editor."
+        - " "
+        - "&eClick to import."
+    rename:
+      material: "NAME_TAG"
+      name: "&eRename Kit"
+      lore: ["&f%kit%", " ", "&eClick to rename."]
+    equipment-help:
+      material: "ARMOR_STAND"
+      name: "&eEquipment Slots"
+      lore:
+        - "&7Slots to the right:"
+        - "&fHelmet -> Chestplate -> Leggings"
+        - "&fBoots -> Offhand"
+    save:
+      material: "LIME_CONCRETE"
+      name: "&aSave Kit"
+      lore: ["&eClick to save."]
+    delete:
+      material: "RED_CONCRETE"
+      name: "&cDelete Kit"
+  saved:
+    title: "&8Saved Events"
+  preset-actions:
+    title: "&8Manage: %event%"
+    publish:
+      material: "BEACON"
+      name: "&aPublish Event"
+      lore:
+        - "&7Generate the event world and"
+        - "&7open the configured join phase."
+  rewards:
+    title: "&8Winner Commands"
+    add:
+      material: "LIME_DYE"
+      name: "&aAdd Command"
+      lore: ["&7Supports %player% and %place%.", " ", "&eClick to add."]
+  confirm-delete:
+    title: "&8Confirm Delete"
+    confirm:
+      material: "RED_CONCRETE"
+      name: "&cDelete %name%"
+      lore: ["&7This cannot be undone."]
+    cancel:
+      material: "LIME_CONCRETE"
+      name: "&aCancel"
+      lore: ["&7Keep it."]
+  stop-event:
+    title: "&8Stop Event"
+    confirm:
+      material: "RED_CONCRETE"
+      name: "&cStop %event%"
+      lore:
+        - "&7Return all online participants"
+        - "&7and remove the temporary world."
+    cancel:
+      material: "LIME_CONCRETE"
+      name: "&aKeep Running"
+      lore: []
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: true
+    sound: "BLOCK_CHEST_OPEN"
+    volume: 0.7
+    pitch: 1.2
+  click:
+    enabled: true
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.7
+    pitch: 1.1
+  input:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_HAT"
+    volume: 0.7
+    pitch: 1.2
+  save:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.8
+    pitch: 1.3
+  delete:
+    enabled: true
+    sound: "BLOCK_FIRE_EXTINGUISH"
+    volume: 0.7
+    pitch: 0.8
+  error:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_BASS"
+    volume: 0.8
+    pitch: 0.7
+  publish:
+    enabled: true
+    sound: "BLOCK_BEACON_ACTIVATE"
+    volume: 0.9
+    pitch: 1.0
+  join:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 0.8
+    pitch: 1.2
+  ready:
+    enabled: true
+    sound: "ENTITY_PLAYER_LEVELUP"
+    volume: 0.9
+    pitch: 1.0
+  countdown:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_HAT"
+    volume: 0.9
+    pitch: 1.2
+  live:
+    enabled: true
+    sound: "ENTITY_ENDER_DRAGON_GROWL"
+    volume: 0.8
+    pitch: 1.2
+  winner:
+    enabled: true
+    sound: "UI_TOAST_CHALLENGE_COMPLETE"
+    volume: 1.0
+    pitch: 1.0

@@ -1,0 +1,33 @@
+# ============================================================
+# SHOTZOKCORE - MONEY LEDGER
+# ============================================================
+# Money amounts are quoted exact decimals; numbers and booleans are unquoted.
+# This security configuration is applied at startup; no runtime cosmetic rewrite occurs.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+currency:
+  display-name: "Money"
+  symbol: "$"
+  start-balance: "0.00"
+limits:
+  maximum-balance: "1000000000000.00"
+  maximum-transaction: "1000000000000.00"
+
+# ------------------------------------------------------------
+# STORAGE AND SECURITY
+# ------------------------------------------------------------
+database:
+  busy-timeout-millis: 5000
+  require-wal: true
+executor:
+  queue-capacity: 4096
+  shutdown-timeout-millis: 15000
+integrity:
+  sqlite-check: QUICK
+backup:
+  before-destructive-migrations: true
+  fail-if-unverified: true
+  retention-count: 10

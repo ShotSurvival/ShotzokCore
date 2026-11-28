@@ -1,0 +1,442 @@
+name: ShotzokCore
+version: ${version}
+main: com.shotzok.core.ShotzokCorePlugin
+bootstrapper: com.shotzok.pausemenu.ShotzokPauseMenuBootstrap
+api-version: "1.21"
+author: Shotzok
+description: "Core Shotzok server features: settings, menu, homes, Key rewards, moderation, and events."
+dependencies:
+  server:
+    LiteBans:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    ExcellentEconomy:
+      load: BEFORE
+      required: false
+    LuckPerms:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    FastAsyncWorldEdit:
+      load: BEFORE
+      required: false
+    WorldEdit:
+      load: BEFORE
+      required: false
+    packetevents:
+      load: BEFORE
+      required: false
+permissions:
+  shotzokcore.antiesp.bypass:
+    description: Bypasses underground terrain/entity concealment and the underground view cap.
+    default: false
+  shotzokcore.discord.link:
+    description: Allows linking your own Discord account.
+    default: true
+  shotzokcore.discord.admin:
+    description: Allows inspecting bot status and announcing a planned restart.
+    default: op
+  shotzokcore.bank.use:
+    description: Allows using the bank and exchanging physical cash.
+    default: true
+  shotzokcore.bank.reload:
+    description: Allows reloading bank configuration.
+    default: op
+  shotzokcore.dupe.review:
+    description: Allows viewing, assigning and annotating cash duplication cases.
+    default: op
+  shotzokcore.dupe.resolve:
+    description: Allows closing cash investigation cases.
+    default: op
+  shotzokcore.moneyshop.use:
+    description: Allows buying vanilla commodities with ShotzokCore Money.
+    default: true
+  shotzokcore.moneyshop.reload:
+    description: Allows reloading money-shop.yml.
+    default: op
+  shotzokcore.money.balance:
+    description: Allows viewing your own ShotzokCore Money balance.
+    default: true
+  shotzokcore.money.balance.others:
+    description: Allows viewing the balance of another known player.
+    default: op
+  shotzokcore.money.pay:
+    description: Allows transferring Money to another player.
+    default: true
+  shotzokcore.money.paytoggle:
+    description: Allows toggling incoming player payments.
+    default: true
+  shotzokcore.money.admin:
+    description: Convenience parent for all Money operator permissions.
+    default: op
+    children:
+      shotzokcore.money.admin.inspect: true
+      shotzokcore.money.admin.adjust: true
+      shotzokcore.money.admin.reconcile: true
+  shotzokcore.money.admin.inspect:
+    description: Allows bounded Money account and ledger inspection.
+    default: op
+  shotzokcore.money.admin.adjust:
+    description: Allows confirmed double-entry Money administration.
+    default: op
+  shotzokcore.money.admin.reconcile:
+    description: Allows read-only Money reconciliation.
+    default: op
+  shotzokcore.sell.use:
+    description: Allows opening the secure Sell reservation menu.
+    default: true
+  shotzokcore.sell.reload:
+    description: Allows safely reloading sell.yml when no Sell transaction is active.
+    default: op
+  shotzokcore.worth.use:
+    description: Allows browsing the read-only Sell price catalogue.
+    default: true
+  shotzokcore.worth.reload:
+    description: Allows safely reloading worth.yml.
+    default: op
+  shotzokcore.auction.use:
+    description: Allows using the Auction House when its player product is enabled.
+    default: true
+  shotzokcore.auction.sell:
+    description: Allows creating a guarded Auction House listing.
+    default: true
+  shotzokcore.auction.buy:
+    description: Allows purchasing and reclaiming Auction House items.
+    default: true
+  shotzokcore.auction.reload:
+    description: Allows safely reloading auction-house.yml between transactions.
+    default: op
+  shotzokcore.auction.limit.rank:
+    description: Raises the maximum number of active Auction House listings to the configured rank tier.
+    default: false
+  shotzokcore.auction.admin:
+    description: Convenience parent for all Auction operator permissions.
+    default: op
+    children:
+      shotzokcore.auction.admin.inspect: true
+      shotzokcore.auction.admin.cancel: true
+      shotzokcore.auction.admin.integrity: true
+  shotzokcore.auction.admin.inspect:
+    description: Allows bounded Auction listing/history inspection.
+    default: op
+  shotzokcore.auction.admin.cancel:
+    description: Allows confirmed ACTIVE-listing moderation cancellation.
+    default: op
+  shotzokcore.auction.admin.integrity:
+    description: Allows read-only Auction integrity and recovery-hold inspection.
+    default: op
+  shotzokcore.bounty.use:
+    description: Allows opening the public Bounties menu.
+    default: true
+  shotzokcore.bounty.add:
+    description: Allows placing a bounty on a player.
+    default: true
+  shotzokcore.bounty.reload:
+    description: Allows safely reloading bounties.yml between Money settlements.
+    default: op
+  shotzoksettings.use:
+    description: Allows opening /settings.
+    default: true
+  shotzoksettings.menu:
+    description: Allows opening /menu.
+    default: true
+  shotzoksettings.reload:
+    description: Allows reloading settings config.
+    default: op
+  shotzokcore.ignore.use:
+    description: Allows using /ignore and /unignore.
+    default: true
+  shotzokhomes.use:
+    description: Allows using the homes menu.
+    default: true
+  shotzokhomes.reload:
+    description: Allows reloading homes config.
+    default: op
+  shotzokhomes.admin:
+    description: Allows viewing and teleporting to other players' homes.
+    default: op
+  shotzokhomes.limit.5:
+    description: Allows up to five homes.
+    default: false
+  shotzokhomes.teleport.instant:
+    description: Skips the home teleport warmup.
+    default: false
+  shotzokhomes.cooldown.fast:
+    description: Uses the configured faster home teleport cooldown.
+    default: false
+  shotzokspawn.use:
+    description: Allows teleporting to spawn.
+    default: true
+  shotzokcore.tpa.use:
+    description: Allows requesting a teleport to another player with /tpa.
+    default: true
+  shotzokcore.tpahere.use:
+    description: Allows requesting another player to teleport with /tpahere.
+    default: true
+  shotzokcore.tpa.accept:
+    description: Allows accepting and denying teleport requests.
+    default: true
+  shotzokcore.tpa.cooldown.short:
+    description: Uses the configured shorter TPA request cooldown.
+    default: false
+  shotzokcore.tpa.cooldown.bypass:
+    description: Bypasses the TPA request cooldown.
+    default: op
+  shotzokcore.tpa.reload:
+    description: Allows reloading tpa.yml.
+    default: op
+  shotzokcore.freekeys.use:
+    description: Allows claiming an active Free Keys campaign.
+    default: true
+  shotzokcore.freekeys.admin:
+    description: Allows managing Free Keys campaigns through the verified admin panel.
+    default: op
+  shotzokcore.freekeys.eligibility-bypass:
+    description: Bypasses campaign eligibility filters but never duplicate-claim protections.
+    default: op
+  shotzokcore.afkarea.admin:
+    description: Allows creating and managing AFK areas from WorldEdit selections.
+    default: op
+  shotzokspawn.set:
+    description: Allows setting the spawn location.
+    default: op
+  shotzokspawn.reload:
+    description: Allows reloading spawn config.
+    default: op
+  shotzokspawn.teleport.instant:
+    description: Skips the spawn teleport warmup.
+    default: false
+  shotzokspawn.cooldown.bypass:
+    description: Skips the spawn teleport cooldown.
+    default: false
+  shotzokspawn.cooldown.fast:
+    description: Uses the configured faster spawn teleport cooldown.
+    default: false
+  advancementxp.top:
+    description: Allows viewing the retained server leaderboards.
+    default: true
+  shotzokcore.modpanel.use:
+    description: Allows opening the mod panel.
+    default: op
+  shotzokcore.modpanel.reload:
+    description: Allows reloading mod panel config.
+    default: op
+  shotzokcore.modpanel.kick:
+    description: Allows kicking players from the mod panel.
+    default: op
+  shotzokcore.modpanel.freeze:
+    description: Allows freezing players from the mod panel.
+    default: op
+  shotzokcore.modpanel.invsee:
+    description: Allows opening player inventories from the mod panel.
+    default: op
+  shotzokcore.modpanel.endersee:
+    description: Allows opening player ender chests from the mod panel.
+    default: op
+  shotzokcore.modpanel.ecclear:
+    description: Allows clearing an online player's ender chest with /ecclear.
+    default: op
+  shotzokcore.modpanel.invclear:
+    description: Allows clearing an online player's inventory with /invclear.
+    default: op
+  shotzokcore.modpanel.ban:
+    description: Allows banning players through LiteBans from the mod panel.
+    default: op
+  shotzokcore.modpanel.mute:
+    description: Allows muting players through LiteBans from the mod panel.
+    default: op
+  shotzokcore.modpanel.customreason:
+    description: Allows using custom punishment reasons from the mod panel.
+    default: op
+  shotzokcore.modpanel.exempt:
+    description: Exempts a player from normal mod panel actions.
+    default: false
+  shotzokcore.modpanel.bypass-exempt:
+    description: Allows acting on exempt players from the mod panel.
+    default: op
+  shotzokcore.signmoderation.bypass:
+    description: Bypasses automatic moderation for signs and physical-anvil item names.
+    default: false
+  shotzokcore.signmoderation.notify:
+    description: Receives automatic sign and item-rename moderation alerts.
+    default: op
+  shotzokcore.keyshop.use:
+    description: Allows opening the key shop.
+    default: true
+  shotzokcore.keyshop.reload:
+    description: Allows reloading key shop config.
+    default: op
+  shotzokcore.keyshop.admin:
+    description: Allows managing key shop unlocks for online players.
+    default: op
+  shotzokcore.keyshop.minute-key:
+    description: Gives one configured keyshop key reward per minute while online.
+    default: false
+  shotzokcore.profile.use:
+    description: Allows opening your profile.
+    default: true
+  shotzokcore.profile.others:
+    description: Allows viewing other player profiles.
+    default: op
+  shotzokcore.profile.reload:
+    description: Allows reloading profile config.
+    default: op
+  shotzokcore.rules.use:
+    description: Allows opening server rules.
+    default: true
+  shotzokcore.rules.reload:
+    description: Allows reloading rules config.
+    default: op
+  shotzokcore.links.store:
+    description: Allows using /store.
+    default: true
+  shotzokcore.links.discord:
+    description: Allows using /discord.
+    default: true
+  shotzokcore.links.website:
+    description: Allows using /website.
+    default: true
+  shotzokcore.links.reload:
+    description: Allows reloading links config.
+    default: op
+  shotzokcore.report.use:
+    description: Allows submitting player reports with /report.
+    default: true
+  shotzokcore.bug.use:
+    description: Allows submitting bug reports with /bug.
+    default: true
+  shotzokcore.reports.staff:
+    description: Allows reviewing and managing reports with /reports.
+    default: op
+  shotzokcore.reports.notify:
+    description: Receives in-game notifications for new reports and bugs.
+    default: op
+  shotzokcore.vanish.use:
+    description: Allows using persistent staff vanish.
+    default: op
+  shotzokcore.vanish.reload:
+    description: Allows reloading vanish.yml.
+    default: op
+  shotzokcore.vanish.ability.combat:
+    description: Allows switching on hitting mobs and players while vanished.
+    default: op
+  shotzokcore.vanish.ability.build:
+    description: Allows switching on breaking and placing blocks while vanished.
+    default: op
+  shotzokcore.vanish.ability.items:
+    description: Allows switching on picking up and dropping items while vanished.
+    default: op
+  shotzokcore.doublejump.use:
+    description: Allows using double jump inside configured regions.
+    default: true
+  shotzokcore.doublejump.rank:
+    description: Uses the default ranked double-jump boost tier.
+    default: false
+  shotzokcore.doublejump.admin:
+    description: Allows managing double-jump regions and reloading their config.
+    default: op
+  shotzokcore.event.use:
+    description: Allows viewing and joining active server events.
+    default: true
+  shotzokcore.event.spectate:
+    description: Allows securely spectating an active event.
+    default: op
+  shotzokcore.event.admin:
+    description: Allows creating, editing, and deleting event presets and kits.
+    default: op
+  shotzokcore.purchase-notifications:
+    description: Allows trusted store integrations to issue purchase notifications.
+    default: op
+  shotzokcore.guide.use:
+    description: Allows viewing the getting-started guide.
+    default: true
+  shotzokcore.guide.reload:
+    description: Allows reloading the guide config.
+    default: op
+  shotzokcore.whatsnew.use:
+    description: Allows reopening the current update book with /whatsnew.
+    default: true
+  shotzokcore.whatsnew.review:
+    description: Allows writing a review of the current update with /whatsnew review.
+    default: true
+  shotzokcore.whatsnew.admin:
+    description: Allows /whatsnew preview, /whatsnew reload and reading reviews with /whatsnew reviews.
+    default: op
+  shotzokcore.analytics.view:
+    description: Allows /analytics in game and, for linked Discord staff, the /analytics bot command.
+    default: op
+  shotzokcore.analytics.admin:
+    description: Allows /analytics reload.
+    default: op
+  shotzokcore.ranks.use:
+    description: Allows viewing the ranks and perks menu.
+    default: true
+  shotzokcore.ranks.reload:
+    description: Allows reloading ranks.yml.
+    default: op
+  shotzokcore.ranks.check:
+    description: Allows viewing your current LuckPerms rank duration.
+    default: true
+  shotzokcore.creator.use:
+    description: Allows viewing the Creator rank requirements.
+    default: true
+  shotzokcore.kill-rewards.rank:
+    description: Gives the configured ranked key reward for player kills.
+    default: false
+  shotzokcore.kill-rewards.bypass:
+    description: Bypasses player kill anti-farming limits.
+    default: false
+  shotzokcore.challenges.use:
+    description: Allows viewing and progressing repeatable daily challenges.
+    default: true
+  shotzokcore.challenges.autoclaim:
+    description: Automatically claims completed repeatable daily challenges.
+    default: false
+  shotzokcore.challenges.reload:
+    description: Allows reloading challenges.yml.
+    default: op
+  shotzokcore.challenges.admin:
+    description: Allows selecting the Challenge recycle pool in /challenge admin.
+    default: op
+  shotzokcore.maintenance.admin:
+    description: Allows managing maintenance mode.
+    default: op
+  shotzokcore.maintenance.bypass:
+    description: Allows joining while maintenance mode is enabled.
+    default: op
+  shotzokcore.adminpanel.use:
+    description: Allows opening the admin panel after key verification.
+    default: op
+  shotzokcore.adminpanel.reload:
+    description: Allows reloading admin panel config.
+    default: op
+  shotzokcore.adminpanel.broadcast:
+    description: Legacy permission for using the standalone broadcast module.
+    default: op
+  shotzokcore.broadcast.use:
+    description: Allows using /broadcast, /bcast, and the broadcast GUI.
+    default: op
+  shotzokcore.broadcast.reload:
+    description: Allows reloading broadcast.yml.
+    default: op
+  shotzokcore.adminpanel.wipe:
+    description: Allows running guarded full player data wipes.
+    default: op
+  shotzokcore.rtpportal.admin:
+    description: Allows creating, deleting, listing, and reloading RTP portals.
+    default: op
+  shotzokcore.rtpportal.use:
+    description: Allows using RTP portals.
+    default: true
+  shotzokcore.rtpportal.instant:
+    description: Skips RTP portal warmup.
+    default: false
+  shotzokcore.rtpportal.cooldown.bypass:
+    description: Skips RTP portal cooldown.
+    default: false
+  shotzokcore.rtp.use:
+    description: Allows using the player-facing /rtp command.
+    default: true

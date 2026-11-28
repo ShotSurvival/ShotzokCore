@@ -1,0 +1,31 @@
+# ============================================================
+# SHOTZOKCORE - KEY SHOP FRAGMENT
+# ============================================================
+# Formatting: ampersand and hex, or MiniMessage per complete string.
+# GUI slots are zero-based. Empty lore entries are omitted; " " is a separator.
+
+# ------------------------------------------------------------
+# GUI ITEMS
+# ------------------------------------------------------------
+back-item:
+  slot: 45
+  material: ARROW
+  name: "&#FFF000Back"
+  command: "/keyshop __menu"
+  lore:
+    - ""
+    - " "
+    - "&7Return to the previous menu."
+
+# ------------------------------------------------------------
+# OWNER-MANAGED CATALOGUE
+# ------------------------------------------------------------
+# OWNER-MANAGED: entries under colors are never restored after deletion.
+colors:
+  phase-b-proof:
+    name: "&fProof Color"
+    material: BLUE_DYE
+    price: 25
+    value: "&#80FF00"
+    permission: "shotzok.keyshop.color.phase-b-proof"
+    slot: 10

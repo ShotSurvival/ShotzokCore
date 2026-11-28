@@ -1,0 +1,125 @@
+# ============================================================
+# SHOTZOKCORE - MONEY COMMANDS
+# ============================================================
+# Formatting uses ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Changes apply on restart; existing owner values are never cosmetically rewritten.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  balance: "shotzokcore.money.balance"
+  balance-others: "shotzokcore.money.balance.others"
+  pay: "shotzokcore.money.pay"
+  paytoggle: "shotzokcore.money.paytoggle"
+
+# ------------------------------------------------------------
+# PAYMENT BEHAVIOR AND LIMITS
+# ------------------------------------------------------------
+allow-offline-payments: true
+cooldown-millis: 100
+limits:
+  minimum-payment: "0.01"
+  maximum-payment: "1000000000000.00"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  player-only:
+    text: "&cOnly players can use this command."
+    delivery: CHAT
+  no-permission:
+    text: "&cYou do not have permission to"
+    delivery: CHAT
+  usage-balance:
+    text: "&cUsage: /balance <player>"
+    delivery: CHAT
+  usage-pay:
+    text: "&cUsage: /pay <player> <amount>"
+    delivery: CHAT
+  balance:
+    text: "&aYour balance: %balance%"
+    delivery: ACTION_BAR
+  balance-other:
+    text: "&a%player%'s balance: %balance%"
+    delivery: ACTION_BAR
+  unknown-player:
+    text: "&cPlayer not found"
+    delivery: ACTION_BAR
+  ambiguous-player:
+    text: "&cThat player name is ambiguous; use the current exact name ERROR"
+    delivery: CHAT
+  invalid-amount:
+    text: "&cInvalid amount"
+    delivery: ACTION_BAR
+  amount-out-of-range:
+    text: "&cPayment must be between %minimum% and %maximum%."
+    delivery: CHAT
+  self-payment:
+    text: "&cYou cannot pay yourself"
+    delivery: CHAT
+  recipient-offline:
+    text: "&c%recipient% must be online to receive payments."
+    delivery: CHAT
+  recipient-disabled:
+    text: "&c%recipient% is not accepting player payments."
+    delivery: CHAT
+  cooldown:
+    text: "&cWait %cooldown%s before paying again."
+    delivery: CHAT
+  payment-sent:
+    text: "&aPaid &f%amount% to &f%recipient%."
+    delivery: ACTION_BAR
+  payment-received:
+    text: "&aReceived &f%amount% from &f%sender%."
+    delivery: ACTION_BAR
+  insufficient-funds:
+    text: "&cYou do not have enough Money for %amount%."
+    delivery: CHAT
+  unavailable:
+    text: "&cMoney is temporarily unavailable. No balance was changed."
+    delivery: CHAT
+  outcome-unknown:
+    text: "&#FFF000The payment result is uncertain. Do not repeat it; staff can verify the ledger. ERROR"
+    delivery: CHAT
+  toggle-accepting:
+    text: "&aPayments enabled"
+    delivery: ACTION_BAR
+  toggle-rejecting:
+    text: "&aPayments disabled"
+    delivery: ACTION_BAR
+  toggle-pending:
+    text: "&#FFF000Your previous payment preference change is still saving."
+    delivery: CHAT
+  toggle-save-failed:
+    text: "&cYour payment preference could not be saved and was not changed."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 1.0
+    pitch: 1.0
+  failure:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 1.0
+    pitch: 1.0
+  toggle:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 1.0
+    pitch: 1.0

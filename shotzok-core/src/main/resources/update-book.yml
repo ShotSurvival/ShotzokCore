@@ -1,0 +1,214 @@
+# ============================================================
+# SHOTZOKCORE - UPDATE BOOK
+# ============================================================
+# Opens a written book with the latest update notes when a player joins.
+# Formatting: use & codes/&#RRGGBB or one complete MiniMessage string per line;
+# never mix them. Book pages accept full MiniMessage, including click and hover.
+# Book paper is light: prefer dark colours such as &0, &1, &2, &4, &5 and &8.
+# Placeholders %player% and %edition% are inserted literally.
+# Message text "" sends nothing; delivery is CHAT, ACTION_BAR, or DISABLED.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /whatsnew reload; invalid edits retain the last working config.
+# Preview with /whatsnew preview; it ignores enabled, the schedule and read state.
+# Players review an edition with /whatsnew review; staff read them with
+# /whatsnew reviews. discord.yml channels.reviews posts them through the bot.
+# OWNER-MANAGED book content is never restored after it is deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 1
+# false shows nothing on join; /whatsnew then replies with messages.disabled.
+enabled: false
+# Short id: letters, digits, dot, dash or underscore (max 64). Each player
+# sees an edition once; a new value shows the book to everyone again.
+edition: "2026-09-27"
+# ONCE_PER_EDITION or EVERY_JOIN.
+show-mode: ONCE_PER_EDITION
+# false: brand-new players skip this edition and it counts as read for them.
+show-to-first-join: false
+# Wait after joining, in ticks (20 = 1 second, 0-1200). Skipped if they left.
+delay-ticks: 40
+
+# ------------------------------------------------------------
+# SCHEDULE
+# ------------------------------------------------------------
+# Optional join window. "" means no limit. Use "2026-09-27" or
+# "2026-09-27T18:00" in the timezone below. A date-only active-until
+# includes that whole day. /whatsnew works outside the window.
+schedule:
+  timezone: "Europe/Brussels"
+  active-from: ""
+  active-until: ""
+
+# ------------------------------------------------------------
+# BEDROCK
+# ------------------------------------------------------------
+# Bedrock clients cannot rely on the book screen. CHAT sends the book as chat
+# lines instead; BOOK opens the book anyway. When lines is not empty, those
+# lines replace the pages in chat. header, page-separator or footer "" is skipped.
+bedrock:
+  fallback: CHAT
+  header: "&8&m          &r &6What's New &8&m          "
+  page-separator: " "
+  footer: "&7Type &f/whatsnew &7to read this again or &f/whatsnew review &7to review it."
+  lines: []
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  no-permission:
+    text: "&cYou do not have permission."
+    delivery: CHAT
+  player-only:
+    text: "&cOnly players can read the update book."
+    delivery: CHAT
+  disabled:
+    text: "&7There are no update notes right now."
+    delivery: CHAT
+  no-book:
+    text: "&cThe update book has no pages yet."
+    delivery: CHAT
+  reopened:
+    text: ""
+    delivery: ACTION_BAR
+  usage:
+    text: "&cUsage: /whatsnew [review|preview|reload|reviews [page]]"
+    delivery: CHAT
+  reloaded:
+    text: "&aUpdate book reloaded."
+    delivery: CHAT
+  reload-failed:
+    text: "&cupdate-book.yml is invalid; the previous book stays active. Check the console."
+    delivery: CHAT
+  # Review placeholders: %min%, %max%, %length%, %limit%, %timeout%, %seconds%.
+  review-prompt:
+    text: "&6Type your review of this update in chat (%min%-%max% characters), or &fcancel&6. Start with &f1:&6 to &f5:&6 to add a star rating."
+    delivery: CHAT
+  review-submitted:
+    text: "&aThanks for your review, %player%!"
+    delivery: CHAT
+  review-too-short:
+    text: "&cYour review is too short: write at least %min% characters."
+    delivery: CHAT
+  review-too-long:
+    text: "&cYour review is too long: keep it under %max% characters (you wrote %length%)."
+    delivery: CHAT
+  review-already:
+    text: "&7You already reviewed this update. Thanks!"
+    delivery: CHAT
+  review-cooldown:
+    text: "&cPlease wait %seconds%s before writing another review."
+    delivery: CHAT
+  review-disabled:
+    text: "&7Reviews are not open right now."
+    delivery: CHAT
+  review-busy:
+    text: "&7Your review is still being saved."
+    delivery: CHAT
+  review-cancelled:
+    text: "&7Review cancelled."
+    delivery: CHAT
+  review-timed-out:
+    text: "&7Your review prompt timed out. Type &f/whatsnew review &7to try again."
+    delivery: CHAT
+  review-save-failed:
+    text: "&cYour review could not be saved. Please try again later."
+    delivery: CHAT
+  # Staff list: %page%, %pages%, %total%; entries %name%, %stars%, %rating%,
+  # %review_edition%, %date%, %excerpt%, %id% and %discord% (posted or waiting).
+  reviews-header:
+    text: "&6Update reviews &7(page %page%/%pages%, %total% total)"
+    delivery: CHAT
+  reviews-entry:
+    text: "&8%discord% &f%name% &e%stars% &8[%review_edition%] &7%excerpt%"
+    delivery: CHAT
+  reviews-empty:
+    text: "&7No update reviews yet."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: true
+    sound: ITEM_BOOK_PAGE_TURN
+    volume: 1.0
+    pitch: 1.0
+  review-submitted:
+    enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.6
+    pitch: 1.4
+
+# ------------------------------------------------------------
+# REVIEWS
+# ------------------------------------------------------------
+# /whatsnew review opens a dialog (a chat prompt for Bedrock and older clients).
+# Each review is saved in data/update-reviews/ first; discord.yml
+# channels.reviews then posts it through the bot. Lengths count characters.
+reviews:
+  enabled: true
+  # true: reviews are only accepted while enabled above is true.
+  require-book-enabled: true
+  # Dialog: a 1-5 star slider. Chat: an optional leading "1:" to "5:".
+  ask-rating: true
+  min-length: 10
+  max-length: 500
+  # Reviews per player per edition (1-100).
+  max-per-edition: 1
+  # Wait between two reviews of one player (0-86400).
+  cooldown-seconds: 60
+  # The chat prompt expires after this many seconds (10-600).
+  chat-timeout-seconds: 120
+  # Lines per page of /whatsnew reviews (1-20).
+  list-page-size: 8
+  dialog:
+    title: "&6Review this update"
+    body: "&7What do you think of update %edition%?"
+    review-label: "Your review"
+    rating-label: "Rating (1-5 stars)"
+    submit: "&aSubmit"
+    cancel: "&cCancel"
+  # Discord embed. %edition%, %player% and %rating% are escaped; "" hides a
+  # label. avatar-url: https with %uuid% or %player%, "" for no picture.
+  discord:
+    title: "Update review - %edition%"
+    player-label: "Player"
+    rating-label: "Rating"
+    footer: "ShotSurvival update reviews"
+    avatar-url: "https://mc-heads.net/avatar/%uuid%/64"
+    colours:
+      no-rating: "#5865F2"
+      rating-1: "#E74C3C"
+      rating-2: "#E67E22"
+      rating-3: "#F1C40F"
+      rating-4: "#9ACD32"
+      rating-5: "#2ECC71"
+
+# ------------------------------------------------------------
+# OWNER-MANAGED BOOK
+# ------------------------------------------------------------
+# title: max 32 visible characters. pages: 1-100 while enabled.
+# A page is one string or a list of lines ("" is a blank line). Keep a page to
+# about 14 short lines; the book does not scroll. Max 1024 visible characters.
+book:
+  title: "What's New"
+  author: "ShotSurvival"
+  pages:
+    - - "&1&lWhat's New"
+      - "&8Edition %edition%"
+      - ""
+      - "&0Welcome back, %player%!"
+      - ""
+      - "&0Replace these pages with the notes for this update."
+    - - "&2&lChanges"
+      - ""
+      - "&0- First change"
+      - "&0- Second change"
+      - ""
+      - "<dark_gray>Type <click:run_command:'/whatsnew'><blue><u>/whatsnew</u></blue></click> to read this again.</dark_gray>"
+      - ""
+      - "<click:run_command:'/whatsnew review'><hover:show_text:'Tell us what you think'><dark_green><u>[Write a review]</u></dark_green></hover></click>"

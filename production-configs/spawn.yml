@@ -1,0 +1,95 @@
+# ============================================================
+# SHOTZOKCORE - SPAWN
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Sound volume is 0.0-10.0 and pitch 0.0-2.0.
+# Disable one sound event with enabled: false.
+# Reload with /spawn reload.
+# OWNER-MANAGED paths stay removed: spawn, end-entity-exit, teleport.bypass-warmup-permission, teleport.cooldown-permissions, teleport.sounds, and messages.
+
+# ------------------------------------------------------------
+# SPAWN LOCATION
+# ------------------------------------------------------------
+# Location example: world, x/y/z, yaw, and pitch form one validated location.
+spawn:
+  # If unset, /spawn uses the primary world's vanilla spawn location.
+  world: world_spawn
+  x: 148.4121416599309
+  y: 82.0
+  z: 116.70112591006978
+  yaw: -0.01074414
+  pitch: -3.5795596
+
+# ------------------------------------------------------------
+# TELEPORT
+# ------------------------------------------------------------
+teleport:
+  warmup-seconds: 5
+  bypass-warmup-permission: shotzokspawn.teleport.instant
+  cooldown-seconds: 30
+  cooldown-permissions:
+    - permission: shotzokspawn.cooldown.bypass
+      seconds: 0
+    - permission: shotzokspawn.cooldown.fast
+      seconds: 10
+  sounds:
+    countdown:
+      enabled: true
+      sound: BLOCK_NOTE_BLOCK_HAT
+      volume: 0.9
+      pitch: 1.2
+    success:
+      enabled: true
+      sound: ENTITY_ENDERMAN_TELEPORT
+      volume: 0.9
+      pitch: 1.1
+    cancel:
+      enabled: true
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.8
+      pitch: 1.1
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command"
+  reloaded: "&aSpawn config reloaded"
+  spawn-set: "&aSpawn location updated"
+  missing-world: "&cThe spawn world is not loaded"
+  teleport-starting: "&fTeleporting in &#00ACFF%seconds%s"
+  teleport-countdown: "&fTeleporting in &#00ACFF%seconds%s"
+  teleport-cancelled: "&cTeleport cancelled because you moved"
+  teleport-cooldown: "&cWait %seconds%s&c before teleporting again"
+  teleport-already-pending: "&cYour are already teleporting"
+  teleporting: ""
+  teleport-failed: "&cTeleport failed or was blocked. You were not charged a cooldown."
+
+# ------------------------------------------------------------
+# FIRST JOIN
+# ------------------------------------------------------------
+first-join-spawn:
+  # New players spawn here immediately, without /spawn warmup or cooldown.
+  enabled: true
+
+# ------------------------------------------------------------
+# END ENTITY EXIT
+# ------------------------------------------------------------
+# Stand at a safe Overworld landing area and run /spawn entityexit set.
+# Only non-player entities leaving the End use this destination. Vehicles with
+# player passengers retain vanilla behaviour. No player spawn is changed.
+# Missing/disabled keeps vanilla routing. Enabled with an unloaded or invalid
+# destination blocks the crossing instead of falling back to public spawn.
+end-entity-exit:
+  enabled: false
+  # /spawn entityexit set writes world, x/y/z, yaw and pitch together.
+  location: {}
+  messages:
+    usage: "&eStand at the Overworld landing spot and use /spawn entityexit set. Use /spawn entityexit disable to restore vanilla routing."
+    set: "&aEnd exit destination saved. Mobs, items and empty vehicles now land here."
+    disabled: "&eCustom End entity exit disabled; vanilla world-spawn routing restored."
+    invalid: "&cChoose a location inside an Overworld border, outside event worlds."
+    save-failed: "&cCould not save the End exit destination. The previous setting is still active."

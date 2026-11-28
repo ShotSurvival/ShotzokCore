@@ -1,0 +1,354 @@
+# ============================================================
+# SHOTZOKCORE - DISCORD
+# ============================================================
+# Discord uses Markdown; Minecraft messages use & colours.
+# %placeholders% are inserted literally. Empty optional fields stay hidden.
+# This entire file is owner-managed and never defaults-merged. Restart to apply.
+# Set the token in this private server file; keep shared copies blank.
+
+# ------------------------------------------------------------
+# METADATA
+# ------------------------------------------------------------
+config-version: 1
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: false
+# Paste the bot token here. A nonempty token takes priority over the environment.
+token: ""
+# Optional fallback when token is empty; set to "" to disable the fallback.
+token-environment-variable: "SHOTSURVIVAL_DISCORD_TOKEN"
+guild-id: ""
+server-address: "shotsurvival.net"
+channels:
+  reports: ""
+  bugs: ""
+  dupes: ""
+  # Text or announcement channel. A new embed is posted for each state change.
+  status: ""
+# Configured case channels use bot delivery, including while reconnecting.
+# Empty channel IDs retain the existing webhook delivery for that case type.
+sync-seconds: 15
+page-size: 10
+# Auction offers have their own spacing and page size (1-15).
+auction-page-size: 5
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+# Add Discord staff role IDs here, e.g. ["123456789012345678"].
+# /staff and case tools require a matching role and a linked Minecraft account.
+# Reading or changing cases also requires the native Minecraft staff permission.
+staff-role-ids: []
+link-expiry-seconds: 300
+unlink-cooldown-seconds: 300
+interaction-cooldown-seconds: 2
+confirmation-expiry-seconds: 60
+
+# New commands use code-level defaults in older owner files; no file is merged.
+features:
+  auction-watchlists: true
+  event-alerts: true
+  personal-notifications: true
+  message-reports: true
+
+# ------------------------------------------------------------
+# ROLE SYNC
+# ------------------------------------------------------------
+# One-way LuckPerms -> Discord. Requires a linked account and Manage Roles.
+# Place the bot's Discord role above each mapped role. These roles are bot-managed.
+# Expired ranks and unlinks remove their roles, including for offline Minecraft players.
+# Group membership is checked with group.<exact-luckperms-group-name>.
+# Empty role IDs are inactive. Existing files are not defaults-merged.
+role-sync:
+  enabled: false
+  interval-seconds: 60
+  mappings:
+    survival-plus:
+      permission: "group.survival-plus"
+      role-id: ""
+
+# ------------------------------------------------------------
+# PRESENTATION
+# ------------------------------------------------------------
+presence:
+  playable: "shotsurvival.net"
+  maintenance: "Server is in maintenance"
+  restarting: "Server restarting..."
+  starting: "Server starting..."
+  stopping: "Server stopping..."
+style:
+  colour: "#80FF00"
+  warning-colour: "#FFF000"
+  closed-colour: "#747F8D"
+  footer: "ShotSurvival • %id%"
+# Startup and maintenance-off use playable. No announcements for player-count changes.
+status:
+  playable:
+    colour: "#80FF00"
+    title: "Server Online"
+    description: "ShotSurvival is online. You can join now!"
+  maintenance:
+    colour: "#3498DB"
+    title: "Maintenance Enabled"
+    description: "ShotSurvival is undergoing maintenance. We will let you know when you can join again."
+  restarting:
+    colour: "#FFF000"
+    title: "Server Restarting"
+    description: "ShotSurvival is restarting. Please reconnect once the server is back online."
+  stopping:
+    colour: "#FF5555"
+    title: "Server Offline"
+    description: "ShotSurvival is shutting down. We will let you know when the server is back online."
+labels:
+  none: "None"
+  unavailable: "Unavailable"
+  online: "Online"
+  offline: "Offline"
+  empty: "Nothing to show yet."
+  refresh: "Refresh"
+  previous: "Previous Page"
+  next: "Next Page"
+  claim: "Claim"
+  investigate: "Investigate"
+  note: "Add Note"
+  resolve: "Resolve"
+  reject: "Reject"
+  history: "History"
+  release: "Release Cash"
+  reissue: "Reissue Cash"
+  confirm: "Confirm"
+  cancel: "Cancel"
+  reason: "Reason or staff note"
+  recipient: "Minecraft recipient (reissue only)"
+  reason-placeholder: "Explain why you are taking this action."
+  page: "Page %page% of %pages%"
+  top-line: "%position%. %player% — %value%"
+  report-line: "%id% • %category% • %status%"
+  auction-all: "All items"
+  auction-time: "%days%d %hours%h %minutes%m"
+  auction-time-days: "%days%d %hours%h"
+  auction-time-hours: "%hours%h %minutes%m"
+  auction-time-minutes: "%minutes%m"
+  auction-time-soon: "Less than 1m"
+  auction-line: "%quantity%x %item% • %price%\nSeller: %seller% • Time left: %time_left% • Listing #%listing%"
+  watch-entry: "#%id% • %query%"
+  watch-line: "#%listing% • %quantity%x %item% • %price% • %seller%"
+  notification-watch: "Auction watches"
+  notification-events: "Events"
+  notification-reports: "Report updates"
+  notification-on: "on"
+  notification-off: "off"
+  report-message: "Report message"
+  report-reason: "Why are you reporting this message?"
+  report-reason-placeholder: "Describe what happened for staff."
+  staff-home: "Staff Dashboard"
+  staff-report: "Reports"
+  staff-bug: "Bugs"
+  staff-dupe: "Dupe Cases"
+  staff-intro: "Choose a queue below to view and handle outstanding cases. Your Minecraft permissions apply to each queue."
+  staff-line: "%id% • %status%\n%category% • %players%"
+  staff-open: "Open %id%"
+  staff-back: "Back to Staff"
+  staff-page: "Page %page%"
+  history-line: "%time% • %actor% • %action%\n%detail%"
+  statuses:
+    OPEN: "Open"
+    INVESTIGATING: "Investigating"
+    RESOLVED: "Resolved"
+    REJECTED: "Rejected"
+    DISMISSED: "Dismissed"
+  phases:
+    IDLE: "No active event"
+    PREPARING: "Preparing"
+    JOINING: "Open for joining"
+    READY: "Starting soon"
+    LIVE: "Live"
+    FINISHING: "Finishing"
+commands:
+  auction: "Browse and search the Minecraft Auction House."
+  staff: "Privately browse outstanding reports, bugs and dupe cases."
+  profile: "View a Minecraft player profile."
+  balance: "View a public Money balance."
+  keys: "View a public Keys balance."
+  server: "View server status and connection information."
+  online: "See who is playing."
+  top: "View a server leaderboard."
+  events: "View the current event."
+  myreports: "Privately view the status of your reports and bugs."
+  help: "Commands, linking and useful server links."
+  link: "Link your Minecraft account using its one-time code."
+  unlink: "Learn how to securely unlink your Minecraft account."
+  case: "Open a staff report, bug or dupe case."
+  watch: "Manage Auction House watch alerts."
+  watch-add: "Watch new matching auction listings."
+  watch-list: "List your watched searches."
+  watch-remove: "Remove a watched search."
+  notifications: "Manage private Discord alerts."
+  notifications-show: "Show your private alert settings."
+  notifications-set: "Enable or disable an alert."
+  report-message: "Report message"
+  me: "View your linked Minecraft profile."
+  player: "Find a profile by Minecraft name."
+  user: "Find a profile by linked Discord user."
+options:
+  search: "Search items using the same search terms as /ah in Minecraft."
+  player: "Minecraft username (optional for your own account)."
+  user: "Linked Discord user."
+  code: "The private code from /discord link in Minecraft."
+  category: "Leaderboard category."
+  type: "Case type."
+  id: "Case ID."
+  watch-id: "Watch ID from /watch list."
+  notification-category: "Alert category."
+  enabled: "Whether to receive these alerts."
+boards:
+  money: "Money"
+  kills: "Kills"
+  deaths: "Deaths"
+  playtime: "Playtime"
+  keys: "Keys"
+embeds:
+  auction:
+    title: "Auction House"
+    description: "**%query%** · Newest first\nBuy in-game with **/ah**."
+    # One field per offer. Only configured Markdown is formatted; player text stays literal.
+    listing:
+      name: "%item%  ×%quantity%"
+      value: "**%price%**\nSeller: %seller% · Time left: %time_left%"
+      inline: false
+    empty:
+      name: "No listings found"
+      value: "Try another search or check back later.\nList your own items with **/ah** in Minecraft."
+  staff:
+    title: "%category%"
+    description: "%entries%"
+  profile:
+    title: "%player%'s Profile"
+    description: "%rank% • %status%"
+    fields:
+      balance: {name: "Balance", value: "%money%", inline: true}
+      keys: {name: "Keys", value: "%keys%", inline: true}
+      playtime: {name: "Playtime", value: "%playtime%", inline: true}
+      kills: {name: "Player Kills", value: "%player_kills%", inline: true}
+      deaths: {name: "Deaths", value: "%deaths%", inline: true}
+      mobs: {name: "Mob Kills", value: "%mob_kills%", inline: true}
+      tag: {name: "Name Tag", value: "%suffix%", inline: true}
+  balance:
+    title: "%player%'s Balance"
+    fields:
+      balance: {name: "Money", value: "%money%", inline: true}
+  keys:
+    title: "%player%'s Keys"
+    fields:
+      keys: {name: "Keys", value: "%keys%", inline: true}
+  server:
+    title: "ShotSurvival"
+    description: "%state%"
+    fields:
+      address: {name: "Join", value: "%address%", inline: true}
+      players: {name: "Players", value: "%players% / %max_players%", inline: true}
+      version: {name: "Minecraft", value: "%version%", inline: true}
+  status:
+    title: "%status_title%"
+    description: "%status_description%"
+    fields:
+      address: {name: "Server", value: "%address%", inline: true}
+      version: {name: "Minecraft", value: "%version%", inline: true}
+  online:
+    title: "Online Players • %total%"
+    description: "%entries%"
+  top:
+    title: "%category% Leaderboard"
+    description: "%entries%"
+  events:
+    title: "Server Event"
+    fields:
+      name: {name: "Event", value: "%event%", inline: true}
+      phase: {name: "Status", value: "%phase%", inline: true}
+      participants: {name: "Participants", value: "%participants%", inline: true}
+    description: "Use /event in Minecraft for participation."
+  myreports:
+    title: "Your Reports & Bugs"
+    description: "%entries%"
+  help:
+    title: "ShotSurvival • Help"
+    description: "Use /discord link in Minecraft, click to copy your five-letter code, then use /link here. That's it!\n\n/profile me • /profile player • /profile user\n/balance • /keys • /server • /online\n/top • /events • /auction • /watch • /notifications • /myreports\nRight-click a message → Apps → Report message\nStaff: /staff\n\nJoin: shotsurvival.net"
+  case:
+    title: "%type% • %id%"
+    description: "%summary%"
+    fields:
+      status: {name: "Status", value: "%status%", inline: true}
+      assigned: {name: "Assigned Staff", value: "%assigned%", inline: true}
+      player: {name: "Players", value: "%players%", inline: false}
+      category: {name: "Category / Detection", value: "%category%", inline: true}
+      value: {name: "Cash Value", value: "%value%", inline: true}
+      hold: {name: "Cash Hold", value: "%hold%", inline: true}
+      evidence: {name: "Evidence", value: "%evidence%", inline: false}
+      location: {name: "Location", value: "%location%", inline: false}
+  history:
+    title: "Case History • %id%"
+    description: "%entries%"
+  confirmation:
+    title: "Confirm • %action%"
+    description: "Case: %id%\nRecipient: %recipient%\nReason: %reason%\n\nThis action affects physical cash. Check these details before confirming."
+case-types:
+  report: "Report"
+  bug: "Bug"
+  dupe: "Dupe Case"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  unavailable: "This service is temporarily unavailable. Please try again shortly."
+  no-permission: "You do not have permission to do this."
+  link-required: "Link your Minecraft account first: use /discord link in Minecraft, then /link here."
+  already-linked: "This account is already linked or is still in its unlink cooldown."
+  invalid-code: "This code is invalid, expired or already used. Create a new code in Minecraft."
+  linked: "Your Minecraft and Discord accounts are now linked."
+  unlinked: "Your Discord account has been unlinked."
+  unlink-in-game: "Use /discord unlink in Minecraft and confirm there."
+  player-not-found: "That Minecraft player could not be found."
+  rate-limited: "Please wait a moment before trying again."
+  stale-case: "This case has changed. Refresh it before taking another action."
+  case-updated: "Case updated."
+  invalid-action: "This action is unavailable for the current case."
+  invalid-search: "This auction search is invalid. Use item names or the search filters available in /ah."
+  cancelled: "Cancelled."
+  expired: "This interaction expired. Open the command again."
+  guild-only: "Use this command in the ShotSurvival Discord server."
+  invalid-recipient: "Enter the exact name of a known Minecraft recipient."
+  cash-rejected: "The cash action was not confirmed (%reason%). Check the case history before trying again."
+  loading: "Loading the latest data. Use Refresh in a moment."
+  watch-empty: "You have no auction watches. Add one with /watch add."
+  watch-list: "Your auction watches:\n%entries%"
+  watch-added: "Watching %query% as #%id%. New matching listings will be sent privately."
+  watch-removed: "Auction watch removed."
+  watch-missing: "That watch was not found."
+  watch-limit: "You have reached the auction watch limit. Remove one before adding another."
+  watch-duplicate: "You are already watching that search."
+  watch-alert: "New /ah listings for %query%:\n%entries%\nBuy in Minecraft with /ah."
+  notifications-show: "Private alerts: watches %watch%, events %events%, reports %reports%."
+  notifications-updated: "%category% alerts are now %state%."
+  event-alert: "%event% is now %phase%. Join with /event in Minecraft."
+  report-alert: "Your case %id% is now %status%. Use /myreports for the latest status."
+  report-submitted: "Report %id% was sent to staff. Follow its status with /myreports."
+  duplicate-report: "You already reported this message."
+  details-required: "Please give staff a reason of at least three characters."
+  minecraft:
+    disabled: "&cThe Discord bot is not configured yet."
+    link-code: "&fYour Discord code: &a%code% &7(click to copy)&f. In Discord use &a/link code:%code%&f. Expires in %seconds% seconds."
+    link-code-hover: "&aClick to copy %code%"
+    unlink-confirm: "&c[Unlink Discord account]"
+    unlink-confirm-hover: "&fClick to confirm. Expires in 60 seconds."
+    linked: "&aLinked to Discord as &f%user%&a."
+    unlinked: "&aYour Discord account is unlinked."
+    unavailable: "&cDiscord is temporarily unavailable. Please try again shortly."
+    invalid-code: "&cThis confirmation is invalid or expired."
+    already-linked: "&cAlready linked, or unlink cooldown is still active."
+    no-permission: "&cYou do not have permission."
+    rate-limited: "&cPlease wait before trying again."
+    usage: "&f/discord link &7| &f/discord unlink &7| &f/discord bot status &7| &f/discord bot restarting"
+    status: "&fDiscord: &a%state%"

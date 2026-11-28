@@ -1,0 +1,157 @@
+# ============================================================
+# SHOTZOKCORE - RANKS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Reload with /ranks reload.
+# OWNER-MANAGED ranks, creator items, rank checks, and messages stay removed
+# when deleted.
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+menu:
+  title: "&8ʀᴀɴᴋꜱ"
+  size: 27
+  # OWNER-MANAGED: these entries present ranks; they never grant LuckPerms data.
+  # LuckPerms requirements and AH listing limits belong to their owning configs.
+  # Example there: permission shotzokcore.auction.limit.rank, limit 15.
+  ranks:
+    survival-plus:
+      enabled: true
+      slot: 12
+      material: NETHERITE_INGOT
+      name: "&#00FFCD&lSurvival+"
+      lore:
+        - "&fPerks:"
+        - "&7- 6 extra homes (9 total)"
+        - "&7- 1 key every minute anywhere in the world"
+        - "&7- 10s Spawn cooldown"
+        - "&7- 5s Home cooldown"
+        - "&7- Priority queue when needed"
+        - "&7- Custom + nametag"
+        - "&7- Challenge auto claim setting"
+        - "&7- Shorter TPA request cooldown"
+        - "&a/store to Purchase!"
+        - "&f- &eChallenge auto claim"
+        - "&f- &eShorter TPA request cooldown"
+    creator:
+      enabled: true
+      slot: 14
+      material: REDSTONE
+      name: "&#FF005B&lCreator"
+      command: "creator"
+      lore:
+        - "&7Create content for ShotSurvival"
+        - "&7and unlock the Creator rank"
+        - "&7"
+        - "&7Click to view requirements"
+  close:
+    enabled: false
+    slot: 22
+    material: BARRIER
+    name: "&cClose"
+    lore:
+      - "&7Close the ranks menu."
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+creator-menu:
+  title: "&8ᴄʀᴇᴀᴛᴏʀ"
+  size: 27
+  # OWNER-MANAGED: creator information entries are never regenerated.
+  items:
+    requirements:
+      enabled: true
+      slot: 12
+      material: BOOK
+      name: "&fMain Requrements"
+      lore:
+        - "&7(only need 1)"
+        - "&7- 500 views on a YouTube video"
+        - "&7- 3500 views on a TikTok video"
+        - "&7- 3000 views on a YouTube Short"
+        - "&7  or Instagram Reel"
+        - "&7- 5 average live viewers on Twitch"
+        - "&7  or YouTube live"
+        - "&7- 15 average live viewers on TikTok"
+        - "&7  or YouTube Shorts live"
+    notices:
+      enabled: true
+      slot: 11
+      material: PAPER
+      name: "&fNotices"
+      lore:
+        - "&7- The content must be focused on"
+        - "&7ShotSurvival"
+        - "&7- The server IP must shown at"
+        - "&7  some point on screen or included"
+        - "&7  in the description"
+        - "&7- You must provide analytics to prove"
+        - "&7  the views and engagement are legitimate"
+        - "&7- Botted or artificially boosted views"
+        - "&7  will not count"
+        - "&7- Large raids or shoutouts may be"
+        - "&7  excluded from livestream averages"
+        - "&7"
+        - "&7- The Creator Rank lasts for 30 days and"
+        - "&7  gives you the same benefits as"
+        - "&7  Survival+ rank for free"
+    application:
+      enabled: true
+      slot: 14
+      material: WRITABLE_BOOK
+      name: "&fApply"
+      lore:
+        - "&7Open a ticket in the /Discord"
+  close:
+    enabled: false
+    slot: 22
+    material: BARRIER
+    name: "&cClose"
+    lore:
+      - "&7Close the creator menu."
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+# ------------------------------------------------------------
+# RANK CHECK
+# ------------------------------------------------------------
+check-rank:
+  permission: "shotzokcore.ranks.check"
+  # Groups here are treated as the absence of a purchased/staff rank.
+  ignored-groups:
+    - "default"
+  # OWNER-MANAGED: these names override LuckPerms display names.
+  display-names:
+    survival-plus: "Survival+"
+    creator: "Creator"
+  time-format:
+    maximum-parts: 2
+    separator: " "
+    days: "%value%d"
+    hours: "%value%h"
+    minutes: "%value%m"
+    seconds: "%value%s"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+# OWNER-MANAGED: removed messages remain absent.
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can open the ranks menu"
+  reloaded: "&aRanks configuration reloaded"
+  check-rank-player-only: "&cOnly players can use /checkrank"
+  check-rank-usage: "&cUsage: /checkrank"
+  check-rank-unavailable: "&cYour rank could not be checked right now"
+  check-rank-none: "&7You do not currently have a timed or permanent rank"
+  check-rank-permanent: "&aYour rank is &f%rank%&a and does not expire"
+  check-rank-temporary: "&aYour &f%rank% &arank expires in &f%time%"

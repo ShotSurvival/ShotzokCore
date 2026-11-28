@@ -1,0 +1,98 @@
+# ============================================================
+# SHOTZOKCORE - PROFILE
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Reload with /profile reload.
+# OWNER-MANAGED GUI items and slots stay removed when an owner deletes them.
+
+# ------------------------------------------------------------
+# METADATA
+# ------------------------------------------------------------
+config-migrations:
+  phase8: 1
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+keys:
+  currency: "Keys"
+
+luckperms:
+  cosmetic-priority: 90
+
+format:
+  none: "&7None"
+  max-level: "Max"
+  money-unavailable: "&7Unavailable"
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+gui:
+  title: "&8%player%'s ᴘʀᴏꜰɪʟᴇ"
+  size: 27
+  # OWNER-MANAGED: configured positions are never relocated or restored.
+  slots:
+    head: 10
+    keys: 13
+    playtime: 15
+    stats: 14
+    cosmetics: 16
+    back: 18
+    money: 12
+  # OWNER-MANAGED: item text and membership remain owner authority.
+  items:
+    head:
+      name: "&f%player%"
+      lore: []
+    level:
+      material: EXPERIENCE_BOTTLE
+      name: "&fLevel"
+      lore:
+        - "&7Level: &6%level%"
+        - "&7XP: &6%xp%"
+    keys:
+      material: TRIAL_KEY
+      name: "&fKeys"
+      lore:
+        - "&6%keys%"
+    playtime:
+      material: CLOCK
+      name: "&fPlaytime"
+      lore:
+        - "&6%playtime%"
+    stats:
+      material: TNT
+      name: "&fSurvival Stats"
+      lore:
+        - "&7Deaths: &6%deaths%"
+        - "&7Mob Kills: &6%mob_kills%"
+        - "&7Player Kills: &6%player_kills%"
+    cosmetics:
+      material: NAME_TAG
+      name: "&fCosmetics"
+      lore:
+        - "&7Name Color: %name_color%"
+        - "&7Name Tag: %suffix%"
+    back:
+      material: ARROW
+      name: "&fBack"
+      lore: []
+    money:
+      material: EMERALD
+      name: "&fMoney"
+      lore:
+        - "&7Balance: &a%money%"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command."
+  player-not-found: "&cThat player could not be found."
+  reloaded: "&aProfile config reloaded."

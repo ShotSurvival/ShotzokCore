@@ -1,0 +1,112 @@
+# ============================================================
+# SHOTZOKCORE - VANISH
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds use enabled, a Bukkit sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /vanish reload.
+# Player vanish/reconnect state is stored separately in data/vanish.yml.
+# OWNER-MANAGED feedback, menu, container-view, messages, and sounds stay removed.
+
+# ------------------------------------------------------------
+# BEHAVIOR AND FEEDBACK
+# ------------------------------------------------------------
+feedback:
+  use-actionbar: true
+  cooldown-millis: 750
+
+mob-spawning:
+  disable-while-vanished: true
+
+# OPs and currently vanished staff see each other's skin as a floating head.
+# The actual player stays hidden; neither player's game mode changes.
+staff-heads:
+  enabled: true
+
+# ------------------------------------------------------------
+# GUI AND CONTAINER PRESENTATION
+# ------------------------------------------------------------
+# Synthetic toggle example (comment only): slot 11 with separate enabled and
+# disabled materials; configuring presentation never grants vanish permission.
+menu:
+  title: "&8ᴠᴀɴɪꜱʜ"
+  size: 27
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  vanish-toggle:
+    slot: 11
+    enabled-material: LIME_DYE
+    disabled-material: RED_DYE
+    name: "&fVanish: %status%"
+    lore:
+      - "&eClick to toggle"
+  reconnect-toggle:
+    slot: 15
+    enabled-material: LIME_DYE
+    disabled-material: RED_DYE
+    name: "&fReconnect: %status%"
+    lore:
+      - "&eClick to toggle"
+  status:
+    enabled: "&aON"
+    disabled: "&cOFF"
+
+container-view:
+  title: "&8ᴄᴏɴᴛᴀɪɴᴇʀ"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: "&8[&dVanish&8] "
+  enabled: "&aVanish enabled."
+  disabled: "&cVanish disabled."
+  already-enabled: "&eVanish is already enabled."
+  already-disabled: "&eVanish is already disabled."
+  restored: "&aVanish restored."
+  reconnect-enabled: "&aVanish will restore after reconnecting."
+  reconnect-disabled: "&eVanish will turn off after reconnecting."
+  drop-blocked: "&cYou cannot drop items while vanished."
+  pickup-blocked: "&cYou cannot pick up items while vanished."
+  container-read-only: "&eContainers are read-only while vanished."
+  usage: "&cUsage: /vanish [on|off|toggle|reload]"
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can use this command."
+  reloaded: "&aVanish config reloaded."
+  combat-blocked: "&cYou cannot attack while vanished."
+  # Shown to everyone else when a staff member toggles vanish, so it
+  # looks like an ordinary join or leave. Set to "" to send nothing.
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  menu-open:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.7
+    pitch: 1.2
+  menu-toggle:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.7
+    pitch: 1.0
+  enabled:
+    enabled: true
+    sound: BLOCK_BEACON_ACTIVATE
+    volume: 0.8
+    pitch: 1.3
+  disabled:
+    enabled: true
+    sound: BLOCK_BEACON_DEACTIVATE
+    volume: 0.8
+    pitch: 1.0
+  blocked:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 0.7
+    pitch: 0.7

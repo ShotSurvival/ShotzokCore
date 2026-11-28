@@ -1,0 +1,14 @@
+package com.shotzok.economy.sell;
+
+public enum SellStorageStatus {
+    APPLIED,
+    ALREADY_APPLIED,
+    CONFLICTING_IDEMPOTENCY_KEY,
+    MONEY_REJECTED,
+    ILLEGAL_STATE,
+    NOT_FOUND,
+    ROUTING_CONFLICT,
+    COMMIT_OUTCOME_UNKNOWN,
+    STORAGE_UNAVAILABLE,
+    SERVICE_CLOSING
+}

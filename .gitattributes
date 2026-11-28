@@ -1,0 +1,21 @@
+# Normalize every text file to LF in the repository and check it out as LF on
+# every platform, including Windows. This is required, not cosmetic: the config
+# release gate asserts byte-exact sizes and SHA-256 values for
+# production-configs/ against docs/CONFIG-RELEASE-MANIFEST.tsv, requires each
+# bundled resource to be byte-identical to its production copy, and matches
+# multi-line literals inside Java sources. A core.autocrlf checkout rewrites
+# those bytes and fails the gate even though the committed content is correct.
+* text=auto eol=lf
+
+# Windows batch depends on CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets are never line-ending converted. These are declared explicitly
+# so the result never depends on git's content heuristics.
+*.gz    binary
+*.jar   binary
+*.png   binary
+*.schem binary
+*.ttf   binary
+*.zip   binary

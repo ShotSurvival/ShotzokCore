@@ -1,0 +1,784 @@
+# ============================================================
+# SHOTZOKCORE - KEY SHOP
+# ============================================================
+# Formatting: use ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and are never relocated automatically.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /keyshop reload.
+# OWNER-MANAGED catalogues keep deleted products deleted during runtime loads.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 2
+currency: "keys"
+
+# ------------------------------------------------------------
+# PERMISSIONS AND LUCKPERMS
+# ------------------------------------------------------------
+luckperms:
+  meta-priority: 90
+  active-color-permission: "shotzok.keyshop.active.color."
+  active-suffix-permission: "shotzok.keyshop.active.suffix."
+  name-color-meta-key: "shotzok-name-color"
+
+# ------------------------------------------------------------
+# TIMED KEY REWARD
+# ------------------------------------------------------------
+timed-key-reward:
+  enabled: true
+  permission: "shotzokcore.keyshop.minute-key"
+  interval-seconds: 60
+  amount: 1
+
+# ------------------------------------------------------------
+# TIMED GEAR
+# ------------------------------------------------------------
+# The countdown shown on gear bought with "expires-after-hours".
+# It is added to the outgoing packet only and never written into the
+# item, because the real lore is part of the signature that proves the
+# item came from this shop. %time% becomes "23h 41m", "41m 12s", "12s".
+# Styled like the TPA unsafe-destination warning so the two things that
+# can cost a player something look the same.
+timed-gear:
+  expiry-line:
+    enabled: true
+    format: "&c⚠ Expires in %time%"
+  # Shown on the shop icon and the confirm screen for any product with
+  # "expires-after-hours", so nobody spends Keys on a timed item without
+  # being told. Display only - it is never written into the item, because
+  # the issued item's lore is part of the signature that proves the item
+  # came from this shop. %hours% becomes the product's own lifetime.
+  # The live remaining-blocks counter on gear bought with
+  # "expires-after-blocks". Packet-only for the same reason as the
+  # countdown above. %blocks% is what is left of the budget.
+  block-line:
+    enabled: true
+    format: "&c⚠ %blocks% ʙʟᴏᴄᴋꜱ ʟᴇꜰᴛ"
+  shop-notice:
+    enabled: true
+    format: "&c⚠ ᴇxᴘɪʀᴇꜱ %hours% ʜᴏᴜʀꜱ ᴀꜰᴛᴇʀ ᴘᴜʀᴄʜᴀꜱᴇ"
+    # Shown instead of, or alongside, the line above for a product with a
+    # block budget. A product carrying both limits discloses both.
+    block-format: "&c⚠ ʙʀᴇᴀᴋꜱ ᴀꜰᴛᴇʀ %blocks% ʙʟᴏᴄᴋꜱ ᴍɪɴᴇᴅ"
+
+# ------------------------------------------------------------
+# GUI, ITEMS, AND PREVIEW
+# ------------------------------------------------------------
+balance-item:
+  material: TRIAL_KEY
+  name: "&fBalance:"
+  lore:
+    - "&6%balance% %currency%"
+back-item:
+  material: ARROW
+  name: "&fBack"
+  lore: []
+status:
+  equipped: "&aEquipped"
+  unlocked: "&#FFF000Unequipped"
+  buyable: ""
+  unavailable: "&cNo longer available"
+  not-enough: ""
+  free-cost: "&aFree"
+  buyable-gear: ""
+main-menu:
+  title: "&8ᴋᴇʏ ꜱʜᴏᴘ"
+  size: 27
+  balance-slot: 22
+  colors-slot: 10
+  featured-slot: 12
+  suffixes-slot: 14
+  back-slot: 18
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  colors-item:
+    material: LIME_BANNER
+    name: "&fTag Colors"
+    lore: []
+  featured-item:
+    material: COMPASS
+    name: "&fLimited Time"
+    lore: []
+  suffixes-item:
+    material: NAME_TAG
+    name: "&fName Tags"
+    lore: []
+  gear-slot: 16
+  gear-item:
+    material: SPECTRAL_ARROW
+    name: "&fGear"
+    lore: []
+category-menu:
+  colors-title: "&8ᴛᴀɢ ᴄᴏʟᴏᴜʀꜱ"
+  suffixes-title: "&8ɴᴀᴍᴇ ᴛᴀɢꜱ"
+  featured-title: "&8ʟɪᴍɪᴛᴇᴅ ᴛɪᴍᴇ"
+  size: 54
+  balance-slot: 49
+  back-slot: 45
+  item-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+  filler:
+    enabled: false
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  lore:
+    locked:
+      - "&6%cost%"
+    unlocked:
+      - "%status%"
+    equipped:
+      - "%status%"
+    unavailable:
+      - "%status%"
+      - "&fOnly players who already own this can equip it"
+    not-enough:
+      - "&6%cost%"
+    gear:
+      - "&6%cost%"
+  gear-title: "&8ɢᴇᴀʀ"
+  enchantments:
+    header: ""
+    line: "&7%enchantment% %level%"
+confirm:
+  enabled: true
+  title: "&8ᴄᴏɴꜰɪʀᴍ"
+  size: 27
+  item-slot: 13
+  confirm-slot: 15
+  cancel-slot: 11
+  filler:
+    enabled: false
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  confirm-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aConfirm"
+    lore: []
+  cancel-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+preview:
+  enabled: true
+  lore-line: "&7Right-click to preview"
+  chat: "&7Preview: &r%preview%"
+  actionbar: "&7Preview: &r%preview%"
+  sample-tag: " [Tag]"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: CHAT
+  player-only:
+    text: "&cOnly players can use this command"
+    delivery: CHAT
+  reloaded:
+    text: "&aKey shop reloaded"
+    delivery: CHAT
+  equipped:
+    text: "&aEquipped"
+    delivery: CHAT
+  unequipped:
+    text: "&aUnequipped"
+    delivery: CHAT
+  unavailable:
+    text: "&cItem no longer available"
+    delivery: CHAT
+  not-enough:
+    text: "&cYou need %price% keys for that item"
+    delivery: CHAT
+  economy-unavailable:
+    text: "&cCurrency %currency% is not available yet"
+    delivery: CHAT
+  luckperms-unavailable:
+    text: "&cLuckPerms is not available"
+    delivery: CHAT
+  purchased:
+    text: "&aPurchased %item%"
+    delivery: CHAT
+  admin-usage:
+    text: "&cUsage: /keyshop admin <grant|revoke|equip|unequip> <player> <item-id>"
+    delivery: CHAT
+  admin-player-not-found:
+    text: "&c%player% must be online."
+    delivery: CHAT
+  admin-item-not-found:
+    text: "&cUnknown keyshop item: %item%"
+    delivery: CHAT
+  admin-cosmetic-only:
+    text: "&c%item% is not a cosmetic unlock."
+    delivery: CHAT
+  admin-equip-failed:
+    text: "&cCould not equip %item% for %player%."
+    delivery: CHAT
+  admin-granted:
+    text: "&aGranted %item% &ato &f%player%&a."
+    delivery: CHAT
+  admin-revoked:
+    text: "&aRevoked %item% &afrom &f%player%&a."
+    delivery: CHAT
+  admin-equipped:
+    text: "&aEquipped %item% &afor &f%player%&a."
+    delivery: CHAT
+  admin-unequipped:
+    text: "&aUnequipped the %item% category for &f%player%&a."
+    delivery: CHAT
+  inventory-full:
+    text: "&cMake room in your inventory before buying this item."
+    delivery: CHAT
+  delivery-failed:
+    text: "&cThe item could not be delivered safely. Please contact staff if Keys were charged."
+    delivery: CHAT
+  # Sent when timed gear runs out and is destroyed. %item% is the item's
+  # display name without its colours, so it takes the colour used here.
+  gear-expired:
+    text: "&#FF8C00%item% &7expired and crumbled to dust."
+    delivery: CHAT
+  # Sent when gear runs out of blocks instead of time. Kept separate from
+  # gear-expired because telling a player their pickaxe "expired" when they
+  # mined it to the last block is the wrong explanation.
+  gear-worn-out:
+    text: "&#FF8C00%item% &7broke after its last block."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: false
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 1.2
+  click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.4
+    pitch: 1.0
+  buy:
+    enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.7
+    pitch: 1.3
+  equip:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.4
+    pitch: 1.4
+  unequip:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 0.8
+  failed:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.1
+  preview:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.7
+    pitch: 1.6
+
+# ------------------------------------------------------------
+# OWNER-MANAGED CATALOGUES
+# ------------------------------------------------------------
+# OWNER-MANAGED: entries under colors, suffixes, and gear are never restored after deletion.
+colors:
+  launch_blue:
+    name: "&#31A6CB\"&#31A6CBL&#2C97C9a&#2689C8u&#217AC6n&#1B6BC4c&#1B6BC4h\" &#31A6CBN&#2C97C9a&#2689C8m&#217AC6e Tag Color"
+    material: BLUE_DYE
+    price: 0
+    value: "&#31A6CB"
+    permission: "shotzok.keyshop.color.launch_blue"
+    slot: 100
+    featured: true
+    still-buyable: false
+  red:
+    name: "&cRed Name Tag"
+    material: RED_DYE
+    price: 25
+    value: "&c"
+    permission: "shotzok.keyshop.color.red"
+    slot: 10
+    still-buyable: true
+  aqua:
+    name: "&bAqua Name Tag"
+    material: LIGHT_BLUE_DYE
+    price: 25
+    value: "&b"
+    permission: "shotzok.keyshop.color.aqua"
+    slot: 14
+    still-buyable: false
+  lime:
+    name: "&aLime Name Tag"
+    material: LIME_DYE
+    price: 25
+    value: "&a"
+    permission: "shotzok.keyshop.color.lime"
+    slot: 12
+    still-buyable: true
+  gold:
+    name: "&6Gold Name Tag"
+    material: ORANGE_DYE
+    price: 35
+    value: "&6"
+    permission: "shotzok.keyshop.color.gold"
+    slot: 13
+    featured: true
+    still-buyable: true
+  pink:
+    name: "&dPink Name Tag"
+    material: PINK_DYE
+    price: 12
+    value: "&d"
+    permission: "shotzok.keyshop.color.pink"
+    slot: 11
+    still-buyable: true
+  purple:
+    name: "&5Purple Name Tag"
+    material: PURPLE_DYE
+    price: 35
+    value: "&5"
+    permission: "shotzok.keyshop.color.purple"
+    slot: 11
+    still-buyable: true
+suffixes:
+  launch:
+    name: "&8[&fLaunch&8]"
+    material: WIND_CHARGE
+    price: 0
+    value: " &8[&fLaunch&8]"
+    permission: "shotzok.keyshop.suffix.launch"
+    slot: 100
+    featured: true
+    still-buyable: false
+  grinder:
+    name: "&8[&fGrind&8]"
+    material: DIAMOND_PICKAXE
+    price: 300
+    value: " &8[&fGrind&8]"
+    permission: "shotzok.keyshop.suffix.grind"
+    slot: 11
+    still-buyable: true
+  builder:
+    name: "&8[&fBuild&8]"
+    material: BRICKS
+    price: 200
+    value: " &8[&fBuild&8]"
+    permission: "shotzok.keyshop.suffix.build"
+    slot: 12
+    still-buyable: true
+  rich:
+    name: "&8[&fRich&8]"
+    material: EMERALD
+    price: 800
+    value: " &8[&fRich&8]"
+    permission: "shotzok.keyshop.suffix.rich"
+    slot: 13
+    still-buyable: true
+  broke:
+    name: "&8[&fBroke&8]"
+    material: COAL
+    price: 25
+    value: " &8[&fBroke&8]"
+    permission: "shotzok.keyshop.suffix.broke"
+    slot: 14
+    still-buyable: true
+  aura:
+    name: "&8[&fAura&8]"
+    material: AMETHYST_SHARD
+    price: 500
+    value: " &8[&fAura&8]"
+    permission: "shotzok.keyshop.suffix.aura"
+    slot: 15
+    still-buyable: true
+  farmer:
+    name: "&8[&fFarm&8]"
+    material: WHEAT
+    price: 200
+    value: " &8[&fFarm&8]"
+    permission: "shotzok.keyshop.suffix.farm"
+    slot: 10
+    still-buyable: true
+  lag:
+    name: "&8[&fLag&8]"
+    material: BARRIER
+    price: 150
+    value: " &8[&fLag&8]"
+    permission: "shotzok.keyshop.suffix.lag"
+    slot: 16
+    still-buyable: true
+  fast:
+    name: "&8[&fFast&8]"
+    material: ENCHANTED_GOLDEN_APPLE
+    price: 300
+    value: " &8[&fFast&8]"
+    permission: "shotzok.keyshop.suffix.fast"
+    slot: 19
+    still-buyable: true
+  greedy:
+    name: "&8[&fgreedy&8]"
+    material: RAW_GOLD
+    price: 2
+    value: " &8[&fgreedy&8]"
+    permission: "shotzok.keyshop.suffix.greedy"
+    slot: 20
+    still-buyable: true
+  star1:
+    name: "&8[&f★&8]"
+    material: NETHER_STAR
+    price: 500
+    value: " &8[&f★&8]"
+    permission: "shotzok.keyshop.suffix.star"
+    slot: 200
+    still-buyable: true
+    featured: true
+
+# Enchantments map Bukkit enchantment identifiers to positive levels.
+# Optional armor trim example (do not uncomment without choosing a live gear item):
+#   trim:
+#     pattern: SPIRE
+#     material: AMETHYST
+gear:
+  netherite_sword:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ꜱᴡᴏʀᴅ"
+    material: NETHERITE_SWORD
+    price: 650
+    amount: 1
+    slot: 10
+    still-buyable: true
+    commands: []
+    enchantments:
+      sharpness: 5
+      unbreaking: 3
+      mending: 1
+      sweepingedge: 3
+      fireaspect: 2
+  netherite_pickaxe_fortune:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴘɪᴄᴋᴀxᴇ"
+    material: NETHERITE_PICKAXE
+    price: 500
+    amount: 1
+    slot: 11
+    still-buyable: true
+    commands: []
+    enchantments:
+      efficiency: 5
+      unbreaking: 3
+      fortune: 3
+      mending: 1
+  netherite_pickaxe:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴘɪᴄᴋᴀxᴇ"
+    material: NETHERITE_PICKAXE
+    price: 500
+    amount: 1
+    slot: 12
+    still-buyable: true
+    commands: []
+    enchantments:
+      efficiency: 5
+      unbreaking: 3
+      "silk touch": 1
+      mending: 1
+  netherite_helmet:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʜᴇʟᴍᴇᴛ"
+    material: NETHERITE_HELMET
+    price: 800
+    amount: 1
+    slot: 13
+    still-buyable: true
+    commands: []
+    enchantments:
+      protection: 4
+      unbreaking: 3
+      "aqua affinity": 1
+      mending: 1
+      respiration: 3
+  netherite_chestplate:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴄʜᴇꜱᴛᴘʟᴀᴛᴇ"
+    material: NETHERITE_CHESTPLATE
+    price: 800
+    amount: 1
+    slot: 14
+    still-buyable: true
+    commands: []
+    enchantments:
+      protection: 4
+      unbreaking: 3
+      mending: 1
+  netherite_leggings:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʟᴇɢɢɪɴɢꜱ"
+    material: NETHERITE_LEGGINGS
+    price: 800
+    amount: 1
+    slot: 15
+    still-buyable: true
+    commands: []
+    enchantments:
+      protection: 4
+      unbreaking: 3
+      mending: 1
+      "swift sneak": 3
+  netherite_boots:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʙᴏᴏᴛꜱ"
+    material: NETHERITE_BOOTS
+    price: 800
+    amount: 1
+    slot: 16
+    still-buyable: true
+    commands: []
+    enchantments:
+      protection: 4
+      unbreaking: 3
+      mending: 1
+      "feather falling": 4
+      "soul speed": 3
+      "depth strider": 3
+  netherite_axe:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴀxᴇ"
+    material: NETHERITE_AXE
+    price: 300
+    amount: 1
+    slot: 19
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      efficiency: 5
+      sharpness: 5
+  mythic_axe_prime:
+    name: "&#FF8C00ᴍʏᴛʜɪᴄ ᴀxᴇ"
+    material: NETHERITE_AXE
+    price: 900
+    amount: 1
+    slot: 23
+    still-buyable: true
+    commands: []
+    hide-enchantments: true
+    expires-after-hours: 24
+    item-lore:
+      - "&8ᴛʀᴇᴇ ᴅᴇꜱᴛʀᴏʏᴇʀ"
+      - "&8ɴᴇᴠᴇʀ ᴅᴜʟʟꜱ"
+    enchantments:
+      efficiency: 10
+      unbreaking: 3
+      mending: 1
+      sharpness: 5
+  mythic_pickaxe_prime:
+    name: "&#FF8C00ᴍʏᴛʜɪᴄ ᴘɪᴄᴋᴀxᴇ"
+    material: NETHERITE_PICKAXE
+    price: 900
+    amount: 1
+    slot: 24
+    still-buyable: true
+    commands: []
+    hide-enchantments: true
+    # Blocks instead of hours: this one lasts until it is mined out, however
+    # long that takes. Set expires-after-hours as well to cap it in time too,
+    # in which case whichever runs out first ends it.
+    expires-after-blocks: 3500
+    item-lore:
+      - "&8ᴍᴏᴜɴᴛᴀɪɴ ʙʀᴇᴀᴋᴇʀ"
+      - "&8ɴᴇᴠᴇʀ ᴅᴜʟʟꜱ"
+    enchantments:
+      efficiency: 10
+      unbreaking: 3
+      mending: 1
+      fortune: 3
+  netherite_shovel:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ꜱʜᴏᴠᴇʟ"
+    material: NETHERITE_SHOVEL
+    price: 400
+    amount: 1
+    slot: 20
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      efficiency: 5
+      fortune: 3
+  mace:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴍᴀᴄᴇ"
+    material: MACE
+    price: 1100
+    amount: 1
+    slot: 21
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      "wind burst": 3
+      density: 5
+      "fire aspect": 2
+  breachmace:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴍᴀᴄᴇ"
+    material: MACE
+    price: 1100
+    amount: 1
+    slot: 22
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      "wind burst": 3
+      breach: 4
+      "fire aspect": 2
+  netherite_spear:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ꜱᴘᴇᴀʀ"
+    material: NETHERITE_SPEAR
+    price: 800
+    amount: 1
+    slot: 30
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      "fire aspect": 2
+      looting: 3
+      knockback: 2
+      sharpness: 5
+      lunge: 3
+  TNT:
+    name: "TNT"
+    material: TNT
+    price: 75
+    amount: 16
+    # Delivers without custom item meta, so it merges with ordinary TNT.
+    stack-with-vanilla: true
+    slot: 23
+    still-buyable: true
+    commands: []
+  end_crystal:
+    name: "End Crystal"
+    material: END_CRYSTAL
+    price: 125
+    amount: 16
+    stack-with-vanilla: true
+    slot: 24
+    still-buyable: true
+    commands: []
+  obsidian:
+    name: "Obsidian"
+    material: OBSIDIAN
+    price: 80
+    amount: 16
+    stack-with-vanilla: true
+    slot: 25
+    still-buyable: true
+    commands: []
+  blast_netherite_leggings:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʟᴇɢɢɪɴɢꜱ"
+    material: NETHERITE_LEGGINGS
+    price: 800
+    amount: 1
+    slot: 28
+    still-buyable: true
+    commands: []
+    enchantments:
+      "blast protection": 4
+      unbreaking: 3
+      mending: 1
+      "swift sneak": 3
+  blast_netherite_boots:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʙᴏᴏᴛꜱ"
+    material: NETHERITE_BOOTS
+    price: 800
+    amount: 1
+    slot: 29
+    still-buyable: true
+    commands: []
+    enchantments:
+      "blast protection": 4
+      unbreaking: 3
+      mending: 1
+      "feather falling": 4
+      "soul speed": 3
+      "depth strider": 3
+  bow:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ʙᴏᴡ"
+    material: BOW
+    price: 550
+    amount: 1
+    slot: 31
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      infinity: 1
+      flame: 1
+      power: 5
+      punch: 2
+  crossbow:
+    name: "&#00FFF5ᴍʏᴛʜɪᴄ ᴄʀᴏꜱꜱʙᴏᴡ"
+    material: CROSSBOW
+    price: 450
+    amount: 1
+    slot: 32
+    still-buyable: true
+    commands: []
+    enchantments:
+      unbreaking: 3
+      mending: 1
+      multishot: 1
+      "quick charge": 3
+  goldenapple:
+    name: "Golden Apple"
+    material: GOLDEN_APPLE
+    price: 175
+    amount: 16
+    stack-with-vanilla: true
+    slot: 33
+    still-buyable: true
+    commands: []
+  sell_axe:
+    name: "&6Sell Axe"
+    material: GOLDEN_AXE
+    price: 1200
+    amount: 1
+    slot: 34
+    still-buyable: true
+    commands: []
+    hide-enchantments: true
+    expires-after-hours: 15
+    item-lore:
+      - "&7Mine a chest to sell its contents without breaking it."
+      - "&7Filled shulkers keep their box and unsellable items."
+    enchantments:
+      unbreaking: 3

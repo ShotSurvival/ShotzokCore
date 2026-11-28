@@ -1,0 +1,58 @@
+# ============================================================
+# SHOTZOKCORE - LINKS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# %url% is inserted literally and cannot add formatting or click actions.
+# Message text "" sends nothing. Public links must be absolute HTTP(S) URLs.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /store reload, /discord reload, or /website reload.
+# OWNER-MANAGED public links stay removed when an owner deletes them.
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command"
+  reloaded: "&aLinks config reloaded"
+
+# ------------------------------------------------------------
+# OWNER-MANAGED PUBLIC LINKS
+# ------------------------------------------------------------
+# Each URL is displayed to players and opened only as a client-side HTTP(S) link.
+# Example link: url, chat lines, hover text, actionbar text, and one sound.
+links:
+  store:
+    url: "https://store.shotsurvival.net"
+    chat:
+      - "&aStore: &7%url%"
+    hover: "&fClick to open the store"
+    actionbar: "&aLink sent in chat!"
+    sound:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 0.8
+      pitch: 1.2
+  discord:
+    url: "https://discord.gg/Xwd34CNwQj"
+    chat:
+      - "&9Discord: &7%url%"
+    hover: "&fClick to open the Discord"
+    actionbar: "&aLink sent in chat!"
+    sound:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 0.8
+      pitch: 1.2
+  website:
+    url: "https://www.shotsurvival.net"
+    chat:
+      - "&bWebsite: &7%url%"
+    hover: "&fClick to open the website"
+    actionbar: "&alink sent in chat!"
+    sound:
+      enabled: true
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 0.8
+      pitch: 1.2

@@ -1,0 +1,100 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE state
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Java and Gradle outputs
+.gradle/
+**/.gradle/
+build/
+**/build/
+bin/
+**/bin/
+out/
+**/out/
+target/
+**/target/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# Local environment files
+.env
+.env.*
+!.env.example
+secret.txt
+
+# Node.js and Vite outputs
+**/node_modules/
+**/dist/
+**/.vite/
+**/.npm-cache/
+*.local
+
+# Minecraft/Paper local server runtime
+test-server/backups/
+test-server/cache/
+test-server/libraries/
+test-server/logs/
+test-server/versions/
+test-server/world/
+test-server/world_nether/
+test-server/world_the_end/
+test-server/.console_history
+test-server/eula.txt
+test-server/session.lock
+test-server/usercache.json
+test-server/version_history.json
+test-server/ops.json
+test-server/whitelist.json
+test-server/banned-*.json
+
+# Generated Paper/Bukkit server configs
+test-server/bukkit.yml
+test-server/commands.yml
+test-server/help.yml
+test-server/permissions.yml
+test-server/paper.yml
+test-server/purpur.yml
+test-server/spigot.yml
+test-server/config/
+
+# Installed local server plugin jars and generated plugin data
+test-server/plugins/*
+!test-server/plugins/.gitkeep
+test-server/plugins/*.jar
+test-server/plugins/.paper-remapped/
+test-server/plugins/bStats/
+test-server/plugins/AdvancementXP/
+test-server/plugins/DeluxeMenus/
+test-server/plugins/ExcellentCrates/
+test-server/plugins/LuckPerms/
+test-server/plugins/PlaceholderAPI/
+test-server/plugins/ShotzokSettings/
+test-server/plugins/nightcore/
+test-server/plugins/spark/
+
+# Keep local server docs and launch scripts trackable
+!test-server/README-LOCAL.txt
+!test-server/start-server.bat
+!test-server/start-server.ps1
+!test-server/server.properties
+
+# Local secrets; never commit.
+secret.txt

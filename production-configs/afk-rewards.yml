@@ -1,0 +1,112 @@
+# ============================================================
+# SHOTZOKCORE - AFK REWARDS
+# ============================================================
+# Formatting: use & color codes. Placeholders: %seconds%, %amount%, %key_word%.
+# Each account receives its own Keys. Ranked accounts also earn outside AFK areas.
+# Reload areas and rewards with /afkarea reload. Currency must remain keys.
+# OWNER-MANAGED enabled, areas, rewards, and messages stay removed when deleted.
+
+config-version: 1
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+
+# ------------------------------------------------------------
+# REWARDS
+# ------------------------------------------------------------
+rewards:
+  enabled: true
+  currency: keys
+  interval-seconds: 60
+  afk-normal-amount: 1
+  passive-ranked-amount: 1
+  failure-retry-seconds: 10
+  rank-permissions:
+    - shotzokcore.keyshop.minute-key
+  actionbar-countdown: "&6Next Reward in: &f%seconds%s"
+  actionbar-payout: "&a+%amount% %key_word%"
+  actionbar-failed: "&cReward failed; retrying soon ERROR"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  area-usage: "&cUsage: /afkarea <create <name>|delete <name>|list|reload>"
+  area-invalid-id: "&cArea names may only contain letters, numbers, underscores and dashes."
+  area-exists: "&cAFK area &f%area% &calready exists. Delete it first to replace it."
+  area-not-found: "&cAFK area &f%area% &cdoes not exist."
+  area-worldedit-missing: "&cFastAsyncWorldEdit or WorldEdit is required to create an AFK area."
+  area-selection-missing: "&cMake a complete WorldEdit selection first."
+  area-created: "&aCreated AFK area &f%area% &ain world &f%world%&a."
+  area-deleted: "&aDeleted AFK area &f%area%&a."
+  area-list-empty: "&7No AFK areas are configured."
+  area-list: "&eAFK areas &8(&f%count%&8): &f%areas%"
+  area-reloaded: "&aReloaded &f%count% &aAFK area(s)."
+  area-save-failed: "&cThe AFK area could not be saved. Check the console."
+  player-only: "&cOnly players can create AFK areas"
+  unavailable: "&cAFK rewards are unavailable"
+
+# ------------------------------------------------------------
+# OWNER-MANAGED AFK AREAS
+# ------------------------------------------------------------
+# /afkarea create writes only this block. WorldEdit is required for creation.
+areas:
+  big:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 103
+      y: 83
+      z: 168
+    max:
+      x: 186
+      y: 106
+      z: 199
+  small1:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 137
+      y: 85
+      z: 200
+    max:
+      x: 163
+      y: 100
+      z: 209
+  small2:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 177
+      y: 83
+      z: 162
+    max:
+      x: 186
+      y: 94
+      z: 167
+  small3:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 178
+      y: 82
+      z: 161
+    max:
+      x: 185
+      y: 92
+      z: 161
+  volc:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 141
+      y: 121
+      z: 182
+    max:
+      x: 154
+      y: 131
+      z: 197

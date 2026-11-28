@@ -1,0 +1,68 @@
+# ============================================================
+# SHOTZOKCORE - MAINTENANCE
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Reload with /maintenance reload.
+# Command changes rewrite only enabled/allowlist blocks after verified backup,
+# atomic write, strict readback, and semantic validation.
+# OWNER-MANAGED enabled, bypass, allowlists, MOTD lines, and messages stay removed.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: false
+
+bypass-op: true
+
+# ------------------------------------------------------------
+# OWNER-MANAGED ALLOWLIST
+# ------------------------------------------------------------
+# Synthetic entry example (comment only): add a UUID to allowed-players and
+# map that UUID to a readable name under allowed-player-names.
+# Identity-bearing production entries are intentionally excluded from this
+# public template. Restore reviewed values offline from a secured backup.
+allowed-players: []
+allowed-player-names: {}
+
+# ------------------------------------------------------------
+# MOTD
+# ------------------------------------------------------------
+motd:
+  enabled: true
+  line-1: "&b&lShotSurvival"
+  line-2: "&c&omaintenance"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: "&9[Shot Survival] "
+  no-permission: "&cYou do not have permission to use this"
+  player-only: "&cOnly players can use this command"
+  reloaded: "&aMaintenance config reloaded"
+  status-on: "&aMaintenance is currently enabled"
+  status-off: "&cMaintenance is currently disabled"
+  enabled: ""
+  disabled: ""
+  already-enabled: "&cMaintenance mode is already enabled"
+  already-disabled: "&cMaintenance mode is already disabled"
+  added: "&aAdded &f%player% &ato the maintenance bypass list"
+  already-added: "&e%player% &7is already on the maintenance bypass list"
+  removed: "&aRemoved &f%player% &afrom the maintenance bypass list"
+  not-found: "&cThat player is not on the maintenance bypass list"
+  player-not-online: "&cThat player must be online Use a UUID to remove offline bypass entries"
+  save-failed: "&cCould not save maintenanceyml Check the console"
+  usage: "&cUsage: /maintenance <on|off|status|reload|add|remove|list>"
+  list-empty: "&7No players are on the maintenance bypass list"
+  list-header: "&7Maintenance bypass players: &f%players%"
+  join-denied:
+    - "&cShotSurvival is now in maintenance"
+    - ""
+    - "&7Please try again soon"
+  kick:
+    - "&cShotSurvival is now in maintenance"
+    - ""
+    - "&7Please try again soon, we'll be back soon"
+  broadcast-enabled: "&aMaintenance mode is now enabled"
+  broadcast-disabled: "&cMaintenance mode is now disabled"

@@ -1,0 +1,628 @@
+# ============================================================
+# SHOTZOKCORE - AUCTION HOUSE
+# ============================================================
+# Formatting uses ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and are never relocated automatically.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /ah reload; owner-managed aliases, limits, and layouts stay removed when deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 14
+enabled: true
+listing-duration-seconds: 86400
+
+# ------------------------------------------------------------
+# RANK LISTING DURATION
+# ------------------------------------------------------------
+# Non-ranked listings use listing-duration-seconds (24h by default).
+# Permission is checked when the listing is created; later rank changes do not alter its expiry.
+rank-benefits:
+  permission: "shotzokcore.auction.limit.rank"
+  listing-duration-seconds: 604800
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  use: "shotzokcore.auction.use"
+  sell: "shotzokcore.auction.sell"
+  buy: "shotzokcore.auction.buy"
+
+# ------------------------------------------------------------
+# WORKER AND LIMITS
+# ------------------------------------------------------------
+# Rank limit example: permission plus maximum-active-listings; lower slots are not relocated.
+worker:
+  batch-size: 50
+  interval-ticks: 1200
+  failure-backoff-ticks: 6000
+  shutdown-timeout-millis: 5000
+limits:
+  maximum-active-listings: 6
+  minimum-price: "0.01"
+  maximum-price: "1000000000.00"
+  maximum-serialized-item-bytes: 1048576
+  permission-overrides:
+    rank:
+      permission: "shotzokcore.auction.limit.rank"
+      maximum-active-listings: 15
+
+# ------------------------------------------------------------
+# GUI, SEARCH, AND ITEMS
+# ------------------------------------------------------------
+# Search aliases map bounded owner terms to material, category, enchantment, or quantity targets.
+confirmation:
+  title: "&8ᴄᴏɴꜰɪʀᴍ"
+  preview-slot: 13
+  confirm-slot: 15
+  cancel-slot: 11
+  confirm-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aConfirm"
+    lore: []
+  cancel-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+browse:
+  title: "&8ᴀᴜᴄᴛɪᴏɴ ʜᴏᴜꜱᴇ [%page%/%pages%]"
+  search-none: "None"
+  default-sort: RECENTLY_LISTED
+  listing-display:
+    lines:
+      price: "&fPrice: &#80FF00%price%"
+      seller: "&fSeller: &#80FF00%seller%"
+      time-left: "&fTime Left: &#80FF00%time_left%"
+      worth: " "
+    unknown-seller: "Unknown seller"
+    worth-unavailable:
+      policy: N_A
+      text: "N/A"
+    countdown:
+      refresh-ticks: 20
+      separator: " "
+      day-suffix: "d"
+      hour-suffix: "h"
+      minute-suffix: "m"
+      second-suffix: "s"
+  slots:
+    search: 47
+    filter: 48
+    previous: 45
+    refresh: 49
+    next: 53
+    yours: 50
+    sell: 51
+  items:
+    filler:
+      enabled: false
+      material: BLACK_STAINED_GLASS_PANE
+      name: "&0."
+      lore: []
+    search:
+      material: OAK_SIGN
+      name: "&fSearch"
+      lore:
+        - "&7Search: %query%"
+        - "%query-clear%&#FFF000Right-click to clear"
+    filter:
+      material: HOPPER
+      name: "&fFilter"
+      lore:
+        - "&7Lowest Price %lowest%"
+        - "&7Highest Price %highest%"
+        - "&7Recently Listed %recent%"
+    previous:
+      material: ARROW
+      name: "&fPrevious Page"
+      lore: []
+    refresh:
+      material: HEAVY_CORE
+      name: "&fRefresh"
+      lore: []
+    next:
+      material: ARROW
+      name: "&fNext Page"
+      lore: []
+    yours:
+      material: CHEST
+      name: "&fYour Items"
+      lore:
+        - "&7Your auctions"
+    sell:
+      material: EMERALD
+      name: "&fSell"
+      lore:
+        - "&7Open the /sell menu"
+search:
+  title: "&8ꜱᴇᴀʀᴄʜ"
+  maximum-query-length: 64
+  maximum-tokens: 8
+  maximum-indexed-listings: 10000
+  rebuild-batch-size: 100
+  input-item:
+    material: PAPER
+    name: "&fType a search"
+    lore: []
+  aliases:
+    stack: "quantity:64"
+    fullstack: "quantity:64"
+    effi: "enchantment:minecraft:efficiency"
+    efficiency: "enchantment:minecraft:efficiency"
+    prot: "enchantment:minecraft:protection"
+    protection: "enchantment:minecraft:protection"
+    fireprot: "enchantment:minecraft:fire_protection"
+    fire_prot: "enchantment:minecraft:fire_protection"
+    fprot: "enchantment:minecraft:fire_protection"
+    fireprotection: "enchantment:minecraft:fire_protection"
+    feather: "enchantment:minecraft:feather_falling"
+    featherfalling: "enchantment:minecraft:feather_falling"
+    feather_falling: "enchantment:minecraft:feather_falling"
+    ff: "enchantment:minecraft:feather_falling"
+    blastprot: "enchantment:minecraft:blast_protection"
+    blast_prot: "enchantment:minecraft:blast_protection"
+    bprot: "enchantment:minecraft:blast_protection"
+    blastprotection: "enchantment:minecraft:blast_protection"
+    projprot: "enchantment:minecraft:projectile_protection"
+    projectileprot: "enchantment:minecraft:projectile_protection"
+    projectile_prot: "enchantment:minecraft:projectile_protection"
+    pprot: "enchantment:minecraft:projectile_protection"
+    projectileprotection: "enchantment:minecraft:projectile_protection"
+    respiration: "enchantment:minecraft:respiration"
+    resp: "enchantment:minecraft:respiration"
+    aqua: "enchantment:minecraft:aqua_affinity"
+    aquaaffinity: "enchantment:minecraft:aqua_affinity"
+    aqua_affinity: "enchantment:minecraft:aqua_affinity"
+    thorns: "enchantment:minecraft:thorns"
+    depth: "enchantment:minecraft:depth_strider"
+    depthstrider: "enchantment:minecraft:depth_strider"
+    depth_strider: "enchantment:minecraft:depth_strider"
+    ds: "enchantment:minecraft:depth_strider"
+    frost: "enchantment:minecraft:frost_walker"
+    frostwalker: "enchantment:minecraft:frost_walker"
+    frost_walker: "enchantment:minecraft:frost_walker"
+    fw: "enchantment:minecraft:frost_walker"
+    binding: "enchantment:minecraft:binding_curse"
+    bindingcurse: "enchantment:minecraft:binding_curse"
+    binding_curse: "enchantment:minecraft:binding_curse"
+    soulspeed: "enchantment:minecraft:soul_speed"
+    soul_speed: "enchantment:minecraft:soul_speed"
+    swiftsneak: "enchantment:minecraft:swift_sneak"
+    swift_sneak: "enchantment:minecraft:swift_sneak"
+    sharp: "enchantment:minecraft:sharpness"
+    sharpness: "enchantment:minecraft:sharpness"
+    smite: "enchantment:minecraft:smite"
+    bane: "enchantment:minecraft:bane_of_arthropods"
+    boa: "enchantment:minecraft:bane_of_arthropods"
+    baneofarthropods: "enchantment:minecraft:bane_of_arthropods"
+    bane_of_arthropods: "enchantment:minecraft:bane_of_arthropods"
+    kb: "enchantment:minecraft:knockback"
+    knockback: "enchantment:minecraft:knockback"
+    fireaspect: "enchantment:minecraft:fire_aspect"
+    fire_aspect: "enchantment:minecraft:fire_aspect"
+    fa: "enchantment:minecraft:fire_aspect"
+    loot: "enchantment:minecraft:looting"
+    looting: "enchantment:minecraft:looting"
+    sweep: "enchantment:minecraft:sweeping_edge"
+    sweeping: "enchantment:minecraft:sweeping_edge"
+    sweepingedge: "enchantment:minecraft:sweeping_edge"
+    sweeping_edge: "enchantment:minecraft:sweeping_edge"
+    silk: "enchantment:minecraft:silk_touch"
+    silktouch: "enchantment:minecraft:silk_touch"
+    silk_touch: "enchantment:minecraft:silk_touch"
+    st: "enchantment:minecraft:silk_touch"
+    unb: "enchantment:minecraft:unbreaking"
+    unbreak: "enchantment:minecraft:unbreaking"
+    unbreaking: "enchantment:minecraft:unbreaking"
+    dura: "enchantment:minecraft:unbreaking"
+    durability: "enchantment:minecraft:unbreaking"
+    fort: "enchantment:minecraft:fortune"
+    fortune: "enchantment:minecraft:fortune"
+    power: "enchantment:minecraft:power"
+    punch: "enchantment:minecraft:punch"
+    flame: "enchantment:minecraft:flame"
+    infinity: "enchantment:minecraft:infinity"
+    inf: "enchantment:minecraft:infinity"
+    luck: "enchantment:minecraft:luck_of_the_sea"
+    luckofthesea: "enchantment:minecraft:luck_of_the_sea"
+    luck_of_the_sea: "enchantment:minecraft:luck_of_the_sea"
+    lots: "enchantment:minecraft:luck_of_the_sea"
+    lure: "enchantment:minecraft:lure"
+    loyalty: "enchantment:minecraft:loyalty"
+    impale: "enchantment:minecraft:impaling"
+    impaling: "enchantment:minecraft:impaling"
+    riptide: "enchantment:minecraft:riptide"
+    rip: "enchantment:minecraft:riptide"
+    channel: "enchantment:minecraft:channeling"
+    channeling: "enchantment:minecraft:channeling"
+    multi: "enchantment:minecraft:multishot"
+    multishot: "enchantment:minecraft:multishot"
+    quickcharge: "enchantment:minecraft:quick_charge"
+    quick_charge: "enchantment:minecraft:quick_charge"
+    qc: "enchantment:minecraft:quick_charge"
+    pierce: "enchantment:minecraft:piercing"
+    piercing: "enchantment:minecraft:piercing"
+    mend: "enchantment:minecraft:mending"
+    mending: "enchantment:minecraft:mending"
+    vanishing: "enchantment:minecraft:vanishing_curse"
+    vanishingcurse: "enchantment:minecraft:vanishing_curse"
+    vanishing_curse: "enchantment:minecraft:vanishing_curse"
+    density: "enchantment:minecraft:density"
+    breach: "enchantment:minecraft:breach"
+    windburst: "enchantment:minecraft:wind_burst"
+    wind_burst: "enchantment:minecraft:wind_burst"
+    wb: "enchantment:minecraft:wind_burst"
+    pearls: "material:minecraft:ender_pearl"
+    pearl: "material:minecraft:ender_pearl"
+    epearl: "material:minecraft:ender_pearl"
+    epearls: "material:minecraft:ender_pearl"
+    helmet: "category:helmet"
+    helmets: "category:helmet"
+    helm: "category:helmet"
+    helms: "category:helmet"
+    chest: "category:chestplate"
+    chestplate: "category:chestplate"
+    chestplates: "category:chestplate"
+    plate: "category:chestplate"
+    leg: "category:leggings"
+    legs: "category:leggings"
+    legging: "category:leggings"
+    leggings: "category:leggings"
+    pants: "category:leggings"
+    boot: "category:boots"
+    boots: "category:boots"
+    sword: "category:sword"
+    swords: "category:sword"
+    pick: "category:pickaxe"
+    picks: "category:pickaxe"
+    pickaxe: "category:pickaxe"
+    pickaxes: "category:pickaxe"
+    axe: "category:axe"
+    axes: "category:axe"
+    shovel: "category:shovel"
+    shovels: "category:shovel"
+    spade: "category:shovel"
+    spades: "category:shovel"
+    hoe: "category:hoe"
+    hoes: "category:hoe"
+    bow: "category:bow"
+    bows: "category:bow"
+    crossbow: "category:crossbow"
+    crossbows: "category:crossbow"
+    trident: "category:trident"
+    tridents: "category:trident"
+    mace: "category:mace"
+    maces: "category:mace"
+    shield: "category:shield"
+    shields: "category:shield"
+    elytra: "category:elytra"
+    wing: "category:elytra"
+    wings: "category:elytra"
+    rod: "category:fishing_rod"
+    rods: "category:fishing_rod"
+    fishingrod: "category:fishing_rod"
+    fishing_rod: "category:fishing_rod"
+    shear: "category:shears"
+    shears: "category:shears"
+    shulker: "category:shulker_box"
+    shulkers: "category:shulker_box"
+    shulkerbox: "category:shulker_box"
+    shulker_box: "category:shulker_box"
+    pot: "category:potion"
+    pots: "category:potion"
+    potion: "category:potion"
+    potions: "category:potion"
+    gap: "material:minecraft:golden_apple"
+    gaps: "material:minecraft:golden_apple"
+    gapple: "material:minecraft:golden_apple"
+    gapples: "material:minecraft:golden_apple"
+    egap: "material:minecraft:enchanted_golden_apple"
+    egaps: "material:minecraft:enchanted_golden_apple"
+    egapple: "material:minecraft:enchanted_golden_apple"
+    egapples: "material:minecraft:enchanted_golden_apple"
+    godapple: "material:minecraft:enchanted_golden_apple"
+    godapples: "material:minecraft:enchanted_golden_apple"
+    notchapple: "material:minecraft:enchanted_golden_apple"
+    notchapples: "material:minecraft:enchanted_golden_apple"
+    rocket: "material:minecraft:firework_rocket"
+    rockets: "material:minecraft:firework_rocket"
+    firework: "material:minecraft:firework_rocket"
+    fireworks: "material:minecraft:firework_rocket"
+    totem: "material:minecraft:totem_of_undying"
+    totems: "material:minecraft:totem_of_undying"
+    crystal: "material:minecraft:end_crystal"
+    crystals: "material:minecraft:end_crystal"
+    echest: "material:minecraft:ender_chest"
+    echests: "material:minecraft:ender_chest"
+    enderchest: "material:minecraft:ender_chest"
+    enderchests: "material:minecraft:ender_chest"
+    obby: "material:minecraft:obsidian"
+    xpbottle: "material:minecraft:experience_bottle"
+    xpbottles: "material:minecraft:experience_bottle"
+    xp_bottle: "material:minecraft:experience_bottle"
+    xp_bottles: "material:minecraft:experience_bottle"
+    enchantedbook: "material:minecraft:enchanted_book"
+    enchantedbooks: "material:minecraft:enchanted_book"
+    enchbook: "material:minecraft:enchanted_book"
+    enchbooks: "material:minecraft:enchanted_book"
+    netherstar: "material:minecraft:nether_star"
+    netherstars: "material:minecraft:nether_star"
+search-input:
+  modern-java: DIALOG
+  bedrock: FORM
+  legacy-java: SIGN
+  fallback: ANVIL
+  timeout-seconds: 60
+  dialog:
+    title: "&fꜱᴇᴀʀᴄʜ"
+    label: "Search"
+    placeholder: "effi 5, pearls, prot 4 helmet"
+    cancel: "&cCancel"
+    search: "&aSearch"
+    width: 300
+  bedrock-form:
+    title: "Search Auction"
+    label: "Search"
+    placeholder: "effi 5, pearls, prot 4 helmet"
+  sign:
+    prompt: "Enter search"
+    default-line: ""
+purchase:
+  title: "&8ᴄᴏɴꜰɪʀᴍ"
+  preview-slot: 13
+  info-slot: 4
+  confirm-slot: 15
+  cancel-slot: 11
+  info-item:
+    material: GOLD_INGOT
+    name: "&fPurchase Details"
+    lore:
+      - "&7Price: &a%price%"
+      - "&7Your balance: &f%balance%"
+  confirm-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aConfirm"
+    lore: []
+  cancel-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+yours:
+  title: "&8ʏᴏᴜʀ ɪᴛᴇᴍꜱ [%page%/%pages%]"
+  slots:
+    filter: 47
+    active: 47
+    sold: 48
+    claimable: 50
+    refresh: 49
+    previous: 45
+    next: 53
+  items:
+    filler:
+      enabled: false
+      material: BLACK_STAINED_GLASS_PANE
+      name: "&0."
+      lore: []
+    filter:
+      material: HOPPER
+      name: "&fFilter"
+      lore:
+        - "%active% &7Active"
+        - "%history% &7History"
+        - "%claimable% &7Claimable"
+    active:
+      material: LIME_DYE
+      name: "&fActive"
+      lore:
+        - "&7Click a listing to cancel it."
+    sold:
+      material: BOOK
+      name: "&fHistory"
+      lore:
+        - "&7Proceeds were paid automatically."
+    claimable:
+      material: CHEST
+      name: "&fClaimable"
+      lore:
+        - "&7Claim your canceled or expired items"
+    refresh:
+      material: HEAVY_CORE
+      name: "&fRefresh"
+      lore: []
+    previous:
+      material: ARROW
+      name: "&fPrevious Page"
+      lore:
+        - "&7Page %page% of %pages%"
+    next:
+      material: ARROW
+      name: "&fNext Page"
+      lore:
+        - "&7Page %page% of %pages%"
+shulker-preview:
+  title: "&8ꜱʜᴜʟᴋᴇʀ ᴘʀᴇᴠɪᴇᴡ"
+  back-slot: 31
+  filler:
+    enabled: false
+    material: BLACK_STAINED_GLASS_PANE
+    name: "&0."
+    lore: []
+  back:
+    material: ARROW
+    name: "&fBack"
+    lore: []
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  player-only:
+    text: "&cThis auction action is player-only."
+    delivery: ACTION_BAR
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: ACTION_BAR
+  backend-disabled:
+    text: "&cThe Auction House is not available yet ERROR"
+    delivery: CHAT
+  invalid-usage:
+    text: "&cUse: /ah sell <price>"
+    delivery: CHAT
+  invalid-price:
+    text: "&cEnter an exact price between %minimum% and %maximum%."
+    delivery: CHAT
+  invalid-item:
+    text: "&cInvalid item"
+    delivery: ACTION_BAR
+  limit-reached:
+    text: "&cPurchase Survival+ for more auction slots"
+    delivery: ACTION_BAR
+  # Shown instead of limit-reached when the player already has a rank limit.
+  limit-reached-upgraded:
+    text: "&cYou have used all of your auction slots"
+    delivery: ACTION_BAR
+  preparing:
+    text: "&#FFF000Securing your auction listing..."
+    delivery: DISABLED
+  listed:
+    text: "&aListed your item for %price%"
+    delivery: ACTION_BAR
+  retained:
+    text: "&cThe listing was not created; your item was retained."
+    delivery: CHAT
+  storage-unavailable:
+    text: "&cThe Auction House storage is temporarily unavailable."
+    delivery: CHAT
+  loading:
+    text: "&#FFF000Loading the Auction House..."
+    delivery: DISABLED
+  invalid-search:
+    text: "&cThat search is invalid"
+    delivery: ACTION_BAR
+  listing-unavailable:
+    text: "&cThat listing is no longer available"
+    delivery: ACTION_BAR
+  full-inventory:
+    text: "&cNot enough inventory space"
+    delivery: ACTION_BAR
+  own-listing:
+    text: "&cYou cannot buy your own listing"
+    delivery: ACTION_BAR
+  insufficient-funds:
+    text: "&cYou need %price% to buy this"
+    delivery: ACTION_BAR
+  purchase-preparing:
+    text: "&#FFF000Securing your auction purchase..."
+    delivery: DISABLED
+  purchased:
+    text: "&aPurchased the item for %price%"
+    delivery: ACTION_BAR
+  purchase-uncertain:
+    text: "&#FFF000The result is being recovered safely. Do not retry with a new purchase."
+    delivery: CHAT
+  cancelled:
+    text: "&aListing canceled"
+    delivery: ACTION_BAR
+  claimed:
+    text: "&aClaimed item"
+    delivery: ACTION_BAR
+  sold-notification:
+    text: "&aYour auction sold for %price%"
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: false
+    sound: BLOCK_CHEST_OPEN
+    volume: 0.7
+    pitch: 1.0
+  # Moving to another screen: Browse to Yours, or out to /sell. The five cues
+  # below were all this one sound; each falls back to it when removed, so a
+  # config without them keeps sounding exactly as it did.
+  navigate:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.0
+  # Paging forward and back differ only in pitch, rising for forward and
+  # falling for back, so the direction is audible without being a new noise.
+  page-next:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.2
+  page-previous:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 0.8
+  # Leaving a screen: back out of a shulker preview, back to Browse from
+  # Yours, or out to the main menu.
+  back:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 0.7
+  # Opening a listing, or previewing a shulker.
+  select:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.1
+  # Switching which listings are shown.
+  filter:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 1.1
+  # Played by the Refresh control only, so it can differ from page turns.
+  refresh:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.4
+  search:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.65
+    pitch: 1.3
+  confirm:
+    enabled: false
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.0
+  cancel:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.0
+  # Played when a purchase completes, instead of the generic success cue.
+  purchase:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.2
+  # Played when a sold or returned item is claimed from Yours.
+  claim:
+    enabled: true
+    sound: ENTITY_ITEM_PICKUP
+    volume: 0.8
+    pitch: 1.0
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.0
+  failure:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.7
+    pitch: 1

@@ -1,0 +1,124 @@
+# ============================================================
+# SHOTZOKCORE - GUIDE
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Reload with /guide reload.
+# OWNER-MANAGED guide buttons stay removed when an owner deletes them.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+first-join:
+  enabled: true
+  delay-ticks: 40
+  actionbar: "&aHey! Read through /guide to get started!"
+  duration-seconds: 60
+  repeat-interval-ticks: 40
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+menu:
+  title: "&8ɢᴜɪᴅᴇ"
+  size: 27
+  # OWNER-MANAGED: button order, commands, slots, and copy remain owner authority.
+  # Example page entry: enabled, slot, material, name, command, and lore.
+  buttons:
+    main-menu:
+      enabled: true
+      slot: 10
+      material: NETHER_STAR
+      name: "&fᴍᴀɪɴ ᴍᴇɴᴜ"
+      command: "menu"
+      lore:
+        - "&7View all server features"
+    overworld:
+      enabled: true
+      slot: 9
+      material: GRASS_BLOCK
+      name: "&fᴏᴠᴇʀᴡᴏʀʟᴅ"
+      command: "spawn"
+      lore:
+        - "&7Head through the portal"
+        - "&7at spawn or /rtp to teleport"
+        - "&7to the Overworld!"
+    homes:
+      enabled: true
+      slot: 11
+      material: RED_BED
+      name: "&fʜᴏᴍᴇꜱ"
+      command: "home"
+      lore:
+        - "&7Save locations of your"
+        - "&7bases & teleport back"
+        - "&7to them at any time!"
+    spawn:
+      enabled: true
+      slot: 12
+      material: COMPASS
+      name: "&fꜱᴘᴀᴡɴ"
+      command: "spawn"
+      lore:
+        - "&7Teleport to the server spawn!"
+    challenges:
+      enabled: true
+      slot: 15
+      material: TARGET
+      name: "&fᴄʜᴀʟʟᴇɴɢᴇꜱ"
+      command: "challenge"
+      lore:
+        - "&7View the server challenges"
+        - "&7These give you Keys to spend"
+        - "&7in the Key Shop!"
+    rules:
+      enabled: true
+      slot: 16
+      material: WRITABLE_BOOK
+      name: "&fʀᴜʟᴇꜱ"
+      command: "rules"
+      lore:
+        - "&7Read ShotSurvival's rules!"
+    keyshop:
+      enabled: true
+      slot: 22
+      material: TRIAL_KEY
+      name: "&6ᴋᴇʏ ꜱʜᴏᴘ"
+      command: "shop"
+      lore:
+        - "&7Spend Keys on cosmetics"
+        - "&7and gear!"
+    tpa:
+      enabled: true
+      slot: 17
+      material: ENDER_PEARL
+      name: "&fᴛᴇʟᴇᴘᴏʀᴛ ʀᴇǫᴜᴇꜱᴛꜱ"
+      command: "tpa"
+      lore:
+        - "&7Sent TP requests to:"
+        - "&7-Teleport to players"
+        - "&7-Teleport players to you"
+        - "&7"
+        - "&7The person who sends the"
+        - "&7request pays a small fee"
+  close:
+    enabled: false
+    slot: 22
+    material: BARRIER
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can open the guide menu"
+  reloaded: "&aGuide configuration reloaded"

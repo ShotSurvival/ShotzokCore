@@ -1,0 +1,58 @@
+# ============================================================
+# SHOTZOKCORE - LEGACY ADVANCEMENT XP MESSAGES
+# ============================================================
+# Preserved scalar/list message schema used by the legacy command surface.
+# Formatting uses & colors; placeholders are replaced literally.
+# An empty scalar sends nothing. Empty list entries retain their established legacy behavior.
+# These preserved legacy messages are loaded at startup; changes require a restart.
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+prefix: ""
+no-permission: "&cYou do not have permission to do that"
+player-only: "&cOnly players can use this command"
+unknown-command: "&cUnknown command, Use /level"
+player-not-found: "&cThat player has no level data and is not online"
+invalid-number: "&cPlease enter a valid number"
+invalid-level: "&cPlease enter a level from 1 to %max_level%"
+invalid-amount: "&cPlease enter an amount above 0"
+reload: "&aConfiguration reloaded"
+admin-set: "&aSet %player%&a to level &e%level%&a"
+admin-addxp: "&aAdded &e%xp% XP&a to &e%player%&a"
+admin-removexp: "&aRemoved &e%xp% XP&a from &e%player%&a"
+target-level-set: "&eYour advancement level was set to &6%level%&e"
+target-xp-added: "&aYou received &e%xp% XP"
+target-xp-removed: ""
+reward-claimed: ""
+reward-claim-all: "&aClaimed %amount% unlocked rewards:"
+reward-claim-all-none: "&cYou have no unlocked rewards to claim"
+reward-locked: "&cPass level %level% to unlock this reward"
+reward-already-claimed: "&cYou already claimed the Level %level% reward"
+reward-not-configured: "&cNo reward is configured for level %level%"
+top-header: "&6&lAdvancementXP Top"
+top-line: "&e#%position% &f%player% &7- Level &e%level% &7(&a%xp% XP&7)"
+top-empty: "&7No player data yet"
+level-line:
+  - "&6&lYour Advancement Level"
+  - "&7Level: &e%level%"
+  - "&7XP: &a%xp%&7/&e%next_xp%"
+  - "&7Needed: &e%remaining_xp% XP"
+  - "&8[%progress_bar%&8] &e%progress_percent%%"
+help:
+  - "&6Level Commands"
+  - "&e/level &7- Open the level rewards menu"
+  - "&e/level leaderboard &7- Open the leaderboard menu"
+  - "&e/level claim <level> &7- Claim an unlocked reward"
+  - "&e/level claimall &7- Claim all unlocked rewards"
+  - "&e/axp set <player> <level> &7- Admin"
+  - "&e/axp addxp <player> <amount> &7- Admin"
+  - "&e/axp removexp <player> <amount> &7- Admin"
+  - "&e/axp reload &7- Admin"
+reward-economy-unavailable: "%prefix%&cYour key reward could not be paid. Try again shortly."
+rebirth-success: "&aReset %rebirths% complete!"
+rebirth-disabled: "&cResets are currently disabled."
+rebirth-not-ready: "&cReach Level %required_level% before reseting"
+rebirth-maxed: "&cMaximum resets reached"
+rebirth-economy-unavailable: "&cReset cancelled ERROR"
+rebirth-save-failed: "&cReset could not be saved. Nothing changed"

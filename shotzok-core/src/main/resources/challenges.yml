@@ -1,0 +1,416 @@
+# ============================================================
+# SHOTZOKCORE - CHALLENGES
+# ============================================================
+# Formatting: use & colors, &#RRGGBB hex, or MiniMessage per string; never mix syntaxes in one string.
+# Placeholders are replaced literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED explicitly disables a message.
+# Lore: "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and must fit the configured inventory size.
+# Sounds: enabled false disables one event; sound is a Paper identifier; volume 0-10, pitch 0-2.
+# Reload: /challenges reload (permission shotzokcore.challenges.reload).
+# OWNER-MANAGED: definitions and every other documented root are never restored after removal.
+
+# ------------------------------------------------------------
+# METADATA AND GENERAL
+# ------------------------------------------------------------
+schema-version: 4
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+
+# ------------------------------------------------------------
+# STORAGE AND SECURITY
+# ------------------------------------------------------------
+database:
+  busy-timeout-millis: 5000
+  queue-capacity: 256
+  shutdown-timeout-millis: 10000
+  backup-retention-count: 5
+  integrity-check-on-startup: true
+
+# ------------------------------------------------------------
+# RECEIPT CONSUMER
+# ------------------------------------------------------------
+consumer:
+  batch-size: 25
+  idle-delay-millis: 1000
+  retry-delay-millis: 5000
+
+# ------------------------------------------------------------
+# SCHEDULE
+# ------------------------------------------------------------
+schedule:
+  timezone: "Europe/Brussels"
+  reset-time: "02:00"
+
+# ------------------------------------------------------------
+# SELECTION
+# ------------------------------------------------------------
+selection:
+  farming-count: 3
+  mob-count: 1
+  mining-count: 1
+
+# ------------------------------------------------------------
+# PINNING
+# ------------------------------------------------------------
+pinning:
+  enabled: true
+  # Placeholder: %shotzokcore_scoreboard_challenge_line%
+  line: "&#FF0000⚑ &f%challenge%&7: &#FF0000%progress%/%target%"
+  ready-line: "&#FF0000⚑ &f%challenge%&7: &aClaimable"
+
+# ------------------------------------------------------------
+# PLAYER GUI
+# ------------------------------------------------------------
+gui:
+  title: "&8ᴄʜᴀʟʟᴇɴɢᴇꜱ [%reset%]"
+  size: 27
+  challenge-slots: [11, 12, 13, 14, 15]
+  ready-status: "&aClick to claim"
+  pending-status: ""
+  in-progress-status: ""
+  auto-claim-on: "&aON"
+  auto-claim-off: "&cOFF"
+  auto-claim-locked: "&cLOCKED"
+  challenge-lore:
+    - "&6+%keys% Keys"
+    - "&7%progress%/%target%"
+    - "%status%"
+    - ""
+    - "&8Runs completed: &f%completions%"
+  pin-lore:
+    - "&7Right-click to pin"
+  pinned-lore:
+    - "&7Right-click to unpin"
+  previous-cycle-lore:
+    - ""
+    - "&ePrevious cycle reward retained"
+  back-slot: 26
+  back-item:
+    material: ARROW
+    name: "&fBack"
+    lore: []
+  close-slot: 23
+  close-item:
+    enabled: false
+    material: BARRIER
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+# ------------------------------------------------------------
+# ADMIN GUI
+# ------------------------------------------------------------
+admin-menu:
+  title: "&8Challenge Selection &7(%page%/%pages%)"
+  entry-name: "%challenge%"
+  entry-lore:
+    - "&7Category: &f%category%"
+    - "&7Active now: %active%"
+    - "&7Future recycle pool: %status%"
+    - "&7Target: &f%target%"
+    - ""
+    - "&eLeft-click: toggle from now"
+    - "&eRight-click: toggle future pool"
+  status-enabled: "&aEnabled"
+  status-disabled: "&cDisabled"
+  active-today: "&aYes"
+  not-active-today: "&7No"
+  categories:
+    farming: "Farming"
+    mob: "Mobs"
+    mining: "Mining"
+  info-item:
+    material: CLOCK
+    name: "&eDaily Recycle"
+    lore:
+      - "&7Active now: &f%active_count%"
+      - "&7Future pool: &f%enabled%&7/%total%"
+      - "&7Daily selection: &f%farming_count% farming,"
+      - "&f%mob_count% mob, %mining_count% mining"
+      - ""
+      - "&7Next recycle: &f%reset%"
+  previous-item:
+    material: ARROW
+    name: "&fPrevious Page"
+  next-item:
+    material: ARROW
+    name: "&fNext Page"
+  close-item:
+    material: BARRIER
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: CHAT
+  player-only:
+    text: "&cOnly players can open challenges."
+    delivery: CHAT
+  unavailable:
+    text: "&cSell Challenges are temporarily unavailable. Completed sales remain safe for retry."
+    delivery: CHAT
+  starting:
+    text: "&eSell Challenges are still starting. Try again shortly."
+    delivery: CHAT
+  reloaded:
+    text: "&aChallenge copy was reloaded; definition and balance changes apply next cycle."
+    delivery: CHAT
+  schedule-change-rejected:
+    text: "&cThe reset timezone/time cannot change while immutable cycle history exists. Restore the previous values and review an offline migration."
+    delivery: CHAT
+  ready-to-claim:
+    text: "&a%challenge% is complete! &eClaim %keys% Keys in /challenges."
+    delivery: CHAT
+  not-ready:
+    text: "&e%challenge% is not ready yet. &7(%progress%/%target%)"
+    delivery: CHAT
+  claim-pending:
+    text: "&eYour %challenge% Key reward is safely pending."
+    delivery: CHAT
+  claimed:
+    text: "&a+%keys% Keys"
+    delivery: CHAT
+  claim-failed:
+    text: "&cThe Key reward is safely retained for retry."
+    delivery: CHAT
+  pinned:
+    text: "&aPinned challenge to your scoreboard"
+    delivery: CHAT
+  unpinned:
+    text: "&7Removed challenge from your scoreboard"
+    delivery: CHAT
+  admin-enabled:
+    text: "&a%challenge% &awas added to the future recycle pool."
+    delivery: CHAT
+  admin-disabled:
+    text: "&e%challenge% &ewas removed from the future recycle pool."
+    delivery: CHAT
+  admin-active-enabled:
+    text: "&a%challenge% &ais active for sales completed from now."
+    delivery: CHAT
+  admin-active-disabled:
+    text: "&e%challenge% &ewill not count sales completed from now."
+    delivery: CHAT
+  admin-active-maximum:
+    text: "&cOnly %maximum% %category% Challenges may be active."
+    delivery: CHAT
+  admin-minimum-required:
+    text: "&cAt least %required% %category% definitions must remain enabled."
+    delivery: CHAT
+  admin-save-failed:
+    text: "&cThe Challenge selection could not be saved."
+    delivery: CHAT
+  admin-not-found:
+    text: "&cThat Challenge no longer exists. Reopen the menu."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  ready:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.1
+  complete:
+    enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.7
+    pitch: 2.0
+  pin:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0
+  admin-toggle:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0
+  admin-denied:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.0
+
+# ------------------------------------------------------------
+# OWNER-MANAGED CHALLENGE DEFINITIONS
+# ------------------------------------------------------------
+# OWNER-MANAGED: removed categories, definitions, objectives, materials, and rewards stay removed.
+# Sell objective example: sell-materials: [CARROT], target-money: "100000.00", keys: 35.
+# Automatic farm/hopper credit uses these exact materials; collector identity and anti-abuse state live elsewhere.
+definitions:
+  farming:
+    carrots:
+      enabled: true
+      name: "&fEarn %target% by selling carrots"
+      objective: " "
+      icon: CARROT
+      sell-materials: [CARROT]
+      target-money: "100000.00"
+      keys: 35
+    wheat:
+      enabled: true
+      name: "&fEarn %target% by selling wheat"
+      objective: " "
+      icon: WHEAT
+      sell-materials: [WHEAT]
+      target-money: "100000.00"
+      keys: 45
+    sugar-cane:
+      enabled: true
+      name: "&fEarn %target% by selling sugar cane"
+      objective: " "
+      icon: SUGAR_CANE
+      sell-materials: [SUGAR_CANE]
+      target-money: "100000.00"
+      keys: 50
+    bamboo:
+      enabled: true
+      name: "&fEarn %target% by selling bamboo"
+      objective: " "
+      icon: BAMBOO
+      sell-materials: [BAMBOO]
+      target-money: "100000.00"
+      keys: 25
+    sea-pickles:
+      enabled: true
+      name: "&fEarn %target% by selling pickles"
+      objective: " "
+      icon: SEA_PICKLE
+      sell-materials: [SEA_PICKLE]
+      target-money: "100000.00"
+      keys: 20
+    sweet-berries:
+      enabled: true
+      name: "&fEarn %target% by selling berries"
+      objective: " "
+      icon: SWEET_BERRIES
+      sell-materials: [SWEET_BERRIES]
+      target-money: "100000.00"
+      keys: 35
+    cactus:
+      enabled: true
+      name: "&fEarn %target% by selling cactus"
+      objective: " "
+      icon: CACTUS
+      sell-materials: [CACTUS]
+      target-money: "100000.00"
+      keys: 40
+    kelp:
+      enabled: true
+      name: "&fEarn %target% by selling kelp"
+      objective: " "
+      icon: KELP
+      sell-materials: [KELP]
+      target-money: "100000.00"
+      keys: 35
+
+  mobs:
+    zombies:
+      enabled: false
+      name: "&2Zombie Loot Seller"
+      objective: "Earn %target% by selling zombie drops"
+      icon: ROTTEN_FLESH
+      sell-materials: [ROTTEN_FLESH]
+      target-money: "1.00"
+      keys: 17
+    skeletons:
+      enabled: true
+      name: "&fSkeleton Loot Seller"
+      objective: "Earn %target% by selling skeleton drops"
+      icon: BONE
+      sell-materials: ["BONE", "ARROW"]
+      target-money: "1.00"
+      keys: 17
+    creepers:
+      enabled: true
+      name: "&aCreeper Loot Seller"
+      objective: "Earn %target% by selling gunpowder"
+      icon: GUNPOWDER
+      sell-materials: [GUNPOWDER]
+      target-money: "0.75"
+      keys: 15
+    spiders:
+      enabled: true
+      name: "&cSpider Loot Seller"
+      objective: "Earn %target% by selling spider drops"
+      icon: SPIDER_EYE
+      sell-materials: ["STRING", "SPIDER_EYE"]
+      target-money: "1.00"
+      keys: 19
+    pillagers:
+      enabled: true
+      name: "&8Pillager Loot Seller"
+      objective: "Earn %target% by selling pillager drops"
+      icon: CROSSBOW
+      sell-materials: ["CROSSBOW", "ARROW"]
+      target-money: "0.50"
+      keys: 14
+    enderman:
+      enabled: true
+      name: "&5Enderman Loot Seller"
+      objective: "Earn %target% by selling ender pearls"
+      icon: ENDER_PEARL
+      sell-materials: [ENDER_PEARL]
+      target-money: "1.50"
+      keys: 8
+
+  mining:
+    cobblestone:
+      enabled: true
+      name: "&fEarn %target% by selling cobblestone"
+      objective: " "
+      icon: COBBLESTONE
+      sell-materials: [COBBLESTONE]
+      target-money: "100000.00"
+      keys: 35
+    basalt:
+      enabled: true
+      name: "&fEarn %target% by selling basalt"
+      objective: " "
+      icon: BASALT
+      sell-materials: [BASALT]
+      target-money: "100000.00"
+      keys: 55
+    stone:
+      enabled: true
+      name: "&fEarn %target% by selling stone"
+      objective: " "
+      icon: STONE
+      sell-materials: [STONE]
+      target-money: "100000.00"
+      keys: 45
+    dirt:
+      enabled: true
+      name: "&fEarn %target% by selling dirt"
+      objective: " "
+      icon: DIRT
+      sell-materials: [DIRT]
+      target-money: "100000.00"
+      keys: 65
+    netherrack:
+      enabled: true
+      name: "&fEarn %target% by selling netherrack"
+      objective: " "
+      icon: NETHERRACK
+      sell-materials: [NETHERRACK]
+      target-money: "100000.00"
+      keys: 70

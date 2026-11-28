@@ -1,0 +1,113 @@
+# ============================================================
+# SHOTZOKCORE - RULES
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Reload with /rules reload.
+# OWNER-MANAGED rules, categories, and slot lists stay removed when deleted.
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+gui:
+  title: "&8ʀᴜʟᴇꜱ"
+  size: 27
+  # OWNER-MANAGED: rule and category slot lists are never regenerated.
+  rule-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+  previous-slot: 18
+  next-slot: 26
+  back-slot: 18
+  rule-item:
+    material: PAPER
+    name: "&7Rule #%number%"
+    lore:
+      - "&7%rule%"
+  previous-item:
+    material: ARROW
+    name: "&fPrevious Page"
+    lore: []
+  next-item:
+    material: ARROW
+    name: "&fNext Page"
+    lore: []
+  back-item:
+    material: ARROW
+    name: "&fBack"
+    lore: []
+  category-slots:
+    - 11
+    - 13
+    - 15
+  wrap-lore: true
+  wrap-width: 42
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command"
+  reloaded: "&aRules config reloaded"
+
+# ------------------------------------------------------------
+# OWNER-MANAGED RULES
+# ------------------------------------------------------------
+# OWNER-MANAGED: the flat fallback rule list is never restored after removal.
+rules:
+  - "&7No xray, hacked clients or unfair PVP mods."
+  - "&7No movement mods or Freecam."
+  - "&7No health, radar or information mods."
+  - "&7No bug, glitch or exploit abuse."
+  - "&7No exploiting server mechanics."
+  - "&7No item duplication."
+  - "&7No finding, sharing or using the server seed."
+  - "&7No IRL or cross-server trading, invite or boost rewards."
+  - "&7No staff impersonation."
+  - "&7Macros, inventory mods and Easy Place are only allowed outside PVP."
+  - "&7Vanilla glitches are allowed unless they duplicate items."
+
+# OWNER-MANAGED: category IDs, order, materials, and page rules remain exact.
+# Example page entry: id, display name, material, then ordered rule strings.
+categories:
+  - id: "exploits"
+    name: "&fServer Rules"
+    material: ANVIL
+    rules:
+      - "&7No xray, hacked clients or unfair PVP mods."
+      - "&7No movement mods or Freecam."
+      - "&7No health, radar or information mods."
+      - "&7No bug, glitch or exploit abuse."
+      - "&7No exploiting server mechanics."
+      - "&7No item duplication."
+      - "&7No finding, sharing or using the server seed."
+      - "&7No IRL or cross-server trading, invite or boost rewards."
+      - "&7No staff impersonation."
+      - "&7Macros, inventory mods and Easy Place are only allowed outside PVP."
+      - "&7Vanilla glitches are allowed unless they duplicate items."
+  - id: "agreement"
+    name: "&fAgreement"
+    material: BOOK
+    rules:
+      - "&7If you think it might get you banned, don't do it."
+      - "&7Report bugs, glitches, and cheaters."
+      - "&7By being in the server, you automatically agree to follow all rules."
+      - "&7Griefing, killing and stealing is all allowed, be careful."
+  - id: "chat rules"
+    name: "&fChat Rules"
+    material: FILLED_MAP
+    rules:
+      - "&7No spamming or self promotion/advertising"
+      - "&7No harassing, abusing, racism or discrimination"
+      - "&7No sharing private info"
+      - "&7No death threats"
+      - "&7Minor swearing is allowed however dont go too far with it."

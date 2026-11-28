@@ -1,0 +1,37 @@
+# ============================================================
+# SHOTZOKCORE - TPA FRAGMENT
+# ============================================================
+# Placeholders: %player%, %target%, %safety%. Reload with /tpa reload.
+
+# ------------------------------------------------------------
+# GUI ITEMS
+# ------------------------------------------------------------
+back-item:
+  slot: 18
+  material: ARROW
+  name: "&#FFF000Back"
+  lore: []
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  request-sent:
+    text: "&aRequest sent to &f%target%&a."
+    delivery: CHAT
+  safety-status:
+    text: "&#FFF000Destination: &f%safety%"
+    delivery: ACTION_BAR
+  hidden:
+    text: ""
+    delivery: DISABLED
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  request:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0

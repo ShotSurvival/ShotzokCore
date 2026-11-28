@@ -1,0 +1,358 @@
+# ============================================================
+# SHOTZOKCORE - TPA
+# ============================================================
+# Formatting: use ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and are never relocated automatically.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /tpa reload.
+# OWNER-MANAGED sections marked below keep removed values removed during runtime loads.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+# OWNER-MANAGED: economy values are not restored after deletion.
+economy:
+  currency: "keys"
+  request-cost: 0
+
+# ------------------------------------------------------------
+# PERMISSIONS AND COOLDOWNS
+# ------------------------------------------------------------
+# OWNER-MANAGED: cooldown values and permission rules are not restored after deletion.
+# Permission cooldown rules use permission plus seconds; the shortest matching rule wins.
+cooldown:
+  seconds: 30
+  bypass-permission: "shotzokcore.tpa.cooldown.bypass"
+  permission-rules:
+    - permission: "shotzokcore.tpa.cooldown.short"
+      seconds: 5
+
+# ------------------------------------------------------------
+# REQUESTS AND SAFETY
+# ------------------------------------------------------------
+# OWNER-MANAGED: requests and safety values are not restored after deletion.
+requests:
+  expire-seconds: 360
+  # Mirrors a chat-delivered incoming request to the action bar as well,
+  # so the clickable accept/deny buttons and a heads-up can coexist. The
+  # tpa-chat-messages player setting silences only the chat half.
+  mirror-incoming-to-actionbar: true
+
+teleport:
+  warmup-seconds: 5
+  cancel-on-movement: true
+  cancel-on-damage: true
+
+# Unsafe destinations can force confirmation; ACTION_BAR safety/status messages remain available
+# when a player's TPA chat setting is OFF.
+safety:
+  enabled: true
+  force-confirmation-for-unsafe: true
+  auto-accept-only-safe: true
+  void-scan-depth: 32
+  safe-format: "&aSAFE"
+  unsafe-format: "&cUNSAFE"
+  reasons:
+    safe: "Clear destination"
+    lava: "Lava"
+    water: "Water"
+    hazard: "Dangerous block"
+    blocked: "Small area"
+    air: "No floor"
+    void: "Void"
+    cramped: "Small area"
+    unknown: "Unknown destination"
+  unsafe-accept-lore: "&c⚠ UNSAFE"
+
+# ------------------------------------------------------------
+# GUI AND DIALOGS
+# ------------------------------------------------------------
+# OWNER-MANAGED: composer and confirmation GUI values are not restored after deletion.
+composer-dialog:
+  title: "&fᴛᴇʟᴇᴘᴏʀᴛ ʀᴇǫᴜᴇꜱᴛ"
+  icon-name: "&fTeleport Request"
+  player-label: "&fPlayer Name"
+  input-width: 380
+  direction-label: "&fDirection"
+  direction-label-visible: false
+  direction-tpa: "&fType: Teleport to player"
+  direction-tpahere: "&fType: Teleport player to you"
+  send-button: "&aSend Request"
+  button-width: 240
+composer-fallback:
+  title: "&8ᴛᴇʟᴇᴘᴏʀᴛ ʀᴇǫᴜᴇꜱᴛ [%page%/%max_page%]"
+  size: 54
+  player-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+  player-item:
+    name: "&f%player%"
+    selected-name: "&a%player%"
+    lore:
+      - "%selected%"
+  selected: "&aSelected"
+  not-selected: "&7Click to select"
+  empty-slot: 22
+  empty-item:
+    material: BARRIER
+    name: "&cNo Players Online"
+    lore:
+      - "&7There is nobody available to select."
+  previous-slot: 45
+  previous-item:
+    material: ARROW
+    name: "&ePrevious Page"
+    lore: []
+  direction-slot: 47
+  direction-item:
+    material: ENDER_EYE
+    name: "&bDirection"
+    lore:
+      - "&f%direction%"
+      - " "
+      - "&eClick to switch."
+  direction-tpa: "Teleport me to player"
+  direction-tpahere: "Teleport player to me"
+  close-slot: 49
+  close-item:
+    material: BARRIER
+    name: "&cClose"
+    lore: []
+  send-slot: 51
+  send-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aSend Request"
+    lore:
+      - "&7Player: &f%player%"
+      - "&7Direction: &f%direction%"
+      - " "
+      - "&aClick to continue."
+  no-selection: "No player selected"
+  next-slot: 53
+  next-item:
+    material: ARROW
+    name: "&eNext Page"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+    lore: []
+outgoing-confirm-gui:
+  title: "&8ᴄᴏɴꜰɪʀᴍ"
+  size: 27
+  cancel-slot: 11
+  player-slot: 13
+  confirm-slot: 15
+  cancel-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+  player-item:
+    name: "&f%player%"
+    lore: []
+  confirm-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aConfirm"
+    lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+incoming-confirm-gui:
+  title: "&8Accept Request"
+  size: 27
+  deny-slot: 11
+  player-slot: 13
+  confirm-slot: 15
+  deny-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cDecline"
+    lore: []
+  player-item:
+    name: "&f%player%"
+    lore: []
+  confirm-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aAccept"
+    lore:
+      - "&7You will not be charged"
+      - "%safety_warning%"
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+chat-buttons:
+  accept: "&a[ᴀᴄᴄᴇᴘᴛ]"
+  accept-hover: ""
+  deny: "&c[ᴅᴇᴄʟɪɴᴇ]"
+  deny-hover: ""
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+# OWNER-MANAGED: message values are not restored after deletion.
+# use-actionbar is the fallback channel for legacy scalar messages; canonical delivery wins per entry.
+messages:
+  use-actionbar: true
+  prefix: ""
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: ACTION_BAR
+  player-only:
+    text: "&cOnly players can use TPA"
+    delivery: ACTION_BAR
+  usage-tpa:
+    text: "&cUsage: /tpa <player>"
+    delivery: ACTION_BAR
+  usage-tpahere:
+    text: "&cUsage: /tpahere <player>"
+    delivery: ACTION_BAR
+  player-not-found:
+    text: "&cPlayer %player% is not online"
+    delivery: ACTION_BAR
+  self:
+    text: "&cCannot send to yourself"
+    delivery: ACTION_BAR
+  cooldown:
+    text: "&cWait %seconds%s before sending another request"
+    delivery: ACTION_BAR
+  not-enough:
+    text: "&cYou need %cost% keys to send this request"
+    delivery: ACTION_BAR
+  economy-unavailable:
+    text: "&cERROR: The key economy is unavailable right now"
+    delivery: ACTION_BAR
+  already-sent:
+    text: "&cYou already sent an active teleport request"
+    delivery: ACTION_BAR
+  target-disabled:
+    text: "&c%player% has disabled teleport requests"
+    delivery: ACTION_BAR
+  select-player:
+    text: "&cPlease select a player"
+    delivery: ACTION_BAR
+  sent-tpa:
+    text: "&aTeleport request sent"
+    delivery: ACTION_BAR
+  sent-tpahere:
+    text: "&aTeleport request sent"
+    delivery: ACTION_BAR
+  incoming-tpa:
+    text: "&a%player% sent you a tpa request"
+    delivery: CHAT
+  incoming-tpahere:
+    text: "&a%player% sent you a tpahere request"
+    delivery: CHAT
+  no-request:
+    text: "&cThere is no active teleport request from that player"
+    delivery: ACTION_BAR
+  expired-requester:
+    text: "&cTeleport request to %player% expired"
+    delivery: ACTION_BAR
+  expired-target:
+    text: "&cTeleport request from %player% expired"
+    delivery: ACTION_BAR
+  denied-requester:
+    text: "&c%player% denied your teleport request"
+    delivery: ACTION_BAR
+  denied-target:
+    text: "&7Denied the teleport request from %player%&7"
+    delivery: ACTION_BAR
+  cancelled:
+    text: "&7Teleport request cancelled"
+    delivery: ACTION_BAR
+  requester-offline:
+    text: "&cPlayer no longer online"
+    delivery: ACTION_BAR
+  target-offline:
+    text: "&cPlayer is offline"
+    delivery: ACTION_BAR
+  requester-no-keys:
+    text: "&cThe requester no longer has enough keys"
+    delivery: ACTION_BAR
+  charged:
+    text: "&aTeleport request accepted"
+    delivery: ACTION_BAR
+  accepted-target:
+    text: "&aTeleport request accepted"
+    delivery: ACTION_BAR
+  teleport-failed:
+    text: "&cTeleport failed"
+    delivery: ACTION_BAR
+  reloaded:
+    text: "&aTPA configuration reloaded"
+    delivery: ACTION_BAR
+  multiple-requests:
+    text: "&cYou have multiple teleport requests. Use &f/tpaccept <player> &cor &f/tpdeny <player>&c."
+    delivery: ACTION_BAR
+  warmup:
+    text: "&eTeleporting in &f%seconds%s&e. Stay still."
+    delivery: ACTION_BAR
+  warmup-cancelled-movement:
+    text: "&cTeleport cancelled because you moved."
+    delivery: ACTION_BAR
+  warmup-cancelled-damage:
+    text: "&cTeleport cancelled because you took damage."
+    delivery: ACTION_BAR
+  warmup-cancelled-offline:
+    text: "&cTeleport cancelled because a player went offline."
+    delivery: ACTION_BAR
+  already-teleporting:
+    text: "&cThat player is already preparing to teleport."
+    delivery: ACTION_BAR
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+# OWNER-MANAGED: sound values are not restored after deletion.
+sounds:
+  request-sent:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.1
+  request-received:
+    enabled: true
+    sound: BLOCK_AMETHYST_BLOCK_STEP
+    volume: 0.9
+    pitch: 1.1
+  # Ticks once per warmup second, matching the homes and spawn countdown.
+  countdown:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.9
+    pitch: 1.2
+  accepted:
+    enabled: true
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 0.8
+    pitch: 1.1
+  denied:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.1

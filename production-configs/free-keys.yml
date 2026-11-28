@@ -1,0 +1,444 @@
+# ============================================================
+# SHOTZOKCORE - FREE KEYS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Players always claim with /freekeys; staff manage campaigns in Admin Panel.
+# No public reload command is registered; changes apply after a full restart.
+# OWNER-MANAGED campaign presentation stays removed when an owner deletes it.
+
+# ------------------------------------------------------------
+# CAMPAIGN DEFAULTS AND LIMITS
+# ------------------------------------------------------------
+# Campaigns and claims are durable runtime state in data/free-keys.yml.
+# This file controls defaults and presentation; it never stores live claims.
+campaign:
+  currency: "keys"
+  defaults:
+    reward-keys: 500
+    duration-seconds: 259200
+    eligibility: MAX_PLAYTIME
+    new-player-window-seconds: 0
+    maximum-playtime-seconds: 3600
+    maximum-claims: 0
+    claim-frequency: LIFETIME
+  limits:
+    maximum-reward-keys: 1000000
+
+# ------------------------------------------------------------
+# ADMIN LABELS
+# ------------------------------------------------------------
+labels:
+  status:
+    SCHEDULED: "Scheduled"
+    ACTIVE: "Active"
+    ENDED: "Ended"
+  eligibility:
+    ALL_PLAYERS: "All Players"
+    NEW_PLAYERS: "New Players"
+    MAX_PLAYTIME: "Maximum Playtime"
+  claim-frequency:
+    LIFETIME: "Once Lifetime"
+    PER_CAMPAIGN: "Once Per Campaign"
+
+# ------------------------------------------------------------
+# GUI AND DIALOG FALLBACKS
+# ------------------------------------------------------------
+# Eligibility examples: ALL_PLAYERS, NEW_PLAYERS, and MAX_PLAYTIME.
+# NEW_PLAYERS uses its join window; MAX_PLAYTIME uses the strict playtime cap.
+# Internal campaign names are staff-facing only and never replace /freekeys.
+menus:
+  overview:
+    title: "&8Free Keys Campaigns"
+    size: 27
+    create:
+      slot: 10
+      material: LIME_DYE
+      name: "&aCreate Campaign"
+      lore:
+        - "&7Configure a new promotion."
+        - "&7Only one may be active or scheduled."
+    current-campaign:
+      slot: 13
+      material: TRIPWIRE_HOOK
+      name: "&6%campaign%"
+      lore:
+        - "&7Status: &f%status%"
+        - "&7Created by: &f%created_by%"
+        - "&7Created: &f%created_at%"
+        - "&7Reward: &e%keys% Keys"
+        - "&7Eligibility: &f%eligibility%"
+        - "&7Claims: &f%claims%&7/&f%maximum_claims%"
+        - "&7Remaining: &f%remaining%"
+        - ""
+        - "&eClick for details."
+    no-campaign:
+      slot: 13
+      material: GRAY_DYE
+      name: "&7No Current Campaign"
+      lore:
+        - "&7Create a campaign to enable /freekeys."
+    history:
+      slot: 16
+      material: BOOK
+      name: "&eCampaign History"
+      lore:
+        - "&7Stored campaigns: &f%campaign_count%"
+        - "&eClick to inspect stats and claims."
+    extend:
+      slot: 21
+      material: CLOCK
+      name: "&eExtend Campaign"
+      lore:
+        - "&7Current ending: &f%ends%"
+        - "&eClick and enter an extension."
+    stop:
+      slot: 23
+      material: BARRIER
+      name: "&cStop Campaign"
+      lore:
+        - "&7Ends the campaign immediately."
+        - "&cRequires confirmation."
+    back:
+      slot: 26
+      material: ARROW
+      name: "&cBack"
+      lore:
+        - "&7Return to the admin panel."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  create:
+    title: "&8Create Free Keys Campaign"
+    size: 54
+    eligibility-setting-slot: 14
+    internal-name:
+      slot: 10
+      material: NAME_TAG
+      name: "&eInternal Name"
+      lore:
+        - "&7Current: &f%campaign%"
+        - "&7Only staff sees this name."
+        - "&eClick to enter it in chat."
+    eligibility:
+      slot: 12
+      material: TARGET
+      name: "&eEligibility"
+      lore:
+        - "&7Current: &f%eligibility%"
+        - ""
+        - "&fALL_PLAYERS"
+        - "&fNEW_PLAYERS"
+        - "&fMAX_PLAYTIME"
+        - ""
+        - "&eClick to cycle."
+    eligibility-all:
+      slot: 14
+      material: PLAYER_HEAD
+      name: "&aAll Players"
+      lore:
+        - "&7No join-date or playtime filter."
+        - "&7Duplicate-claim protections still apply."
+    new-player-window:
+      slot: 14
+      material: OAK_DOOR
+      name: "&aNew Player Window"
+      lore:
+        - "&7Current: &f%new_player_window%"
+        - "&7Disabled means the campaign end"
+        - "&7is the only deadline."
+        - "&eClick to configure."
+    maximum-playtime:
+      slot: 14
+      material: CLOCK
+      name: "&aMaximum Playtime"
+      lore:
+        - "&7Current: &f%maximum_playtime%"
+        - "&7Players must be below this value."
+        - "&eClick to configure."
+    reward:
+      slot: 19
+      material: TRIPWIRE_HOOK
+      name: "&6Reward"
+      lore:
+        - "&7Current: &e%keys% Keys"
+        - "&eClick to configure."
+    duration:
+      slot: 21
+      material: CLOCK
+      name: "&eDuration"
+      lore:
+        - "&7Current: &f%duration%"
+        - "&7Expected ending: &f%ends%"
+        - "&eClick to configure."
+    maximum-claims:
+      slot: 23
+      material: CHEST
+      name: "&eMaximum Claims"
+      lore:
+        - "&7Current: &f%maximum_claims%"
+        - "&eClick to configure."
+    claim-frequency:
+      slot: 25
+      material: COMPARATOR
+      name: "&eClaim Frequency"
+      lore:
+        - "&7Current: &f%claim_frequency%"
+        - "&7LIFETIME blocks future campaigns."
+        - "&7PER_CAMPAIGN allows later promotions."
+        - "&eClick to toggle."
+    start:
+      slot: 30
+      material: DAYLIGHT_DETECTOR
+      name: "&eScheduled Start"
+      lore:
+        - "&7Current: &f%starts%"
+        - "&eClick to configure."
+    preview:
+      slot: 40
+      material: PAPER
+      name: "&fCampaign Preview"
+      lore:
+        - "&7Name: &f%campaign%"
+        - "&7Reward: &e%keys% Keys"
+        - "&7Eligibility: &f%eligibility%"
+        - "&7New-player window: &f%new_player_window%"
+        - "&7Maximum playtime: &f%maximum_playtime%"
+        - "&7Maximum claims: &f%maximum_claims%"
+        - "&7Frequency: &f%claim_frequency%"
+        - "&7Start: &f%starts%"
+        - "&7Duration: &f%duration%"
+    create:
+      slot: 43
+      material: LIME_CONCRETE
+      name: "&aCreate & Start/Schedule"
+      lore:
+        - "&7Validates and saves this campaign."
+    back:
+      slot: 49
+      material: ARROW
+      name: "&cCancel"
+      lore:
+        - "&7Discard this draft."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  history:
+    title: "&8Free Keys History &7(%page%/%max_page%)"
+    size: 54
+    campaign-item:
+      material: BOOK
+      name: "&e%campaign%"
+      lore:
+        - "&7Status: &f%status%"
+        - "&7Reward: &e%keys% Keys"
+        - "&7Claims: &f%claims%"
+        - "&7Paid total: &e%reward_total% Keys"
+        - "&7Started: &f%starts%"
+        - "&7Ended: &f%ends%"
+        - ""
+        - "&eClick for details."
+    previous:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious Page"
+      lore: []
+    back:
+      slot: 49
+      material: BARRIER
+      name: "&cBack"
+      lore: []
+    next:
+      slot: 53
+      material: ARROW
+      name: "&eNext Page"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  details:
+    title: "&8Free Keys: %campaign%"
+    size: 27
+    info:
+      slot: 13
+      material: PAPER
+      name: "&6%campaign%"
+      lore:
+        - "&7Status: &f%status%"
+        - "&7Created by: &f%created_by%"
+        - "&7Created: &f%created_at%"
+        - "&7Reward: &e%keys% Keys"
+        - "&7Eligibility: &f%eligibility%"
+        - "&7New-player window: &f%new_player_window%"
+        - "&7Maximum playtime: &f%maximum_playtime%"
+        - "&7Claim frequency: &f%claim_frequency%"
+        - "&7Claims: &f%claims%&7/&f%maximum_claims%"
+        - "&7Pending review: &f%pending%"
+        - "&7Paid total: &e%reward_total% Keys"
+        - "&7Start: &f%starts%"
+        - "&7End: &f%ends%"
+    claims:
+      slot: 11
+      material: PLAYER_HEAD
+      name: "&eClaimed Players"
+      lore:
+        - "&7Claims: &f%claims%"
+        - "&7Pending review: &f%pending%"
+        - "&eClick to view the complete list."
+    extend:
+      slot: 21
+      material: CLOCK
+      name: "&eExtend"
+      lore:
+        - "&7Current ending: &f%ends%"
+    stop:
+      slot: 23
+      material: BARRIER
+      name: "&cStop"
+      lore:
+        - "&cRequires confirmation."
+    back:
+      slot: 26
+      material: ARROW
+      name: "&cBack"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  claims:
+    title: "&8%campaign% Claims &7(%page%/%max_page%)"
+    size: 54
+    claim-item:
+      name: "&e%player%"
+      lore:
+        - "&7UUID: &f%uuid%"
+        - "&7Status: &f%status%"
+        - "&7Reward: &e%keys% Keys"
+        - "&7Claimed: &f%claimed%"
+        - "&7First join: &f%first_join%"
+        - "&7Playtime: &f%playtime%"
+    previous:
+      slot: 45
+      material: ARROW
+      name: "&ePrevious Page"
+      lore: []
+    back:
+      slot: 49
+      material: ARROW
+      name: "&cBack"
+      lore: []
+    next:
+      slot: 53
+      material: ARROW
+      name: "&eNext Page"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  confirm-stop:
+    title: "&8Confirm Campaign Stop"
+    size: 27
+    confirm:
+      slot: 11
+      material: LIME_CONCRETE
+      name: "&aConfirm Stop"
+      lore:
+        - "&7Stop &f%campaign% &7immediately."
+    info:
+      slot: 13
+      material: PAPER
+      name: "&e%campaign%"
+      lore:
+        - "&7Claims: &f%claims%"
+        - "&7Scheduled ending: &f%ends%"
+    cancel:
+      slot: 15
+      material: RED_CONCRETE
+      name: "&cCancel"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: "&8[&6Free Keys&8] "
+  player-only: "&cOnly players can use this command."
+  no-permission: "&cYou do not have permission."
+  usage: "&eUse &f/freekeys&e."
+  claim-success:
+    - "&aYou claimed &e%keys% Keys&a!"
+    - "&7The reward has been added to your balance."
+  no-active-campaign: "&cThere is no active Free Keys promotion right now."
+  not-new-player: "&cThis promotion is only available to players who first joined after it started."
+  new-player-window-expired: "&cYour new-player claim window has expired."
+  too-much-playtime: "&cThis promotion requires less than &f%maximum_playtime% &cplaytime. You have &f%playtime%&c."
+  already-claimed: "&cYou already claimed Free Keys."
+  maximum-claims-reached: "&cThis promotion has reached its maximum number of claims."
+  economy-unavailable: "&cThe Keys service is temporarily unavailable. Nothing was marked as completed; please contact staff if this continues."
+  storage-error: "&cThe claim could not be stored safely, so no Keys were paid. Please contact staff."
+  admin-session-required: "&cOpen and verify the main admin panel before managing Free Keys."
+  campaign-created: "&aCreated Free Keys campaign &f%campaign%&a."
+  campaign-stopped: "&aStopped Free Keys campaign &f%campaign%&a."
+  campaign-extended: "&aThe campaign was extended. New ending: &f%ends%&a."
+  campaign-already-running: "&cStop or wait for the current/scheduled campaign before creating another."
+  campaign-name-exists: "&cThat internal campaign name has already been used."
+  campaign-action-failed: "&cThe campaign action could not be saved safely."
+  invalid-draft: "&cThe campaign is incomplete: &f%error%"
+  input-cancelled: "&7Input cancelled."
+  prompt-internal-name:
+    - "&eType the internal campaign name in chat."
+    - "&7Use 3-48 letters, numbers, underscores, or dashes. Type &ccancel&7 to return."
+  prompt-reward:
+    - "&eType the number of Keys players receive."
+    - "&7Example: &f500&7. Type &ccancel&7 to return."
+  prompt-duration:
+    - "&eType the campaign duration."
+    - "&7Examples: &f30m, 12h, 3d, 1w&7. Type &ccancel&7 to return."
+  prompt-maximum-claims:
+    - "&eType the maximum number of claims."
+    - "&7Use &funlimited &7for no limit. Type &ccancel&7 to return."
+  prompt-new-player-window:
+    - "&eType how long a new player may claim after first joining."
+    - "&7Examples: &f1h, 24h &7or &fdisabled&7. Type &ccancel&7 to return."
+  prompt-maximum-playtime:
+    - "&eType the maximum total playtime."
+    - "&7Example: &f1h&7. Players must remain below this value. Type &ccancel&7 to return."
+  prompt-start:
+    - "&eType when the campaign starts."
+    - "&7Use &fnow&7, a delay such as &f2h&7, or &f2026-08-01 20:00&7."
+  prompt-extension:
+    - "&eType how much time to add to the campaign."
+    - "&7Examples: &f1h, 1d, 1w&7. Type &ccancel&7 to return."
+  input-invalid-name: "&cInvalid name. Use 3-48 letters, numbers, underscores, or dashes."
+  input-invalid-reward: "&cEnter a whole number between 1 and %maximum%."
+  input-invalid-duration: "&cEnter a duration such as 30m, 12h, 3d, or 1w."
+  input-invalid-maximum-claims: "&cEnter a positive whole number or 'unlimited'."
+  input-invalid-start: "&cUse 'now', a delay like 2h, or a future date like 2026-08-01 20:00."
+  input-invalid-extension: "&cThat extension is invalid or the campaign has already ended."
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0

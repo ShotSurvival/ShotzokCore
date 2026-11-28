@@ -1,0 +1,146 @@
+plugins {
+    id "java"
+}
+
+group = "com.shotzok"
+version = "1.0.0"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+configurations {
+    sqliteBundle
+    discordBundle
+    implementation.extendsFrom(sqliteBundle)
+    implementation.extendsFrom(discordBundle)
+}
+
+dependencies {
+    discordBundle "com.fasterxml.jackson.core:jackson-databind:2.22.2"
+    discordBundle("net.dv8tion:JDA:6.6.0") {
+        exclude module: "opus-java"
+        exclude module: "tink"
+        exclude group: "org.slf4j"
+    }
+    compileOnly "io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT"
+    compileOnly "me.clip:placeholderapi:2.11.6"
+    compileOnly "com.sk89q.worldedit:worldedit-bukkit:7.3.0"
+    compileOnly "com.github.retrooper:packetevents-spigot:2.13.0"
+    compileOnly "net.luckperms:api:5.5"
+    // Public API only; LiteBans itself is supplied by the server owner.
+    compileOnly "com.gitlab.ruany:LiteBansAPI:0.6.1"
+
+    sqliteBundle("org.xerial:sqlite-jdbc:3.53.2.1") {
+        transitive = false
+    }
+
+    testImplementation "io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT"
+    testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    testImplementation "org.mockito:mockito-core:5.14.2"
+    testImplementation "me.clip:placeholderapi:2.11.6"
+    testImplementation "com.github.retrooper:packetevents-spigot:2.13.0"
+    testImplementation "net.luckperms:api:5.5"
+    testImplementation "com.gitlab.ruany:LiteBansAPI:0.6.1"
+    testImplementation "io.netty:netty-buffer:4.1.72.Final"
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = 21
+}
+
+tasks.jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from {
+        configurations.sqliteBundle.collect { dependency ->
+            dependency.isDirectory() ? dependency : zipTree(dependency)
+        }
+    }
+    from {
+        configurations.discordBundle.collect { dependency ->
+            dependency.isDirectory() ? dependency : zipTree(dependency)
+        }
+    }
+    exclude "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA"
+    from(rootProject.file("LICENSE")) {
+        into "META-INF"
+        rename { "LICENSE-ShotzokCore.txt" }
+    }
+    from(rootProject.file("NOTICE")) {
+        into "META-INF"
+        rename { "NOTICE-ShotzokCore.txt" }
+    }
+}
+
+tasks.processResources {
+    filteringCharset = "UTF-8"
+    filesMatching("paper-plugin.yml") {
+        expand(version: project.version)
+    }
+}
+
+def verifyJarContents = tasks.register("verifyJarContents") {
+    dependsOn tasks.named("jar")
+
+    doLast {
+        File archive = tasks.named("jar").get().archiveFile.get().asFile
+        File classes = layout.buildDirectory.dir("classes/java/main").get().asFile
+        if (!classes.isDirectory()) {
+            throw new GradleException("Compiled class directory is missing: ${classes}")
+        }
+
+        List<String> missing = []
+        new java.util.zip.ZipFile(archive).withCloseable { zip ->
+            Set<String> entries = zip.entries().collect { it.name }.toSet()
+            fileTree(classes).matching { include "**/*.class" }.files.each { File classFile ->
+                String entry = classes.toPath().relativize(classFile.toPath()).toString().replace(File.separator, "/")
+                if (zip.getEntry(entry) == null) {
+                    missing.add(entry)
+                }
+            }
+            [
+                    "org/sqlite/JDBC.class",
+                    "net/dv8tion/jda/api/JDA.class",
+                    "okhttp3/OkHttpClient.class",
+                    "kotlin/jvm/internal/Intrinsics.class",
+                    "com/fasterxml/jackson/databind/ObjectMapper.class",
+                    "META-INF/services/java.sql.Driver",
+                    "paper-plugin.yml"
+            ].each { String required ->
+                if (!entries.contains(required)) {
+                    missing.add(required)
+                }
+            }
+            if (!entries.any { it.startsWith("org/sqlite/native/Linux/x86_64/") && it.endsWith(".so") }) {
+                missing.add("Linux x86_64 SQLite native library")
+            }
+            if (!entries.any { it.startsWith("org/sqlite/native/Windows/x86_64/") && it.endsWith(".dll") }) {
+                missing.add("Windows x86_64 SQLite native library")
+            }
+            if (entries.any { it.startsWith("org/bukkit/") || it.startsWith("io/papermc/paper/") }) {
+                throw new GradleException("Plugin jar unexpectedly contains shaded Paper/Bukkit API classes.")
+            }
+            if (entries.any { it.startsWith("com/github/retrooper/packetevents/")
+                    || it.startsWith("io/github/retrooper/packetevents/") }) {
+                throw new GradleException("Plugin jar unexpectedly contains shaded PacketEvents API classes.")
+            }
+        }
+        if (!missing.isEmpty()) {
+            throw new GradleException("Plugin jar is missing required runtime content: ${missing.join(', ')}")
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn verifyJarContents
+}

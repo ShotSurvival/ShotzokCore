@@ -1,0 +1,109 @@
+# ============================================================
+# SHOTZOKCORE - ECONOMY OPERATIONS
+# ============================================================
+# Formatting uses ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Messages are command output; empty text sends nothing.
+# Changes apply on restart; owner-managed removals are never silently restored.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+config-migrations:
+  admin-help: 2
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  money:
+    inspect: "shotzokcore.money.admin.inspect"
+    adjust: "shotzokcore.money.admin.adjust"
+    reconcile: "shotzokcore.money.admin.reconcile"
+  auction:
+    inspect: "shotzokcore.auction.admin.inspect"
+    cancel: "shotzokcore.auction.admin.cancel"
+    integrity: "shotzokcore.auction.admin.integrity"
+
+# ------------------------------------------------------------
+# CONFIRMATION AND OPERATOR LIMITS
+# ------------------------------------------------------------
+# Confirmation example: timeout-seconds bounds how long a prepared action remains valid.
+confirmation:
+  timeout-seconds: 45
+  maximum-pending: 128
+pagination:
+  page-size: 10
+reason:
+  maximum-length: 160
+rate-limit:
+  read-cooldown-millis: 500
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  no-permission: "&cYou do not have permission to use that operator action."
+  unavailable: "&cEconomy operations are currently unavailable. Check the server log."
+  rate-limited: "&#FFF000That operator read is rate-limited briefly."
+  unknown-player: "&cThat player is not in the verified local player history."
+  ambiguous-player: "&cThat name matches multiple known accounts. Only in this rare case, use the exact UUID."
+  invalid-uuid: "&cThat listing ID is invalid."
+  invalid-page: "&cPage must be a positive whole number."
+  invalid-amount: "&cUse an exact unsigned amount within the configured Money limits."
+  invalid-reason: "&cA concise reason is required and may not contain control characters."
+  usage-money: "&#FFF000Usage: /money admin <inspect|history|add|remove|set|status|reconcile|confirm|cancel> ..."
+  usage-auction: "&#FFF000Usage: /ah admin <inspect|history|integrity|holds|cancel|confirm|abort> ..."
+  money-help-header: "&6&lMoney Admin &7Available commands:"
+  money-help-unknown: "&cUnknown Money admin subcommand."
+  money-help-inspect: "&#FFF000/money admin inspect <player> &7- View balance details."
+  money-help-history: "&#FFF000/money admin history <player> [page] &7- View ledger history."
+  money-help-add: "&#FFF000/money admin add <player> <amount> <reason> &7- Add Money after confirmation."
+  money-help-remove: "&#FFF000/money admin remove <player> <amount> <reason> &7- Remove Money after confirmation."
+  money-help-set: "&#FFF000/money admin set <player> <amount> <reason> &7- Set an exact balance after confirmation."
+  money-help-status: "&#FFF000/money admin status &7- View Money health."
+  money-help-reconcile: "&#FFF000/money admin reconcile &7- Run a read-only integrity check."
+  money-help-confirm: "&#FFF000/money admin confirm &7- Confirm your pending adjustment."
+  money-help-cancel: "&#FFF000/money admin cancel &7- Cancel your pending adjustment."
+  auction-help-header: "&6&lAuction Admin &7Available commands:"
+  auction-help-unknown: "&cUnknown Auction admin subcommand."
+  auction-help-inspect: "&#FFF000/ah admin inspect <listing-id> &7- Inspect one listing."
+  auction-help-history: "&#FFF000/ah admin history <player> [page] &7- View local Auction history."
+  auction-help-integrity: "&#FFF000/ah admin integrity &7- Run a read-only integrity check."
+  auction-help-holds: "&#FFF000/ah admin holds [page] &7- View ambiguous recovery holds."
+  auction-help-cancel: "&#FFF000/ah admin cancel <listing-id> <reason> &7- Prepare an ACTIVE listing cancellation."
+  auction-help-confirm: "&#FFF000/ah admin confirm &7- Confirm your pending cancellation."
+  auction-help-abort: "&#FFF000/ah admin abort &7- Cancel your pending AH action."
+  confirmation-full: "&cToo many operator confirmations are pending; wait for expiry."
+  confirmation-invalid: "&cThere is no valid pending confirmation for you."
+  confirmation-none: "&cYou have no pending action of that type, or it already expired."
+  confirmation-replaced: "&#FFF000Your previous pending action of this type was replaced."
+  confirmation-cancelled: "&aPending action cancelled. Nothing was changed."
+  confirmation-preview: "&#FFF000&lConfirm Money change &f%operation% %amount% for %player% &7— %old% → %result% • %reason%"
+  confirmation-confirm-button: "&a&l[CONFIRM]"
+  confirmation-cancel-button: "&c&l[CANCEL]"
+  confirmation-confirm-hover: "&7Run &f%command%."
+  confirmation-cancel-hover: "&7Run &f%command% without changing anything."
+  confirmation-console: "&7Console: type &f%confirm% or &f%cancel%."
+  money-inspect: "&6%player%: &a%balance% &7• revision %revision% • blocked=%blocked%"
+  money-history-header: "&6Money history for %player% — page %page%"
+  money-history-line: "&7%time% %delta% &f%reason% &7%actor%"
+  money-history-empty: "&#FFF000No ledger history exists on this page."
+  money-applied: "&aAdmin adjustment applied exactly once. New balance: %balance%."
+  money-no-change: "&#FFF000The requested balance already matched; no ledger transaction was created."
+  money-stale: "&cThe balance/revision changed after preview. Nothing was changed; prepare a new request."
+  money-failed: "&cThe adjustment was not applied (%result%). Review status/reconciliation before retrying."
+  money-status: "&6Money state=%state%, routing=%routing%, queue=%queued%/%capacity%, integrity=%integrity%, backups=%backups%"
+  money-reconcile: "&6Money reconciliation status=%status%, accounts=%accounts%, transactions=%transactions%, entries=%entries%, mismatches=%mismatches%"
+  auction-inspect: "&6Listing &f%listing% &7• %state% • seller %seller% • %price% • %item% • rev %revision% • delivery %delivery%"
+  auction-listing-active-hover: "&#FFF000Click to prepare cancellation, then type the reason."
+  auction-history-header: "&6Auction history for %player% — page %page%"
+  auction-history-empty: "&#FFF000No Auction history exists on this page."
+  auction-holds-header: "&6Auction recovery holds — page %page%"
+  auction-holds-empty: "&aNo quarantined/manual-hold cases exist on this page."
+  auction-integrity: "&6Auction integrity healthy=%healthy%, listings=%listings%, deliveries=%deliveries%, violations=%violations%"
+  auction-cancel-preview: "&#FFF000&lConfirm AH cancellation &fListing %listing% for %seller% &7• %reason%"
+  auction-cancelled: "&aListing cancelled exactly once; its unchanged escrow item is now claimable by the seller."
+  auction-cancel-failed: "&cListing cancellation was not applied (%result%). No item or Money was changed."
+  auction-seller-notice: "&#FFF000A staff member cancelled one of your Auction listings. The unchanged item is available in AH Yours → Claimable."

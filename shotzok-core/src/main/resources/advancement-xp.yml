@@ -1,0 +1,910 @@
+# ============================================================
+# SHOTZOKCORE - LEGACY ADVANCEMENT XP
+# ============================================================
+# Preserved legacy owner configuration; it is not an active Level/Rebirth product.
+# When advancement-keys.yml is absent, XP rewards convert once with max(1, round(XP / 10)).
+# The legacy file is never overwritten or deleted by that conversion.
+# Formatting uses & colors; placeholders are replaced literally.
+# Lore: "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based. Sounds use enabled/sound/volume/pitch when that legacy field supports them.
+# This preserved legacy authority is read only at startup for one-time conversion.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+settings:
+  # The built-in /level GUI automatically creates pages up to this level
+  # Example: max-level 200 with 9 guireward-slots creates pages until Level 200
+  max-level: 100
+  default-advancement-xp: 25
+  ignore-advancements:
+    - minecraft:recipes/
+
+  # ------------------------------------------------------------
+  # LEGACY LEVEL XP
+  # ------------------------------------------------------------
+level-xp:
+  # Tuned so the full vanilla advancement pool (~17,600 XP below) covers
+  # level 75 exactly (cumulative cost: 16,724 XP). Levels 76-100 come from
+  # daily quests. Keep the reward table and this formula in sync!
+  formula:
+    base: 80
+    increase-per-level: 4
+    multiplier: 1.0
+  # Optional overrides. Key is the current level, value is XP needed for next level.
+  levels: {}
+
+# ------------------------------------------------------------
+# PRESERVED LEGACY ADVANCEMENT XP
+# ------------------------------------------------------------
+# Exact advancement IDs and XP values remain preserved conversion authority.
+# Example: minecraft:story/mine_stone: 20
+advancement-xp:
+  # Exact vanilla advancement IDs can override the default XP.
+  # Tiers: trivial 20-40, easy 50-80, medium 90-150, hard 200-350, grind 400-600.
+  rewards:
+    # --- Story ---
+    minecraft:story/mine_stone: 20
+    minecraft:story/upgrade_tools: 20
+    minecraft:story/smelt_iron: 25
+    minecraft:story/obtain_armor: 30
+    minecraft:story/lava_bucket: 35
+    minecraft:story/iron_tools: 35
+    minecraft:story/deflect_arrow: 40
+    minecraft:story/form_obsidian: 45
+    minecraft:story/mine_diamond: 60
+    minecraft:story/enter_the_nether: 75
+    minecraft:story/shiny_gear: 75
+    minecraft:story/enchant_item: 60
+    minecraft:story/cure_zombie_villager: 150
+    minecraft:story/follow_ender_eye: 100
+    minecraft:story/enter_the_end: 150
+    # --- Nether ---
+    minecraft:nether/return_to_sender: 100
+    minecraft:nether/find_bastion: 75
+    minecraft:nether/obtain_ancient_debris: 150
+    minecraft:nether/fast_travel: 120
+    minecraft:nether/find_fortress: 75
+    minecraft:nether/obtain_crying_obsidian: 80
+    minecraft:nether/distract_piglin: 60
+    minecraft:nether/ride_strider: 80
+    minecraft:nether/uneasy_alliance: 250
+    minecraft:nether/loot_bastion: 90
+    minecraft:nether/use_lodestone: 90
+    minecraft:nether/netherite_armor: 500
+    minecraft:nether/get_wither_skull: 150
+    minecraft:nether/obtain_blaze_rod: 90
+    minecraft:nether/charge_respawn_anchor: 100
+    minecraft:nether/ride_strider_in_overworld_lava: 200
+    minecraft:nether/explore_nether: 350
+    minecraft:nether/summon_wither: 200
+    minecraft:nether/brew_potion: 80
+    minecraft:nether/create_beacon: 250
+    minecraft:nether/all_potions: 400
+    minecraft:nether/create_full_beacon: 350
+    minecraft:nether/all_effects: 600
+    # --- End ---
+    minecraft:end/kill_dragon: 300
+    minecraft:end/dragon_egg: 200
+    minecraft:end/enter_end_gateway: 120
+    minecraft:end/respawn_dragon: 300
+    minecraft:end/dragon_breath: 120
+    minecraft:end/find_end_city: 150
+    minecraft:end/elytra: 250
+    minecraft:end/levitate: 350
+    # --- Adventure ---
+    minecraft:adventure/kill_a_mob: 25
+    minecraft:adventure/sleep_in_bed: 20
+    minecraft:adventure/shoot_arrow: 30
+    minecraft:adventure/trade: 40
+    minecraft:adventure/honey_block_slide: 50
+    minecraft:adventure/ol_betsy: 40
+    minecraft:adventure/throw_trident: 80
+    minecraft:adventure/sniper_duel: 120
+    minecraft:adventure/bullseye: 150
+    minecraft:adventure/summon_iron_golem: 80
+    minecraft:adventure/totem_of_undying: 150
+    minecraft:adventure/voluntary_exile: 100
+    minecraft:adventure/hero_of_the_village: 250
+    minecraft:adventure/whos_the_pillager_now: 60
+    minecraft:adventure/two_birds_one_arrow: 120
+    minecraft:adventure/arbalistic: 400
+    minecraft:adventure/very_very_frightening: 250
+    minecraft:adventure/lightning_rod_with_villager_no_fire: 250
+    minecraft:adventure/spyglass_at_parrot: 60
+    minecraft:adventure/spyglass_at_ghast: 100
+    minecraft:adventure/spyglass_at_dragon: 200
+    minecraft:adventure/fall_from_world_height: 100
+    minecraft:adventure/kill_mob_near_sculk_catalyst: 80
+    minecraft:adventure/avoid_vibration: 60
+    minecraft:adventure/salvage_sherd: 120
+    minecraft:adventure/craft_decorated_pot_using_only_sherds: 150
+    minecraft:adventure/read_power_of_chiseled_bookshelf: 60
+    minecraft:adventure/play_jukebox_in_meadows: 80
+    minecraft:adventure/walk_on_powder_snow_with_leather_boots: 60
+    minecraft:adventure/trade_at_world_height: 200
+    minecraft:adventure/adventuring_time: 500
+    minecraft:adventure/kill_all_mobs: 500
+    minecraft:adventure/trim_with_any_armor_pattern: 60
+    minecraft:adventure/trim_with_all_exclusive_armor_patterns: 450
+    minecraft:adventure/minecraft_trials_edition: 80
+    minecraft:adventure/under_lock_and_key: 120
+    minecraft:adventure/revaulting: 300
+    minecraft:adventure/blowback: 150
+    minecraft:adventure/who_needs_rockets: 100
+    minecraft:adventure/crafters_crafting_crafters: 80
+    minecraft:adventure/lighten_up: 80
+    minecraft:adventure/overoverkill: 400
+    minecraft:adventure/heart_transplanter: 120
+    # --- Husbandry ---
+    minecraft:husbandry/plant_seed: 20
+    minecraft:husbandry/breed_an_animal: 30
+    minecraft:husbandry/tame_an_animal: 30
+    minecraft:husbandry/fishy_business: 40
+    minecraft:husbandry/safely_harvest_honey: 60
+    minecraft:husbandry/silk_touch_nest: 80
+    minecraft:husbandry/make_a_sign_glow: 40
+    minecraft:husbandry/ride_a_boat_with_a_goat: 100
+    minecraft:husbandry/wax_on: 50
+    minecraft:husbandry/wax_off: 50
+    minecraft:husbandry/tactical_fishing: 60
+    minecraft:husbandry/axolotl_in_a_bucket: 100
+    minecraft:husbandry/kill_axolotl_target: 120
+    minecraft:husbandry/tadpole_in_a_bucket: 100
+    minecraft:husbandry/leash_all_frog_variants: 200
+    minecraft:husbandry/froglights: 300
+    minecraft:husbandry/balanced_diet: 400
+    minecraft:husbandry/obtain_netherite_hoe: 350
+    minecraft:husbandry/bred_all_animals: 500
+    minecraft:husbandry/complete_catalogue: 250
+    minecraft:husbandry/allay_deliver_item_to_player: 120
+    minecraft:husbandry/allay_deliver_cake_to_note_block: 150
+    minecraft:husbandry/obtain_sniffer_egg: 200
+    minecraft:husbandry/feed_snifflet: 120
+    minecraft:husbandry/plant_any_sniffer_seed: 100
+    minecraft:husbandry/repair_wolf_armor: 100
+    minecraft:husbandry/remove_wolf_armor: 60
+    minecraft:husbandry/whole_pack: 400
+
+# ------------------------------------------------------------
+# PRESERVED LEGACY LEVEL REWARDS
+# ------------------------------------------------------------
+level-rewards:
+  default:
+    display: 50 Keys
+    commands:
+      - keys give %player% 50
+  levels:
+    '10':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '5':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '20':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '25':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '30':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '35':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '40':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '45':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '50':
+      display: 75 keys
+      commands:
+        - keys give %player% 75
+    '55':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '65':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '75':
+      display: 65 keys
+      commands:
+        - keys give %player% 65
+    '95':
+      display: 300 Keys
+      commands:
+        - keys give %player% 300
+    '100':
+      display: 1000 Keys
+      commands:
+        - keys give %player% 1000
+
+  # ------------------------------------------------------------
+  # LEGACY FEEDBACK
+  # ------------------------------------------------------------
+feedback:
+  actionbar:
+    enabled: true
+    text: "&a+%xp% XP"
+  level-up:
+    title-enabled: true
+    title: ""
+    subtitle: "&aʟᴇᴠᴇʟ ᴜᴘ"
+    sound-enabled: true
+    sound: ENTITY_PLAYER_LEVELUP
+    particle-enabled: true
+    particle: HAPPY_VILLAGER
+    particle-count: 20
+
+# ------------------------------------------------------------
+# LEGACY GUI
+# ------------------------------------------------------------
+gui:
+  title: "&8ʟᴇᴠᴇʟꜱ &8[%page%/%max_page%]"
+  size: 27
+  previous-slot: 18
+  next-slot: 26
+  claim-all-slot: 22
+  # These slots define one level page layout The plugin reuses them for every page
+  # Add more slots here and increase guisize if you want more levels per page
+  reward-slots:
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  current-item:
+    material: GOLD_NUGGET
+    name: "&fʟᴇᴠᴇʟ %level%"
+    lore:
+      - "&7%xp%/%next_xp% XP"
+      - "&6+%reward%"
+      - ""
+      - "&7Reward unlocks after"
+      - "&7passing the level"
+  unlocked-item:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aʟᴇᴠᴇʟ %level% ʀᴇᴡᴀʀᴅ"
+    lore:
+      - "&6+%reward%"
+      - "&aUnclaimed"
+  claimed-item:
+    material: YELLOW_STAINED_GLASS_PANE
+    name: "&#FFF000ʟᴇᴠᴇʟ %level% ʀᴇᴡᴀʀᴅ"
+    lore:
+      - "&6+%reward%"
+      - "&#FFF000Claimed"
+  locked-item:
+    material: RED_STAINED_GLASS_PANE
+    name: "&cʟᴇᴠᴇʟ %level% ʀᴇᴡᴀʀᴅ"
+    lore:
+      - "&6+%reward%"
+      - "&cLocked"
+  previous-item:
+    material: ARROW
+    name: "&fᴘʀᴇᴠɪᴏᴜꜱ ᴘᴀɢᴇ"
+    lore:
+      - null
+  next-item:
+    material: ARROW
+    name: "&fɴᴇxᴛ ᴘᴀɢᴇ"
+    lore:
+      - null
+  claim-all-item:
+    material: CHEST
+    name: "&fᴄʟᴀɪᴍ ᴀʟʟ"
+    lore:
+      - "&7Click to claim all instantly"
+  sounds:
+    page-change:
+      enabled: true
+      sound: ENTITY_VILLAGER_WORK_LIBRARIAN
+      volume: 1.0
+      pitch: 1.1
+    claim-success:
+      enabled: true
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 1.0
+      pitch: 1.4
+    claim-failed:
+      enabled: true
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.8
+      pitch: 1.1
+  back-to-menu-slot: 18
+  back-to-menu-item:
+    material: ARROW
+    name: "&fBack"
+    lore:
+      - null
+
+  # ------------------------------------------------------------
+  # LEGACY LEADERBOARD MENU
+  # ------------------------------------------------------------
+leaderboards-menu:
+  title: "&fʟᴇᴀᴅᴇʀʙᴏᴀʀᴅꜱ"
+  size: 27
+  dialog:
+    enabled: true
+    minimum-protocol: 771
+    columns: 1
+    button-width: 340
+  open-slot: 4
+  open-item:
+    material: WRITABLE_BOOK
+    name: Leaderboards
+    lore:
+      - "&7View server rankings"
+  level-slot: 13
+  level-item:
+    material: EXPERIENCE_BOTTLE
+    name: Level Leaderboard
+    lore:
+      - "&7View the top AdvancementXP players"
+  back-slot: 22
+  back-item:
+    material: ARROW
+    name: Back
+    lore:
+      - "&7Return to levels"
+  back-to-menu-lore:
+    - "&7Return to menu"
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  max-entries: 100
+  entry-slots:
+    - 10
+    - 11
+    - 12
+    - 14
+    - 15
+  entries:
+    levels:
+      enabled: true
+      type: ADVANCEMENT_LEVEL
+      material: EXPERIENCE_BOTTLE
+      name: "&fLevel Leaderboard"
+      lore:
+        - ""
+      slot: 10
+    keys:
+      enabled: true
+      type: EXCELLENT_ECONOMY
+      currency: keys
+      material: TRIPWIRE_HOOK
+      name: "&fKeys Leaderboard"
+      lore:
+        - ""
+      slot: 11
+    playtime:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: minecraft:play_time
+      material: CLOCK
+      name: "&fPlaytime Leaderboard"
+      lore:
+        - ""
+      slot: 12
+    deaths:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: minecraft:deaths
+      material: SKELETON_SKULL
+      name: "&fDeaths Leaderboard"
+      lore:
+        - ""
+      slot: 14
+    mob_kills:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: minecraft:mob_kills
+      material: IRON_SWORD
+      name: "&fMob Kills Leaderboard"
+      lore:
+        - ""
+      slot: 15
+
+# ------------------------------------------------------------
+# LEGACY TOP GUI
+# ------------------------------------------------------------
+top-gui:
+  title: "&8ʟᴇᴠᴇʟ ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅ [%page%/%max_page%]"
+  size: 54
+  previous-slot: 45
+  next-slot: 53
+  own-slot: 49
+  # These slots define one leaderboard page layout
+  # The plugin automatically creates more leaderboard pages when more players exist
+  slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  player-item:
+    material: PLAYER_HEAD
+    name: "&6#%position% &f%player%"
+    lore:
+      - "&7Level: &6%level%"
+      - "&7XP: &6%xp%"
+      - "&7Resets: &6%rebirths%"
+  own-item:
+    material: PLAYER_HEAD
+    name: "&fYour Position: &6#%position%"
+    lore:
+      - "&7Player: %player%"
+      - "&7Level: &6%level%"
+      - "&7XP: &6%xp%"
+      - "&7Resets: &6%rebirths%"
+  previous-item:
+    material: ARROW
+    name: "&fᴘʀᴇᴠɪᴏᴜꜱ ᴘᴀɢᴇ"
+    lore:
+      - null
+  next-item:
+    material: ARROW
+    name: "&fɴᴇxᴛ ᴘᴀɢᴇ"
+    lore:
+      - null
+  sounds:
+    page-change:
+      enabled: true
+      sound: ENTITY_VILLAGER_WORK_LIBRARIAN
+      volume: 1.0
+      pitch: 1.1
+  generic-title: "&8%board% [%page%/%max_page%]"
+  generic-player-item:
+    material: PLAYER_HEAD
+    name: "&6#%position% &f%player%"
+    lore:
+      - "&7%board%: &6%value%"
+  generic-own-item:
+    material: PLAYER_HEAD
+    name: "&fʏᴏᴜʀ ᴘᴏꜱɪꜱᴛɪᴏɴ: &6#%position%"
+    lore:
+      - "&7Player: %player%"
+      - "&7%board%: &6%value%"
+
+  # ------------------------------------------------------------
+  # LEGACY PROGRESS BAR
+  # ------------------------------------------------------------
+progress-bar:
+  length: 20
+  filled: "&a|"
+  empty: "&7|"
+
+# ------------------------------------------------------------
+# PRESERVED LEGACY CHALLENGES
+# ------------------------------------------------------------
+challenges:
+  claim-actionbar:
+    text: "&a+%xp% XP &7(Challenge!)"
+  gui:
+    title: "&8Daily Quests"
+    size: 27
+    auto-claim-on: "&aON"
+    auto-claim-off: "&cOFF"
+    auto-claim-locked: "&cLOCKED"
+    auto-claim-lore:
+      - ""
+      - "&7Quest auto claim: %auto_claim%"
+    quest-slots:
+      - 11
+      - 13
+      - 15
+    challenges-slot: 18
+    challenges-item:
+      material: TARGET
+      name: "&6Daily Challenges"
+      lore:
+        - "&7Open the repeatable key challenges."
+        - "&eClick to open."
+    back-slot: 22
+    back-item:
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to menu."
+    back-to-level-lore:
+      - "&7Return to levels."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+  pool:
+    - id: mine_200_blocks
+      type: MINE_BLOCKS
+      name: "&eMiner"
+      icon: IRON_PICKAXE
+      target: 200
+      xp: 75
+      lore:
+        - "&7Mine &e%target% &7blocks."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: kill_25_mobs
+      type: KILL_MOBS
+      name: "&cMob Hunter"
+      icon: IRON_SWORD
+      target: 25
+      xp: 75
+      lore:
+        - "&7Kill &e%target% &7hostile mobs."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: harvest_64_crops
+      type: HARVEST_CROPS
+      name: "&aFarmer"
+      icon: WHEAT
+      target: 64
+      xp: 60
+      materials:
+        - WHEAT
+        - CARROTS
+        - POTATOES
+        - BEETROOTS
+        - NETHER_WART
+      lore:
+        - "&7Harvest &e%target% &7fully grown crops."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: complete_3_advancements
+      type: COMPLETE_ADVANCEMENTS
+      name: "&dAdventurer"
+      icon: ENCHANTED_BOOK
+      target: 3
+      xp: 90
+      lore:
+        - "&7Complete &e%target% &7advancements."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: kill_3_unique_players
+      type: KILL_PLAYERS
+      name: "&cDuelist"
+      icon: DIAMOND_SWORD
+      target: 3
+      xp: 120
+      lore:
+        - "&7Kill &e%target% &7different players."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: mine_32_ores
+      type: MINE_BLOCKS
+      name: "&bOre Hunter"
+      icon: DIAMOND_ORE
+      target: 32
+      xp: 80
+      materials:
+        - COAL_ORE
+        - DEEPSLATE_COAL_ORE
+        - COPPER_ORE
+        - DEEPSLATE_COPPER_ORE
+        - IRON_ORE
+        - DEEPSLATE_IRON_ORE
+        - GOLD_ORE
+        - DEEPSLATE_GOLD_ORE
+        - REDSTONE_ORE
+        - DEEPSLATE_REDSTONE_ORE
+        - LAPIS_ORE
+        - DEEPSLATE_LAPIS_ORE
+        - DIAMOND_ORE
+        - DEEPSLATE_DIAMOND_ORE
+        - EMERALD_ORE
+        - DEEPSLATE_EMERALD_ORE
+        - NETHER_GOLD_ORE
+        - NETHER_QUARTZ_ORE
+      lore:
+        - "&7Mine &e%target% &7ore blocks."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: chop_96_logs
+      type: MINE_BLOCKS
+      name: "&6Lumberjack"
+      icon: IRON_AXE
+      target: 96
+      xp: 65
+      materials:
+        - OAK_LOG
+        - SPRUCE_LOG
+        - BIRCH_LOG
+        - JUNGLE_LOG
+        - ACACIA_LOG
+        - DARK_OAK_LOG
+        - MANGROVE_LOG
+        - CHERRY_LOG
+        - PALE_OAK_LOG
+        - CRIMSON_STEM
+        - WARPED_STEM
+      lore:
+        - "&7Chop &e%target% &7logs or stems."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: kill_15_zombies
+      type: KILL_MOBS
+      name: "&2Zombie Slayer"
+      icon: ROTTEN_FLESH
+      target: 15
+      xp: 55
+      entity-types:
+        - ZOMBIE
+        - HUSK
+        - DROWNED
+        - ZOMBIFIED_PIGLIN
+      lore:
+        - "&7Kill &e%target% &7zombie-type mobs."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: kill_12_skeletons
+      type: KILL_MOBS
+      name: "&fBone Collector"
+      icon: BONE
+      target: 12
+      xp: 55
+      entity-types:
+        - SKELETON
+        - STRAY
+        - WITHER_SKELETON
+      lore:
+        - "&7Kill &e%target% &7skeleton-type mobs."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+    - id: harvest_32_wheat
+      type: HARVEST_CROPS
+      name: "&eWheat Field"
+      icon: WHEAT
+      target: 32
+      xp: 40
+      materials:
+        - WHEAT
+      lore:
+        - "&7Harvest &e%target% &7fully grown wheat."
+        - "&7Progress: &f%progress%&7/&f%target%"
+        - "&7Reward: &a%xp% XP"
+        - "&7Status: %status%"
+
+    # ------------------------------------------------------------
+    # PRESERVED LEGACY REBIRTH
+    # ------------------------------------------------------------
+rebirth:
+  enabled: true
+  required-level: 100
+  # Use -1 for unlimited rebirths.
+  maximum-rebirths: -1
+  key-currency: NONE
+  messages:
+    use-actionbar: true
+  xp-multiplier:
+    base: 1.0
+    # May be negative to make each rebirth reduce rewards. The final multiplier never drops below 0x.
+    per-rebirth: -0.1
+    # Use -1 for no multiplier cap.
+    maximum: -1
+    sources:
+      advancements: true
+      challenges: true
+  key-multiplier:
+    base: 1.0
+    # Signed values are supported here too.
+    per-rebirth: 0.0
+    maximum: -1
+    # Keeps fractional bonuses until they add up to a whole key.
+    carry-fractions: true
+    sources:
+      level-rewards: true
+      kill-rewards: true
+      afk-rewards: true
+  gui:
+    enabled: true
+    slot: 8
+    available-item:
+      material: NETHER_STAR
+      name: "&fResets"
+      lore:
+        - "&7Resets: %rebirths%"
+        - "&7XP Multiplier: %xp_multiplier%x"
+    locked-item:
+      material: NETHER_STAR
+      name: "&fResets"
+      lore:
+        - "&cRequires Level %required_level%"
+    maxed-item:
+      material: NETHER_STAR
+      name: "&fReset"
+      lore:
+        - "&7Resets: %rebirths%"
+        - " "
+        - "&cMaximum reached"
+    overview:
+      title: "&8Resets"
+      size: 27
+      info-slot: 4
+      action-slot: 22
+      filler:
+        enabled: false
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "
+      info-item:
+        material: ENCHANTED_BOOK
+        name: "&fResets"
+        lore:
+          - "&7Reset to Level 1"
+          - "&7Every reset makes leveling up harder"
+          - "&7"
+          - "&7Resets: %rebirths%"
+          - "&7XP Multiplier: %xp_multiplier%x"
+      available-action:
+        material: NETHER_STAR
+        name: "&fRebirth"
+        lore:
+          - "&7Level: &7%player_level% -> 1"
+          - " "
+          - "&7XP Multiplier: %xp_multiplier%x -> %next_xp_multiplier%x"
+      locked-action:
+        material: BARRIER
+        name: "&cReset Locked"
+        lore:
+          - "&7Level: %player_level%/%required_level%"
+      maxed-action:
+        material: BARRIER
+        name: "&cMaximum Resets Reached"
+        lore:
+          - "&7Rebirths: %rebirths%/%max_rebirths%"
+    confirm:
+      title: "&8Confirm"
+      size: 27
+      confirm-slot: 15
+      cancel-slot: 11
+      filler:
+        enabled: false
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "
+      confirm-item:
+        material: LIME_STAINED_GLASS_PANE
+        name: "&aConfirm"
+        lore:
+          - "&7Level: %required_level% -> 1"
+          - "&7XP Multiplier: %next_xp_multiplier%x"
+      cancel-item:
+        material: RED_STAINED_GLASS_PANE
+        name: "&cCancel"
+        lore: []
+    sounds:
+      open:
+        enabled: true
+        sound: BLOCK_AMETHYST_BLOCK_CHIME
+        volume: 1.0
+        pitch: 1.2
+      continue:
+        enabled: true
+        sound: UI_BUTTON_CLICK
+        volume: 0.8
+        pitch: 1.0
+      cancel:
+        enabled: true
+        sound: UI_BUTTON_CLICK
+        volume: 0.8
+        pitch: 0.8
+      blocked:
+        enabled: true
+        sound: ENTITY_VILLAGER_NO
+        volume: 0.8
+        pitch: 1.1
+      failure:
+        enabled: true
+        sound: ENTITY_VILLAGER_NO
+        volume: 0.8
+        pitch: 1.1
+      success:
+        enabled: true
+        sound: UI_TOAST_CHALLENGE_COMPLETE
+        volume: 0.6
+        pitch: 1.0
+
+# ------------------------------------------------------------
+# MIGRATION MARKERS
+# ------------------------------------------------------------
+config-migrations:
+  leaderboard-six-row: 1
+
+# PlaceholderAPI reference
+# These are informational only; the plugin does not read this section
+#
+# Player placeholders:
+# %advancementxp_level%              - Player's current AdvancementXP level
+# %advancementxp_xp%                 - Player's current XP inside their current level
+# %advancementxp_total_xp%           - Player's total AdvancementXP earned across all levels
+# %advancementxp_next_xp%            - XP required to reach the next level
+# %advancementxp_remaining_xp%       - XP still needed for the next level
+# %advancementxp_progress_percent%   - Progress to next level as a percent from 0-100
+# %advancementxp_progress_bar%       - Configured visual progress bar
+# %advancementxp_progress_fraction%  - Current XP and required XP as xp/next_xp
+# %advancementxp_position%           - Player's leaderboard position
+#
+# Leaderboard placeholders:
+# Replace 1 with any leaderboard position, for example 2, 3, 10, 25
+# %advancementxp_top_1_name%         - Player name at leaderboard position 1
+# %advancementxp_top_1_level%        - Level at leaderboard position 1
+# %advancementxp_top_1_xp%           - Total XP at leaderboard position 1
+# %advancementxp_top_1_position%     - The leaderboard position number
+#
+# Reward placeholders:
+# Replace 1 with any level number, for example 2, 5, 10, 100
+# %advancementxp_reward_1_display%   - Configured reward display text for level 1
+# %advancementxp_reward_1_state%     - Reward state: locked, unclaimed, claimed, or no_reward
+# %advancementxp_reward_1_claimed%   - true when the player already claimed level 1

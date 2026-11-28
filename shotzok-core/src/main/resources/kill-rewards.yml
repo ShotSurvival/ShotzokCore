@@ -1,0 +1,69 @@
+# ============================================================
+# SHOTZOKCORE - KILL REWARDS
+# ============================================================
+# Formatting: use & colors, &#RRGGBB hex, or MiniMessage per string; never mix syntaxes in one string.
+# Placeholders are replaced literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED explicitly disables a message.
+# Sounds: enabled false disables one event; sound is a Paper identifier; volume 0-10, pitch 0-2.
+# No reload command exists; changes apply after restart.
+# OWNER-MANAGED: removed rank-permission entries are never restored.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+
+# ------------------------------------------------------------
+# REWARDS
+# ------------------------------------------------------------
+# OWNER-MANAGED: rank-permissions is the exact ordered permission collection.
+# Reward amounts and currency are authoritative; history and deposit receipts are stored separately.
+rewards:
+  currency: keys
+  default-amount: 10
+  rank-amount: 20
+  rank-permissions:
+    - shotzokcore.kill-rewards.rank
+    - shotzokcore.keyshop.minute-key
+
+  # ------------------------------------------------------------
+  # ANTI-FARMING
+  # ------------------------------------------------------------
+  # A kill is rewarded only when the per killer/victim cooldown and rolling-window checks pass.
+  # The bypass permission skips both. Alternate accounts are not restricted.
+anti-farming:
+  same-victim-cooldown-minutes: 60
+  window-hours: 24
+  max-rewards-per-victim: 1
+  bypass-permission: shotzokcore.kill-rewards.bypass
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  use-actionbar: true
+  reward:
+    text: "&a+%amount% Keys"
+    delivery: ACTION_BAR
+  blocked-cooldown:
+    text: ""
+    delivery: ACTION_BAR
+  blocked-limit:
+    text: ""
+    delivery: ACTION_BAR
+  economy-unavailable:
+    text: "&cYour kill reward could not be deposited. Please contact staff"
+    delivery: ACTION_BAR
+  history-unavailable:
+    text: "&cYour kill could not be secured, so no keys were awarded. Please try again."
+    delivery: ACTION_BAR
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  reward:
+    enabled: true
+    sound: BLOCK_AMETHYST_BLOCK_BREAK
+    volume: 0.9
+    pitch: 1.1

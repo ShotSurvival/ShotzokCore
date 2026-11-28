@@ -1,0 +1,50 @@
+ShotzokCore
+Copyright (C) 2026 NoaxH and ShotzokCore contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE GNU GPL VERSION 3
+---------------------------------------------------------
+
+As permitted by section 7 of the GNU General Public License version 3, the
+following additional terms apply to this program and to every work based on it.
+
+1. Attribution (section 7(b)). You must keep this NOTICE file, the copyright
+   notices, and the author credits in the source code and documentation intact
+   in every copy and every modified version you convey. You may add your own
+   credits next to them, but you may not remove or replace the original ones.
+
+2. No misrepresentation of origin (section 7(c)). You may not misrepresent the
+   origin of this program or claim that you wrote the original work. A modified
+   version must be clearly marked as modified, and it must not be presented as
+   the original ShotzokCore or as a release made or endorsed by its original
+   authors.
+
+3. Names and trademarks (section 7(e)). This license grants no rights to use
+   the names "Shotzok", "ShotSurvival" or "ShotzokCore", or their logos, except
+   as needed to describe where the work came from and to comply with the terms
+   above.
+
+These terms apply to the original material and to any part of it that remains
+in a modified version.
+
+
+THIRD-PARTY COMPONENTS
+----------------------
+
+The built plugin JAR bundles these libraries, each under the Apache License 2.0:
+JDA, Jackson, OkHttp, the Kotlin standard library and sqlite-jdbc.
+
+The Paper, PlaceholderAPI, WorldEdit, PacketEvents, LuckPerms and LiteBans APIs
+are used at compile time only and are not redistributed.
+
+Minecraft is a trademark of Mojang Synergies AB. This project is not affiliated
+with or endorsed by Mojang or Microsoft.

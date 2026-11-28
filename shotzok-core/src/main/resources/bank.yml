@@ -1,0 +1,598 @@
+# ============================================================
+# SHOTZOKCORE - BANK AND CASH
+# ============================================================
+# The bank IS the existing Money balance. Keys are a separate currency.
+# One syntax per string: ampersand/hex or MiniMessage. Dynamic values are literal.
+# Lore "" is omitted; " " is a separator. GUI slots are zero-based (0-26).
+# Existing files are read strictly and never defaults-merged.
+# /bank reload changes presentation and limits; tax changes start next midnight UTC.
+# Cash backing and one-time redemption cannot be disabled.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 1
+enabled: true
+currency-symbol: "$"
+funding-labels:
+  bank: "Bank only"
+  cash: "Cash only"
+  both: "Cash, then bank"
+tax:
+  daily-percent: "5.00"
+  payment-percent: "3.00"
+  sweep-page-size: 25
+cash:
+  denomination: "1000.00"
+  # Sales strictly above this total can become whole cash bills. Remainders stay in the bank.
+  # Players can disable this through Settings. Unavailable inventory space keeps earnings banked.
+  sell-payout-threshold: "1000.00"
+  # Maximum physical stack size and withdraw-menu selection. Commands may create multiple stacks.
+  maximum-bills-per-bundle: 64
+  ender-chest-limit: "1000000.00"
+  block-dropped-portals: true
+  drop-delay-millis: 300
+  material: PAPER
+  # Visual enchantment shine; no enchantment or cash claim is added or changed.
+  glint: true
+  name: "&f%denomination% Bill(s)"
+  lore:
+    - "&7Total: &#80FF00%value%"
+    - " "
+    - "&7Deposit with /bank"
+    - "&7Right-click: deposit one bill"
+    - "&7Sneak + right-click: deposit held stack"
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  use: "shotzokcore.bank.use"
+  reload: "shotzokcore.bank.reload"
+  review: "shotzokcore.dupe.review"
+  resolve: "shotzokcore.dupe.resolve"
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+gui:
+  title: "&8ʙᴀɴᴋ"
+  amount-title: "&8ᴡɪᴛʜᴅʀᴀᴡ"
+  balance:
+    slot: 13
+    material: EMERALD
+    name: "&fBank &#80FF00%balance%"
+    lore:
+      - "&7Available: &#80FF00%available%"
+      - "&7Pending tax: &6%tax%"
+      - "&7Daily tax: &f%rate%%"
+      - "&7Tax removed at &f00:00 UTC"
+  deposit:
+    slot: 11
+    material: HOPPER
+    name: "&aDeposit cash"
+    lore:
+      - "&7Deposit the cash held in your main hand"
+      - "&7Choose a bill count: &f/bank deposit <bills>"
+  withdraw:
+    slot: 15
+    material: PAPER
+    name: "&aWithdraw cash"
+    lore:
+      - "&7Choose how much cash to withdraw"
+  shop-funding:
+    slot: 20
+    material: CHEST
+    name: "&fShop payments: &#80FF00%mode%"
+    lore:
+      - "&7Click to change payment method"
+      - "&7Uses loose cash bills only"
+      - "&7Change goes to your bank"
+      - "&7If a purchase fails, exchanged cash stays in your bank"
+  auction-funding:
+    slot: 24
+    material: GOLD_INGOT
+    name: "&fAuction payments: &#80FF00%mode%"
+    lore:
+      - "&7Click to change payment method"
+      - "&7Uses loose cash bills only"
+      - "&7Change goes to your bank"
+      - "&7If a purchase fails, exchanged cash stays in your bank"
+  back:
+    slot: 18
+    material: ARROW
+    name: "&fBack"
+    lore: []
+  close:
+    slot: 18
+    material: BARRIER
+    name: "&fClose"
+    lore: []
+  amount:
+    slot: 13
+    material: PAPER
+    name: "&f%denomination% Bill(s)"
+    lore:
+      - "&#80FF00%total%"
+      - "&7Selected: &f%quantity%"
+      - " "
+      - "&#FFF000Click to enter a money amount"
+  confirm:
+    slot: 22
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aWithdraw &#80FF00%total%"
+    lore: []
+  increase:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&a+%amount%"
+    lore: []
+  decrease:
+    material: RED_STAINED_GLASS_PANE
+    name: "&c-%amount%"
+    lore: []
+  # Same quantity controls as Money Shop; each step selects physical bills.
+  steps:
+    1:
+      plus-slot: 14
+      minus-slot: 12
+    8:
+      plus-slot: 15
+      minus-slot: 11
+    16:
+      plus-slot: 16
+      minus-slot: 10
+    32:
+      plus-slot: 17
+      minus-slot: 9
+  input:
+    slot: 13
+    material: PAPER
+    name: "&fEnter amount"
+    lore:
+      - "&7Choose an amount such as &f5k &7or &f32k"
+      - "&#FFF000Click to enter an amount privately in chat"
+  cancel:
+    slot: 4
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+withdraw-input:
+  label: "Amount (e.g. 5k or 32k)"
+  submit: "&aSet amount"
+  cancel: "&cCancel"
+  cancel-word: "cancel"
+# ------------------------------------------------------------
+# CASH REVIEW
+# ------------------------------------------------------------
+# List pages use 54 slots; detail and confirmation menus use 27.
+review:
+  titles:
+    list: "&8Cash Review"
+    detail: "&8Case Details"
+    history: "&8Case History"
+    notes: "&8Staff Notes"
+    evidence: "&8Cash Evidence"
+    confirm: "&8Confirm Decision"
+    input: "&8Review Input"
+  labels:
+    unknown-player: "Unknown player"
+    unassigned: "Unassigned"
+    system: "System"
+    console: "Console"
+    frozen: "Frozen for review"
+    released: "Released / retired"
+    existing-holders: "Current cash holders"
+    assigned-note: "Assigned for staff investigation"
+    location-player: "%name%'s inventory (slot %slot%)"
+    location-ender: "%name%'s ender chest (slot %slot%)"
+    location-cursor: "%name%'s cursor"
+    location-container: "a container in %name% at %x%, %y%, %z% (slot %slot%)"
+    location-item: "a dropped cash item"
+  statuses:
+    OPEN: "Open"
+    INVESTIGATING: "Investigating"
+    RESOLVED: "Resolved"
+    DISMISSED: "Dismissed"
+  filters:
+    OPEN: "Open"
+    INVESTIGATING: "Investigating"
+    CLOSED: "Closed"
+    ALL: "All cases"
+  reasons:
+    DUPLICATE: "The same cash was found more than once."
+    REUSE: "Cash already used or reserved was presented again."
+  actions:
+    ASSIGN: "Assigned to staff"
+    NOTE: "Staff note"
+    RESOLVE: "Close case"
+    DISMISS: "Dismiss case"
+    RELEASE: "Release cash"
+    REISSUE: "Return value to bank"
+    DUPLICATE: "Duplicate cash detected"
+    REUSE: "Cash reuse detected"
+    UNKNOWN: "Case updated"
+  effects:
+    RELEASE: "Remove the hold after a false alarm."
+    REISSUE: "Retire old cash and credit its remaining value once."
+    RESOLVE: "Close this case. Existing cash holds stay in place."
+  input:
+    recipient: "Player receiving the bank credit"
+    reason: "Reason for this decision"
+    note: "Staff note"
+    submit: "&aContinue"
+    cancel: "&cCancel"
+    cancel-word: "cancel"
+  failures:
+    DEFAULT: "The decision could not be applied. Refresh this case."
+    STALE_CASE: "This case changed. Review the latest evidence."
+    NO_UNSPENT_BACKING: "This cash has no remaining value to return."
+    PENDING_CASH_TRANSFER: "An unfinished cash transfer needs recovery first."
+    RELATED_CASE_OPEN: "A related case still needs review."
+    CASH_NOT_FROZEN: "This cash is no longer frozen."
+    OUTCOME_UNKNOWN: "The result is not yet known. Refresh before trying again."
+  buttons:
+    entry:
+      slot: 0
+      material: "PAPER"
+      name: "&fCase #%case% &6%value%"
+      lore:
+        - "&7Players: &f%players%"
+        - "&7Status: &f%status%"
+        - "&7Updated: &f%time%"
+        - "&7%reason%"
+        - " "
+        - "&#FFF000Click to review"
+    event:
+      slot: 0
+      material: "BOOK"
+      name: "&f%action%"
+      lore:
+        - "&7By: &f%actor%"
+        - "&7When: &f%time%"
+        - " "
+        - "&7%detail%"
+    empty:
+      slot: 22
+      material: "GRAY_DYE"
+      name: "&7Nothing to show"
+      lore:
+        - "&7No entries on this page."
+    filter:
+      slot: 48
+      material: "HOPPER"
+      name: "&fFilter: &#80FF00%filter%"
+      lore:
+        - "&#FFF000Click to change"
+    close:
+      slot: 49
+      material: "BARRIER"
+      name: "&cClose"
+      lore: []
+    previous:
+      slot: 45
+      material: "ARROW"
+      name: "&fPrevious Page"
+      lore: []
+    next:
+      slot: 53
+      material: "ARROW"
+      name: "&fNext Page"
+      lore: []
+    summary:
+      slot: 4
+      material: "BOOK"
+      name: "&fCase #%case% &6%value%"
+      lore:
+        - "&7Players: &f%players%"
+        - "&7%reason%"
+        - "&7Cash: &f%hold%"
+        - "&7Status: &f%status%"
+        - "&7Assigned: &f%reviewer%"
+        - "&7Updated: &f%time%"
+    assign:
+      slot: 10
+      material: "NAME_TAG"
+      name: "&eAssign to me"
+      lore:
+        - "&7Current: &f%reviewer%"
+        - "&#FFF000Click to investigate this case"
+    evidence:
+      slot: 11
+      material: "SPYGLASS"
+      name: "&fEvidence"
+      lore:
+        - "&7See where the cash was found"
+    notes:
+      slot: 13
+      material: "PAPER"
+      name: "&fStaff Notes"
+      lore:
+        - "&7Read notes or add your own"
+    history:
+      slot: 15
+      material: "CLOCK"
+      name: "&fHistory"
+      lore:
+        - "&7View detections and staff decisions"
+    release:
+      slot: 19
+      material: "LIME_DYE"
+      name: "&aRelease cash"
+      lore:
+        - "&7For a confirmed false alarm"
+        - "&7Removes the hold on this cash"
+        - "&#FFF000Reason and confirmation required"
+    reissue:
+      slot: 20
+      material: "GOLD_INGOT"
+      name: "&6Return value to bank"
+      lore:
+        - "&7Choose the player receiving the value"
+        - "&7Old cash becomes unusable"
+        - "&7Remaining value is credited once"
+        - "&#FFF000Reason and confirmation required"
+    resolve:
+      slot: 24
+      material: "RED_DYE"
+      name: "&cClose case"
+      lore:
+        - "&7Closes the review record"
+        - "&7Cash holds remain in place"
+        - "&#FFF000Reason and confirmation required"
+    back:
+      slot: 22
+      material: "ARROW"
+      name: "&eBack"
+      lore: []
+    history-back:
+      slot: 49
+      material: "ARROW"
+      name: "&eBack"
+      lore: []
+    add-note:
+      slot: 48
+      material: "WRITABLE_BOOK"
+      name: "&aAdd Note"
+      lore:
+        - "&#FFF000Click to write a staff note"
+    evidence-text:
+      slot: 13
+      material: "SPYGLASS"
+      name: "&fWhere the cash was found"
+      lore:
+        - "&7%evidence%"
+    confirm-summary:
+      slot: 4
+      material: "BOOK"
+      name: "&fCase #%case%: %action%"
+      lore:
+        - "&7Player: &f%target%"
+        - "&7Original value: &6%value%"
+        - "&7%effect%"
+        - "&7Reason: &f%reason%"
+        - " "
+        - "&7Only remaining backed value can be credited."
+    confirm:
+      slot: 11
+      material: "LIME_STAINED_GLASS_PANE"
+      name: "&aConfirm"
+      lore:
+        - "&7%effect%"
+        - "&#FFF000Click within 30 seconds"
+    cancel:
+      slot: 15
+      material: "RED_STAINED_GLASS_PANE"
+      name: "&cCancel"
+      lore:
+        - "&7Return without applying this decision"
+    input-chat:
+      slot: 13
+      material: "WRITABLE_BOOK"
+      name: "&f%prompt%"
+      lore:
+        - "&7Click, then type your answer in chat"
+        - "&7Your answer is private"
+        - "&7Type cancel to go back"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  review-expired:
+    text: "&eThis case changed or the confirmation expired. Open it again."
+    delivery: "ACTION_BAR"
+  review-failed:
+    text: "&c%reason%"
+    delivery: "ACTION_BAR"
+  review-invalid-player:
+    text: "&cEnter the username of a known player."
+    delivery: "ACTION_BAR"
+  review-invalid-input:
+    text: "&cEnter a short, non-empty note or reason."
+    delivery: "ACTION_BAR"
+  review-input:
+    text: "&e%prompt% &7— type your answer in chat, or cancel. This stays private."
+    delivery: "CHAT"
+  case-event:
+    text: "&8#%event% &7%time% &f%actor% &6%action%&7: %detail%"
+    delivery: CHAT
+  case-history-next:
+    text: "&7Older evidence: &f/dupe history %case% %event%"
+    delivery: CHAT
+  payment-summary:
+    text: "&7Sent %gross%: &f%received% &7received, &6%tax% &7tax removed"
+    delivery: ACTION_BAR
+  player-only:
+    text: "&cOnly players can use this command"
+    delivery: CHAT
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: ACTION_BAR
+  unavailable:
+    text: "&cThe bank is currently unavailable"
+    delivery: ACTION_BAR
+  usage:
+    text: "&7Use &f/bank&7, &f/bank deposit [bills]&7, &f/bank withdraw <amount>"
+    delivery: CHAT
+  inventory-full:
+    text: "&cFree up inventory space"
+    delivery: ACTION_BAR
+  insufficient-funds:
+    text: "&cYou do not have enough available Money"
+    delivery: ACTION_BAR
+  tax-reserved:
+    text: "&cAvailable: &f%available% &8| &cReserved for daily tax: &f%tax%"
+    delivery: ACTION_BAR
+  busy:
+    text: "&#FFF000Your previous transfer is still processing"
+    delivery: ACTION_BAR
+  success:
+    text: "&aCash transfer completed"
+    delivery: ACTION_BAR
+  withdrawn:
+    text: "&aWithdrew &#80FF00%amount%"
+    delivery: ACTION_BAR
+  deposited:
+    text: "&aDeposited &#80FF00%amount%"
+    delivery: ACTION_BAR
+  withdraw-menu-limit:
+    text: "&cChoose at most %maximum% bills (%value%) per withdrawal in this menu"
+    delivery: ACTION_BAR
+  withdraw-amount:
+    text: "&cEnter an amount such as 5k or 32k, in multiples of %denomination%"
+    delivery: ACTION_BAR
+  deposit-amount:
+    text: "&cUse /bank deposit <number of bills>, for example /bank deposit 3"
+    delivery: ACTION_BAR
+  deposit-too-many:
+    text: "&cYou do not have that many bills in your hand"
+    delivery: ACTION_BAR
+  legacy-deposit:
+    text: "&7Deposit this old cash bundle in full with /bank deposit"
+    delivery: ACTION_BAR
+  withdraw-input:
+    text: "&7Enter a money amount, such as &f5k &7or &f32k&7. Type &f%cancel% &7to go back."
+    delivery: CHAT
+  no-cash:
+    text: "&7Hold cash in your main hand to deposit it"
+    delivery: ACTION_BAR
+  invalid-cash:
+    text: "&cThis cash is invalid"
+    delivery: ACTION_BAR
+  cash-frozen:
+    text: "&cThis cash is invalid"
+    delivery: ACTION_BAR
+  recovery-hold:
+    text: "&6Your cash transfer is safely on hold. Please contact staff"
+    delivery: ACTION_BAR
+  ender-limit:
+    text: "&cYour ender chest can hold at most %limit% in cash, including shulkers"
+    delivery: ACTION_BAR
+  restricted:
+    text: "&cCash cannot be used here"
+    delivery: ACTION_BAR
+  reloaded:
+    text: "&aBank reloaded. Tax rate changes apply next midnight UTC"
+    delivery: CHAT
+  reload-failed:
+    text: "&cBank reload failed; the previous configuration remains active"
+    delivery: CHAT
+  dupe-usage:
+    text: "&7/dupe opens the review queue. /dupe view <case> opens a case. Use the buttons for evidence, notes and decisions."
+    delivery: CHAT
+  case-detail:
+    text: "&6Case #%case% &7| &f%players% &7| &f%value% &7| %status% | %reason%"
+    delivery: CHAT
+  case-updated:
+    text: "&aCase updated"
+    delivery: ACTION_BAR
+  resolution-confirm:
+    text: "&6Case #%case%: %action% for %target%. &7Reason: %reason%. Confirm within 30 seconds: &f/dupe confirm %code%"
+    delivery: CHAT
+  resolution-complete:
+    text: "&aCash review completed"
+    delivery: ACTION_BAR
+  resolution-rejected:
+    text: "&cThe cash review could not be applied: %reason%. Refresh the case before retrying"
+    delivery: ACTION_BAR
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: false
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  navigate:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.5
+    pitch: 1.2
+  failure:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 0.5
+    pitch: 0.8
+
+# ------------------------------------------------------------
+# DUPE ALERTS
+# ------------------------------------------------------------
+# No endpoint is shipped. Local cases remain authoritative if delivery fails.
+webhook:
+  environment-variable: "SHOTSURVIVAL_DUPE_WEBHOOK"
+  title: "Cash duplication flagged"
+  content: "Case #%case% | %value% | %status% | Review with /dupe view %case%"
+  # Discord text supports Markdown. Dynamic values are escaped; mentions never ping.
+  # Placeholders: %case%, %status%, %value%, %players%, %reviewer%, %hold%,
+  # %reason%, %evidence%, %detail%, %time%. Field order is preserved (1-9 fields).
+  # Status colours, labels and templates are independent of Minecraft colours.
+  embed:
+    enabled: true
+    title: "Cash Review · Case #%case%"
+    description: "%reason%"
+    footer: "ShotSurvival • Economy review • Updated"
+    colors:
+      OPEN: "#ED4245"
+      INVESTIGATING: "#FEE75C"
+      RESOLVED: "#57F287"
+      DISMISSED: "#99AAB5"
+    fields:
+      status:
+        name: "Status"
+        value: "%status%"
+        inline: true
+      value:
+        name: "Cash value"
+        value: "%value%"
+        inline: true
+      hold:
+        name: "Cash state"
+        value: "%hold%"
+        inline: true
+      players:
+        name: "Players involved"
+        value: "%players%"
+        inline: true
+      reviewer:
+        name: "Assigned to"
+        value: "%reviewer%"
+        inline: true
+      evidence:
+        name: "Detection evidence"
+        value: "%evidence%"
+        inline: false
+      latest:
+        name: "Latest update"
+        value: "%detail%"
+        inline: false
+      review:
+        name: "Review in-game"
+        value: "`/dupe view %case%`"
+        inline: false

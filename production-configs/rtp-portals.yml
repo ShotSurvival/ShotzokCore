@@ -1,0 +1,237 @@
+# ============================================================
+# SHOTZOKCORE - RTP PORTALS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Sound volume is 0.0-10.0 and pitch 0.0-2.0.
+# Disable one sound event with enabled: false.
+# Delivery DISABLED suppresses that message; CHAT and ACTION_BAR select its channel.
+# Reload with /rtpportal reload.
+# OWNER-MANAGED paths stay removed: enabled, defaults, command, engine, cooldown-store, safety, messages, sounds, and portals.
+
+# ------------------------------------------------------------
+# RANK COOLDOWN AND UNDERGROUND VISIBILITY
+# ------------------------------------------------------------
+# Ranked players keep the cooldown from the command/portal target profile.
+# Non-ranked players share a 60-second cooldown across /rtp and portals.
+rank-benefits:
+  permission: "shotzokcore.keyshop.minute-key"
+  non-rank-cooldown-seconds: 60
+
+# Initial distance-based anti-ESP. Terrain masking needs PacketEvents 2.13.
+# Remote 16x16x16 sections below Y=0 become deepslate in outgoing packets only.
+# Entities below Y=0 are hidden beyond reveal-distance-blocks; near walls do not occlude entities.
+# Reveals and re-masks use fresh server chunks, batched by refresh-chunks-per-tick.
+# Bypass is deliberately not granted to operators by default.
+anti-esp:
+  enabled: true
+  reveal-distance-blocks: 32
+  view-distance-below-y: 15
+  maximum-view-distance-chunks: 4
+  refresh-chunks-per-tick: 4
+  bypass-permission: "shotzokcore.antiesp.bypass"
+  excluded-worlds: []
+
+# ------------------------------------------------------------
+# METADATA AND GENERAL
+# ------------------------------------------------------------
+config-version: 3
+enabled: true
+
+# ------------------------------------------------------------
+# PORTAL DEFAULTS
+# ------------------------------------------------------------
+defaults:
+  target-center-x: 0
+  target-center-z: 0
+  target-size: 10000
+  minimum-distance-from-center: 0
+  min-y: -64
+  max-y: 320
+  warmup-seconds: 0
+  cooldown-seconds: 10
+  cancel-on-damage: false
+  permission-template: "shotzokcore.rtpportal.use"
+
+# ------------------------------------------------------------
+# RTP COMMAND
+# ------------------------------------------------------------
+# /rtp has an independent target and timing profile; it does not inherit portal values.
+command:
+  enabled: true
+  permission: "shotzokcore.rtp.use"
+  target-world: "world"
+  target-center-x: 0
+  target-center-z: 0
+  target-size: 10000
+  # Zero includes the center; raise this only to exclude a radius around spawn.
+  minimum-distance-from-center: 0
+  min-y: -64
+  max-y: 320
+  warmup-seconds: 5
+  cooldown-seconds: 10
+  cancel-on-damage: true
+  messages:
+    # &r renders no visible prefix but remains valid non-blank config text.
+    prefix: "&r"
+    player-only: "&cOnly players can use /rtp"
+    disabled: "&cRTP currently unavailable"
+    no-permission: "&cYou do not have permission"
+    usage: "&aUsage: /rtp"
+    busy: "&eAn RTP request is already running."
+    unavailable: "&cRandom teleport is temporarily unavailable. Try again later."
+    cooldown: "&cYou can use RTP again in &f%seconds%s&c."
+    warmup: "&fTeleporting in &#00ACFF%seconds%s"
+    searching: "&eSearching for a safe location..."
+    cancelled-movement: "&cTeleport cancelled because you moved."
+    cancelled-damage: "&cRTP cancelled because you took damage."
+    cancelled: "&cRTP cancelled."
+    failed: "&cCould not find a safe RTP spot. Try again."
+    success: "&aTeleported successfully."
+  delivery:
+    player-only: CHAT
+    disabled: ACTION_BAR
+    no-permission: ACTION_BAR
+    usage: ACTION_BAR
+    busy: ACTION_BAR
+    unavailable: ACTION_BAR
+    cooldown: ACTION_BAR
+    warmup: ACTION_BAR
+    searching: DISABLED
+    cancelled-movement: ACTION_BAR
+    cancelled-damage: ACTION_BAR
+    cancelled: ACTION_BAR
+    failed: ACTION_BAR
+    success: DISABLED
+  sounds:
+    warmup:
+      enabled: false
+      sound: "BLOCK_PORTAL_AMBIENT"
+      volume: 0.6
+      pitch: 1.2
+    success:
+      enabled: true
+      sound: "ENTITY_ENDERMAN_TELEPORT"
+      volume: 0.7
+      pitch: 1.1
+    failed:
+      enabled: true
+      sound: "ENTITY_VILLAGER_NO"
+      volume: 0.9
+      pitch: 1.1
+    cancelled:
+      enabled: true
+      sound: "ENTITY_VILLAGER_NO"
+      volume: 0.9
+      pitch: 1.1
+
+# ------------------------------------------------------------
+# SEARCH ENGINE
+# ------------------------------------------------------------
+engine:
+  search-attempts: 48
+  timeout-seconds: 30
+  maximum-concurrent-requests: 32
+  trigger-debounce-seconds: 3
+
+# ------------------------------------------------------------
+# COOLDOWN STORAGE
+# ------------------------------------------------------------
+cooldown-store:
+  busy-timeout-millis: 5000
+  queue-capacity: 256
+  cleanup-interval-minutes: 30
+
+# ------------------------------------------------------------
+# DESTINATION SAFETY
+# ------------------------------------------------------------
+safety:
+  minimum-teleport-y: 65
+  avoid-leaves: true
+  unsafe-ground:
+    - "WATER"
+    - "LAVA"
+    - "FIRE"
+    - "SOUL_FIRE"
+    - "CACTUS"
+    - "MAGMA_BLOCK"
+    - "POWDER_SNOW"
+    - "CAMPFIRE"
+    - "SOUL_CAMPFIRE"
+
+# Existing portal command copy. &r keeps the prefix visually empty.
+
+# ------------------------------------------------------------
+# PORTAL MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: "&r"
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can use this command"
+  usage: "&eUsage: /rtpportal create <id> <target-world> [size]&7, &e/rtpportal delete <id>&7, &e/rtpportal list&7, &e/rtpportal reload"
+  reloaded: "&aRTP portals reloaded"
+  worldedit-missing: "&cWorldEdit/FastAsyncWorldEdit is required to create portals from a selection"
+  selection-missing: "&cMake a WorldEdit cuboid selection first"
+  invalid-id: "&cPortal ids can only contain letters, numbers, dashes, and underscores"
+  invalid-size: "&cSize must be a positive number"
+  target-world-missing: "&cTarget world &f%world% &cdoes not exist"
+  created: "&aCreated RTP portal &f%id% &ato &f%world% &ainside a &f%size%x%size% &aarea around 0,0"
+  deleted: "&aDeleted RTP portal &f%id%&a"
+  not-found: "&cRTP portal &f%id% &cdoes not exist"
+  list-empty: "&7No RTP portals are configured"
+  list-header: "&aRTP portals: &f%portals%"
+  enter: ""
+  cancelled: "&cTeleport cancelled because you moved"
+  cancelled-damage: "&cTeleport cancelled because you took damage"
+  cancelled-timeout: "&cThe safe-location search timed out"
+  cooldown: "&cYou can use this portal again in %seconds%s"
+  busy: "&cPlease wait"
+  unavailable: "&cRTP is temporarily unavailable"
+  searching: ""
+  failed: "&cPlease try again later"
+  teleporting: ""
+
+# ------------------------------------------------------------
+# PORTAL SOUNDS
+# ------------------------------------------------------------
+sounds:
+  enter:
+    enabled: false
+    sound: "BLOCK_PORTAL_AMBIENT"
+    volume: 0.6
+    pitch: 1.2
+  success:
+    enabled: true
+    sound: "ENTITY_ENDERMAN_TELEPORT"
+    volume: 0.8
+    pitch: 1.1
+  failed:
+    enabled: true
+    sound: "ENTITY_VILLAGER_NO"
+    volume: 0.9
+    pitch: 1.1
+
+# ------------------------------------------------------------
+# OWNER-MANAGED PORTALS
+# ------------------------------------------------------------
+# Portal example: source-world plus min/max cuboid and target-world/target-size.
+# Source cuboids use world block coordinates, not GUI slots.
+portals:
+  spawn:
+    enabled: true
+    source-world: "world_spawn"
+    min:
+      x: 144
+      y: 88
+      z: 161
+    max:
+      x: 151
+      y: 98
+      z: 161
+    target-world: "world"
+    target-center-x: 0
+    target-center-z: 0
+    target-size: 10000
+    warmup-seconds: 0
+    cooldown-seconds: 10
+    permission: "shotzokcore.rtpportal.use"

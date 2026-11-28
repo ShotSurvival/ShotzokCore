@@ -1,0 +1,831 @@
+# ============================================================
+# SHOTZOKCORE - MOD PANEL
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds use enabled, a Bukkit sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /modpanel reload.
+# OWNER-MANAGED command/reason lists and GUI slot lists stay removed when deleted.
+
+# ------------------------------------------------------------
+# SAFETY, LOGGING, AND FREEZE POLICY
+# ------------------------------------------------------------
+safety:
+  allow-self-actions: false
+
+logging:
+  enabled: true
+
+freeze:
+  clear-on-quit: true
+  cancel-teleport: true
+  cancel-damage: true
+  allow-commands: false
+  allowed-commands:
+    - /msg
+    - /r
+    - /helpop
+  remind-on-move: true
+
+# ------------------------------------------------------------
+# MODERATION ACTIONS AND LITEBANS
+# ------------------------------------------------------------
+# Synthetic confirmation example (comment only): require the action permission,
+# select an imported LiteBans preset, then confirm as the moderator.
+# Manual ban/mute presets come from LiteBans/templates.yml. Reload LiteBans first,
+# then /modpanel reload. Legacy lists below are retained for owner compatibility;
+# command templates below are used only by automatic sign/item-name moderation.
+actions:
+  kick:
+    reason: Staff action
+    message: "&cYou were kicked"
+
+litebans:
+  ban-command: litebans:ban %player% %reason%
+  mute-command: litebans:mute %player% %reason%
+  ban-reasons:
+    - Combat-Cheats
+    - Duping
+    - Lag-Machine/Inappropriate-Builds
+    - Xray/ESP
+    - Racism
+    - Chargeback
+  mute-reasons:
+    - Death-Threats/Extreme-Hate-Speech
+    - Inappropriate-Content
+    - Prohibited-Reference
+    - Spamming
+    - Advertising
+
+# ------------------------------------------------------------
+# SIGN MODERATION
+# ------------------------------------------------------------
+# Player sign edits and item names typed in physical anvils are checked after
+# case, spacing, common symbol substitutions, accents, and common lookalike
+# characters are normalized. If any text matches, the sign is censored or the
+# anvil output is blocked before one highest-priority LiteBans template is run.
+# Raw text is never included in the audit log or staff alert. Virtual plugin
+# anvils are search inputs and are deliberately excluded.
+# OWNER-MANAGED: rules and term lists stay removed when deleted.
+sign-moderation:
+  enabled: true
+  bypass-permission: shotzokcore.signmoderation.bypass
+  notify-permission: shotzokcore.signmoderation.notify
+  replacement: "[censored]"
+  advertising-allowed-hosts: []
+  rules:
+    racism:
+      enabled: true
+      priority: 300
+      detection: TERMS
+      action: BAN
+      template: Racism
+      terms:
+        - "nigger"
+        - "niggers"
+        - "nigga"
+        - "niggas"
+        - "chink"
+        - "chinks"
+        - "kike"
+        - "kikes"
+        - "spic"
+        - "spics"
+        - "wetback"
+        - "wetbacks"
+        - "gook"
+        - "gooks"
+        - "coon"
+        - "coons"
+        - "beaner"
+        - "beaners"
+        - "raghead"
+        - "ragheads"
+        - "paki"
+        - "pakis"
+    extreme-hate-speech:
+      enabled: true
+      priority: 200
+      detection: TERMS
+      action: MUTE
+      template: Death-Threats/Extreme-Hate-Speech
+      # Add only explicit phrases approved by the owner; contextual guesses can
+      # cause false punishments.
+      terms:
+        - "kill yourself"
+        - "kys"
+        - "heil hitler"
+        - "sieg heil"
+        - "gas the jews"
+    prohibited-references:
+      enabled: true
+      priority: 175
+      detection: TERMS
+      action: MUTE
+      template: Prohibited-Reference
+      terms:
+        - "hitler"
+        - "hitlr"
+        - "adolf hitler"
+        - "nazi"
+        - "nazis"
+        - "epstein"
+        - "jeffrey epstein"
+        - "diddy"
+        - "p diddy"
+        - "puff daddy"
+        - "sean combs"
+    inappropriate-content:
+      enabled: true
+      priority: 150
+      detection: TERMS
+      action: MUTE
+      template: Inappropriate-Content
+      terms:
+        - "porn"
+        - "porno"
+        - "pornography"
+        - "sex"
+        - "sexual"
+        - "cum"
+        - "cumming"
+        - "fuck"
+        - "fucker"
+        - "fuckers"
+        - "fucking"
+        - "rape"
+        - "raped"
+        - "raping"
+        - "rapist"
+        - "faggot"
+        - "faggots"
+        - "tranny"
+        - "trannies"
+        - "retard"
+        - "retards"
+        - "retarded"
+        - "bitch"
+        - "bitches"
+        - "bastard"
+        - "bastards"
+        - "shit"
+        - "bullshit"
+        - "asshole"
+        - "assholes"
+        - "whore"
+        - "whores"
+        - "slut"
+        - "sluts"
+    advertising:
+      enabled: true
+      priority: 100
+      detection: ADVERTISING
+      action: MUTE
+      template: Advertising
+      terms: []
+  messages:
+    player-notice: "&cThat text is not allowed on signs."
+    staff-alert: "&c[Sign] &f%player% &7triggered &f%rule% &7at &f%world% %x% %y% %z% &8(%incident%)"
+    rename-player-notice: "&cThat item name is not allowed."
+    rename-staff-alert: "&c[Rename] &f%player% &7triggered &f%rule% &7at &f%world% %x% %y% %z% &8(%incident%)"
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+# OWNER-MANAGED: player and reason slot lists are never regenerated.
+menus:
+  players:
+    title: "&8Mod Panel [%page%/%max_page%]"
+    size: 54
+    player-slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+    player-item:
+      name: "&f%player%"
+      lore:
+        - "&7Status: &f%status%"
+        - "&7World: &f%world%"
+        - "&7Ping: &f%ping% ms"
+        - "&7Frozen: &f%frozen%"
+        - " "
+        - "&#FFF000Click to manage"
+    search:
+      enabled: true
+      slot: 45
+      material: "OAK_SIGN"
+      name: "&fSearch"
+      lore:
+        - "&7Search: &f%search%"
+        - " "
+        - "&#FFF000Click to enter a username"
+    clear-search:
+      enabled: true
+      slot: 46
+      material: "BARRIER"
+      name: "&fClear Search"
+      lore:
+        - "&7Clear your username search"
+    previous:
+      enabled: true
+      slot: 48
+      material: "ARROW"
+      name: "&fPrevious Page"
+      lore: []
+    next:
+      enabled: true
+      slot: 50
+      material: "ARROW"
+      name: "&fNext Page"
+      lore: []
+    refresh:
+      enabled: true
+      slot: 53
+      material: "CLOCK"
+      name: "&fRefresh"
+      lore: []
+    filler:
+      enabled: false
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+    filter:
+      enabled: true
+      slot: 47
+      material: "HOPPER"
+      name: "&fFilter"
+      lore:
+        - "&7Showing: &f%filter%"
+        - "&7Offline players require a search"
+        - " "
+        - "&#FFF000Click to change"
+    close:
+      enabled: true
+      slot: 49
+      material: "BARRIER"
+      name: "&cClose"
+      lore: []
+    empty:
+      enabled: true
+      slot: 22
+      material: "PAPER"
+      name: "&fNo players found"
+      lore:
+        - "&7Try another search or filter"
+        - "&7Offline players require a search"
+  actions:
+    title: "&8Manage %player%"
+    size: 27
+    target:
+      slot: 4
+    kick:
+      enabled: true
+      slot: 10
+      material: "IRON_DOOR"
+      name: "&fKick"
+      lore:
+        - "&7Disconnect this player"
+        - " "
+        - "&#FFF000Click to review"
+    freeze:
+      enabled: true
+      slot: 11
+      material: "PACKED_ICE"
+      name: "&f%freeze_action%"
+      lore:
+        - "&7Status: &f%state%"
+        - " "
+        - "&#FFF000Click to %freeze_action%"
+    invsee:
+      enabled: true
+      slot: 12
+      material: "CHEST"
+      name: "&fInventory"
+      lore:
+        - "&7Open and edit their inventory"
+        - " "
+        - "&#FFF000Click to open"
+    endersee:
+      enabled: true
+      slot: 14
+      material: "ENDER_CHEST"
+      name: "&fEnder Chest"
+      lore:
+        - "&7Open and edit their ender chest"
+        - " "
+        - "&#FFF000Click to open"
+    ban:
+      enabled: true
+      slot: 15
+      material: "REDSTONE_BLOCK"
+      name: "&cBan"
+      lore:
+        - "&7Choose a LiteBans preset"
+        - "&7Review the reason and duration"
+        - " "
+        - "&#FFF000Click to choose"
+    mute:
+      enabled: true
+      slot: 16
+      material: "WRITABLE_BOOK"
+      name: "&fMute"
+      lore:
+        - "&7Choose a LiteBans preset"
+        - "&7Review the reason and duration"
+        - " "
+        - "&#FFF000Click to choose"
+    back:
+      enabled: true
+      slot: 26
+      material: "ARROW"
+      name: "&fBack"
+      lore: []
+    filler:
+      enabled: false
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+  reasons:
+    title: "&8%type% %player% [%page%/%max_page%]"
+    size: 54
+    reason-slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+    reason-item:
+      material: "PAPER"
+      name: "&f%reason%"
+      lore:
+        - "&7Duration: &f%duration%"
+        - " "
+        - "&#FFF000Click to review"
+    custom:
+      enabled: true
+      slot: 53
+      material: "NAME_TAG"
+      name: "&fCustom Reason"
+      lore:
+        - "&7Enter your own reason"
+        - "&cPermanent punishment"
+        - " "
+        - "&#FFF000Click to enter a reason"
+    back:
+      enabled: true
+      slot: 49
+      material: "ARROW"
+      name: "&fBack"
+      lore: []
+    filler:
+      enabled: false
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+    previous:
+      enabled: true
+      slot: 48
+      material: "ARROW"
+      name: "&fPrevious Page"
+      lore: []
+    next:
+      enabled: true
+      slot: 50
+      material: "ARROW"
+      name: "&fNext Page"
+      lore: []
+    empty:
+      enabled: true
+      slot: 22
+      material: "PAPER"
+      name: "&fNo available presets"
+      lore:
+        - "&7No presets match your permissions"
+  confirm:
+    title: "&8Confirm %type%"
+    size: 27
+    info:
+      slot: 13
+      material: "PAPER"
+      name: "&f%player%"
+      lore:
+        - "&7Action: &f%type%"
+        - "&7Reason: &f%reason%"
+        - "&7Duration: &f%duration%"
+    confirm:
+      enabled: true
+      slot: 15
+      material: "LIME_STAINED_GLASS_PANE"
+      name: "&aConfirm %type%"
+      lore:
+        - "&7Player: &f%player%"
+        - " "
+        - "&#FFF000Click to confirm"
+    cancel:
+      enabled: true
+      slot: 11
+      material: "RED_STAINED_GLASS_PANE"
+      name: "&fBack"
+      lore: []
+    filler:
+      enabled: false
+      material: "GRAY_STAINED_GLASS_PANE"
+      name: " "
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can use this command."
+  reloaded: "&aMod panel reloaded. LiteBans presets refreshed."
+  player-not-found: "&cThat player could not be found."
+  staff-inventory-usage: "&cUsage: /%command% <online player>"
+  ecclear-confirm: "&eRun &f/ecclear %player% confirm&e to clear their ender chest."
+  ecclear-done: "&aCleared &f%player%&a's ender chest."
+  invclear-confirm: "&eRun &f/invclear %player% confirm&e to clear their inventory."
+  invclear-done: "&aCleared &f%player%&a's inventory."
+  search-prompt: "&eType a username in chat within %seconds% seconds, or type &ccancel&e."
+  custom-reason-prompt: "&eType a reason for a permanent %type%, or type &ccancel&e."
+  input-cancelled: "&7Input cancelled."
+  invalid-reason: "&cThat reason is not valid."
+  cannot-act-self: "&cYou cannot use that action on yourself."
+  target-exempt: "&c%player% is exempt from mod panel actions."
+  kicked: "&aKicked &f%player%&a."
+  freeze-added-staff: "&aFroze &f%player%&a."
+  freeze-removed-staff: "&aUnfroze &f%player%&a."
+  freeze-added-target: "&cYou are frozen. Do not log out."
+  freeze-removed-target: "&aYou are no longer frozen."
+  litebans-command-missing: "&cThe LiteBans command is missing in mod-panel.yml."
+  punished: "&a%type% confirmed for &f%player% &7(%reason%, %duration%)"
+  player-offline: "&cThat player is offline. This action needs them online."
+  presets-unavailable: "&cLiteBans presets are unavailable or changed. Reload LiteBans, then /modpanel reload."
+  punishment-pending: "&eA punishment for %player% is already being processed."
+  punishment-failed: "&cLiteBans could not process this punishment."
+  punishment-unconfirmed: "&eLiteBans has not confirmed this punishment. Check /history %player% before retrying."
+  unmuted: "&aUnmuted &f%player%&a."
+  unmute-unconfirmed: "&eUnmute has not been confirmed. Use /checkmute %player% before retrying."
+  helper-input-expired: "&7Input expired. Open /helperpanel to try again."
+  input-expired: "&7Input expired. Open /modpanel to try again."
+sounds:
+  click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0
+  confirm:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.2
+
+input:
+  timeout-seconds: 60
+
+labels:
+  all: "All"
+  online: "Online"
+  offline: "Offline"
+  frozen: "Frozen"
+  not-frozen: "Not frozen"
+  freeze: "Freeze"
+  unfreeze: "Unfreeze"
+  'yes': "Yes"
+  'no': "No"
+  ban: "Ban"
+  mute: "Mute"
+  kick: "Kick"
+  custom: "Custom reason"
+  permanent: "Permanent"
+  default-duration: "LiteBans default"
+  instant: "Immediate"
+  ladder: "Escalating"
+  unknown: "Unknown player"
+
+# ------------------------------------------------------------
+# HELPER PANEL
+# ------------------------------------------------------------
+# /helperpanel [player] uses existing reports-staff access by default.
+# Every mute, preset, status lookup and unmute also checks native LiteBans rights.
+# OWNER-MANAGED: this complete section is never merged over an existing section.
+# If absent, /helperpanel is disabled. Add this block once to older live configs.
+# Shared labels, sounds, safety and input settings above also apply here.
+helper-panel:
+  enabled: true
+  access-permission: shotzokcore.reports.staff
+  reports-back:
+    material: ARROW
+    name: "&fBack to Helper Panel"
+    lore: []
+  menus:
+    players:
+      title: "&8Helper Panel [%page%/%max_page%]"
+      size: 54
+      player-slots:
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+        - 28
+        - 29
+        - 30
+        - 31
+        - 32
+        - 33
+        - 34
+      player-item:
+        name: "&f%player%"
+        lore:
+          - "&7Status: &f%status%"
+          - "&7World: &f%world%"
+          - "&7Ping: &f%ping% ms"
+          - " "
+          - "&#FFF000Click to manage"
+      search:
+        enabled: true
+        slot: 45
+        material: "OAK_SIGN"
+        name: "&fSearch"
+        lore:
+          - "&7Search: &f%search%"
+          - " "
+          - "&#FFF000Click to enter a username"
+      clear-search:
+        enabled: true
+        slot: 46
+        material: "BARRIER"
+        name: "&fClear Search"
+        lore:
+          - "&7Clear your username search"
+      previous:
+        enabled: true
+        slot: 48
+        material: "ARROW"
+        name: "&fPrevious Page"
+        lore: []
+      next:
+        enabled: true
+        slot: 50
+        material: "ARROW"
+        name: "&fNext Page"
+        lore: []
+      refresh:
+        enabled: true
+        slot: 53
+        material: "CLOCK"
+        name: "&fRefresh"
+        lore: []
+      filler:
+        enabled: false
+        material: "GRAY_STAINED_GLASS_PANE"
+        name: " "
+      filter:
+        enabled: true
+        slot: 47
+        material: "HOPPER"
+        name: "&fFilter"
+        lore:
+          - "&7Showing: &f%filter%"
+          - "&7Offline players require a search"
+          - " "
+          - "&#FFF000Click to change"
+      close:
+        enabled: true
+        slot: 49
+        material: "BARRIER"
+        name: "&cClose"
+        lore: []
+      empty:
+        enabled: true
+        slot: 22
+        material: "PAPER"
+        name: "&fNo players found"
+        lore:
+          - "&7Try another search or filter"
+          - "&7Offline players require a search"
+      reports:
+        enabled: true
+        slot: 51
+        material: BOOK
+        name: "&fReports & Bugs"
+        lore:
+          - "&7Review and handle player reports"
+          - " "
+          - "&#FFF000Click to open"
+    actions:
+      title: "&8Helper | %player%"
+      size: 27
+      target:
+        slot: 4
+      mute:
+        enabled: true
+        slot: 11
+        material: WRITABLE_BOOK
+        name: "&fMute Player"
+        lore:
+          - "&7Choose an allowed LiteBans preset"
+          - " "
+          - "&#FFF000Click to review"
+      mute-status:
+        enabled: true
+        slot: 13
+        loading:
+          material: CLOCK
+          name: "&fChecking Mute Status..."
+          lore: ["&7Fetching the current account mute"]
+        unavailable:
+          material: BARRIER
+          name: "&cMute Status Unavailable"
+          lore: ["&7Use Refresh to try again"]
+        clear:
+          material: LIME_DYE
+          name: "&aNo Active Account Mute"
+          lore:
+            - "&7Account mutes checked across all scopes"
+            - "&7IP mutes are not included"
+        active:
+          material: RED_DYE
+          name: "&cActive Account Mute"
+          lore:
+            - "&7Reason: &f%reason%"
+            - "&7Staff: &f%staff%"
+            - "&7Remaining: &f%remaining%"
+            - "&7Scope: &f%scope%"
+            - " "
+            - "&7Use Refresh for the latest status"
+      unmute:
+        enabled: true
+        slot: 15
+        material: FEATHER
+        name: "&fUnmute Player"
+        lore:
+          - "&7Review before removing a mute"
+          - "&7Your LiteBans permissions still apply"
+          - " "
+          - "&#FFF000Click to review"
+      reports:
+        enabled: true
+        slot: 18
+        material: BOOK
+        name: "&fReports & Bugs"
+        lore: ["&#FFF000Click to open"]
+      refresh:
+        enabled: true
+        slot: 22
+        material: CLOCK
+        name: "&fRefresh"
+        lore: ["&7Refresh this player's status"]
+      back:
+        enabled: true
+        slot: 26
+        material: ARROW
+        name: "&fBack"
+        lore: []
+      filler:
+        enabled: false
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "
+    reasons:
+      title: "&8%type% %player% [%page%/%max_page%]"
+      size: 54
+      reason-slots:
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+      reason-item:
+        material: "PAPER"
+        name: "&f%reason%"
+        lore:
+          - "&7Preset duration: &f%duration%"
+          - " "
+          - "&#FFF000Click to review"
+      back:
+        enabled: true
+        slot: 49
+        material: "ARROW"
+        name: "&fBack"
+        lore: []
+      filler:
+        enabled: false
+        material: "GRAY_STAINED_GLASS_PANE"
+        name: " "
+      previous:
+        enabled: true
+        slot: 48
+        material: "ARROW"
+        name: "&fPrevious Page"
+        lore: []
+      next:
+        enabled: true
+        slot: 50
+        material: "ARROW"
+        name: "&fNext Page"
+        lore: []
+      empty:
+        enabled: true
+        slot: 22
+        material: "PAPER"
+        name: "&fNo available presets"
+        lore:
+          - "&7No presets match your permissions"
+    confirm:
+      title: "&8Confirm %type%"
+      size: 27
+      info:
+        slot: 13
+        material: "PAPER"
+        name: "&f%player%"
+        lore:
+          - "&7Action: &f%type%"
+          - "&7Reason: &f%reason%"
+          - "&7Preset duration: &f%duration%"
+          - "&7Your LiteBans limits still apply"
+      confirm:
+        enabled: true
+        slot: 15
+        material: "LIME_STAINED_GLASS_PANE"
+        name: "&aConfirm %type%"
+        lore:
+          - "&7Player: &f%player%"
+          - " "
+          - "&#FFF000Click to confirm"
+      cancel:
+        enabled: true
+        slot: 11
+        material: "RED_STAINED_GLASS_PANE"
+        name: "&fBack"
+        lore: []
+      filler:
+        enabled: false
+        material: "GRAY_STAINED_GLASS_PANE"
+        name: " "
+    unmute-confirm:
+      title: "&8Confirm Unmute"
+      size: 27
+      info:
+        slot: 13
+        material: PAPER
+        name: "&f%player%"
+        lore:
+          - "&7Remove this player's current mute"
+          - "&7LiteBans checks your removal permissions"
+      confirm:
+        enabled: true
+        slot: 15
+        material: LIME_STAINED_GLASS_PANE
+        name: "&aConfirm Unmute"
+        lore: ["&7Player: &f%player%", " ", "&#FFF000Click to confirm"]
+      cancel:
+        enabled: true
+        slot: 11
+        material: RED_STAINED_GLASS_PANE
+        name: "&fBack"
+        lore: []
+      filler:
+        enabled: false
+        material: GRAY_STAINED_GLASS_PANE
+        name: " "

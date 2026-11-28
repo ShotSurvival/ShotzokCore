@@ -1,0 +1,204 @@
+# ============================================================
+# SHOTZOKCORE - REPORTS
+# SYNTHETIC TEST FIXTURE - NO PRODUCTION WEBHOOK ENDPOINTS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds use enabled, a Bukkit sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /reports reload.
+# Configure webhook secrets in the host environment, never in this public file.
+# OWNER-MANAGED report and bug categories stay removed when deleted.
+
+# ------------------------------------------------------------
+# LIMITS AND DUPLICATE PROTECTION
+# ------------------------------------------------------------
+cooldown-seconds: 60
+
+duplicate-window-seconds: 300
+
+limits:
+  minimum-details: 3
+  details: 500
+  evidence: 300
+
+# ------------------------------------------------------------
+# WEBHOOK SECURITY
+# ------------------------------------------------------------
+# Environment values take precedence. A blank url keeps local submissions
+# enabled while outbound delivery is disabled safely.
+webhooks:
+  report:
+    environment: "SHOTSURVIVAL_REPORT_WEBHOOK"
+    url: "https://example.invalid/synthetic-webhook"
+  bug:
+    environment: "SHOTSURVIVAL_BUG_WEBHOOK"
+    url: "https://example.invalid/synthetic-webhook"
+
+# ------------------------------------------------------------
+# DIALOGS AND STAFF GUI
+# ------------------------------------------------------------
+dialog:
+  report-title: "&cʀᴇᴘᴏʀᴛ ᴘʟᴀʏᴇʀ"
+  bug-title: "&cʀᴇᴘᴏʀᴛ ʙᴜɢ"
+  target-label: "Player name"
+  category-label: "Category"
+  details-label: "What happened?"
+  expected-label: "What did you expect?"
+  evidence-label: "Evidence link (recommended)"
+  submit: "&aSubmit"
+
+category-gui:
+  report-title: "&8Choose Report Type"
+  bug-title: "&8Choose Bug Type"
+  close-slot: 22
+  close:
+    material: "BARRIER"
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: " "
+    lore: []
+
+staff-gui:
+  title: "&8ʀᴇᴘᴏʀᴛꜱ & ʙᴜɢꜱ"
+  entry-lore:
+      - "&7Type: &f%type%"
+      - "&7Category: &f%category%"
+      - "&7Status: &f%status%"
+      - "&7Reporter: &f%reporter%"
+      - "&7Target: &f%target%"
+      - " "
+      - "&eClick to review."
+  detail-lore:
+      - "&7Type: &f%type%"
+      - "&7Category: &f%category%"
+      - "&7Status: &f%status%"
+      - "&7Reporter: &f%reporter%"
+      - "&7Target: &f%target%"
+      - "&7Location: &f%location%"
+      - " "
+      - "&f%details%"
+      - "&7Evidence: &f%evidence%"
+  close:
+    material: "BARRIER"
+    name: "&cClose"
+    lore: []
+  filler:
+    enabled: false
+    material: "GRAY_STAINED_GLASS_PANE"
+    name: " "
+    lore: []
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission"
+  player-only: "&cOnly players can submit reports"
+  staff-player-only: "&cOpen the reports menu in-game"
+  report-usage: "&cUsage: /report <player> [details]"
+  player-not-found: "&cPlayer was not found"
+  self-report: "&cYou cannot report yourself"
+  invalid-category: "&cThat category is unavailable"
+  details-required: "&cDescribe what happened using at least %minimum% characters"
+  invalid-evidence: "&cEvidence must be an http(s) link"
+  cooldown: "&cWait %seconds%s &cbefore submitting again"
+  duplicate: "&cYou already submitted this recently."
+  save-failed: "&cYour submission could not be saved. Try again."
+  submitted: "&aSubmitted successfully. ID: &f%id%"
+  staff-notification: "&eNew %type% received: &f%id% &7(/reports)"
+  staff-usage: "&cUsage: /reports [assign|status|note|reload]"
+  invalid-status: "&cStatus: OPEN, INVESTIGATING, RESOLVED or REJECTED."
+  not-found: "&cSubmission &f%id% &cwas not found."
+  updated: "&aUpdated &f%id%&a."
+  reloaded: "&aReports config reloaded"
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  submitted:
+    enabled: true
+    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+    volume: 0.8
+    pitch: 1.1
+  staff-notification:
+    enabled: true
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 0.0
+    pitch: 1.0
+
+# ------------------------------------------------------------
+# OWNER-MANAGED CATEGORIES
+# ------------------------------------------------------------
+# Synthetic category example (comment only):
+# example: { name: "&fExample", material: PAPER, slot: 10, lore: [] }
+# Deleted category IDs are never regenerated from bundled defaults.
+categories:
+  report:
+    cheating:
+      name: "&cCheating"
+      material: "DIAMOND_SWORD"
+      slot: 10
+      lore:
+          - "&7Report cheating."
+    chat:
+      name: "&cChat Abuse"
+      material: "WRITABLE_BOOK"
+      slot: 11
+      lore:
+          - "&7Report chat behavior."
+    inappropriate:
+      name: "&cName / Skin"
+      material: "PLAYER_HEAD"
+      slot: 15
+      lore:
+          - "&7Report inappropriate content."
+    other:
+      name: "&fOther"
+      material: "PAPER"
+      slot: 16
+      lore:
+          - "&7Report something else."
+  bug:
+    command:
+      name: "&cCommand"
+      material: "COMMAND_BLOCK"
+      slot: 10
+      lore:
+          - "&7A command is broken."
+    menu:
+      name: "&cMenu"
+      material: "CHEST"
+      slot: 11
+      lore:
+          - "&7A menu is broken."
+    teleport:
+      name: "&cTeleport"
+      material: "ENDER_PEARL"
+      slot: 12
+      lore:
+          - "&7A teleport is broken."
+    rewards:
+      name: "&cRewards"
+      material: "TRIPWIRE_HOOK"
+      slot: 14
+      lore:
+          - "&7A reward is wrong."
+    challenges:
+      name: "&cChallenges"
+      material: "TARGET"
+      slot: 15
+      lore:
+          - "&7A challenge is broken."
+    other:
+      name: "&fOther"
+      material: "PAPER"
+      slot: 16
+      lore:
+          - "&7Report another bug."

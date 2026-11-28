@@ -1,0 +1,781 @@
+# ============================================================
+# SHOTZOKCORE - ADMIN PANEL
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds use enabled, a Bukkit sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload public settings with /adminpanel reload.
+# Private identities, credentials, reset requests, salts, and hashes belong only
+# in data/private/admin-auth.yml; never add them to this public file.
+# OWNER-MANAGED public messages, sounds, and menus stay removed when deleted.
+
+# ------------------------------------------------------------
+# SECURITY POLICY AND AUDIT
+# ------------------------------------------------------------
+security:
+  enabled: true
+  remember-minutes: 1440
+  expire-on-logout: false
+  key-length: 16
+  log-failed-attempts: true
+  max-failed-attempts: 5
+  failed-attempt-cooldown-seconds: 30
+
+audit:
+  enabled: true
+
+# ------------------------------------------------------------
+# DESTRUCTIVE ACTION SAFETY
+# ------------------------------------------------------------
+admin-wipe:
+  currency: keys
+
+# ------------------------------------------------------------
+# GUI AND ADMIN ACTIONS
+# ------------------------------------------------------------
+# Synthetic action example (comment only):
+# example-action: { enabled: true, slot: 10, material: PAPER, command: "help" }
+# OWNER-MANAGED: public menu entries are never regenerated after deletion.
+menus:
+  main:
+    title: "&8ᴀᴅᴍɪɴ ᴘᴀɴᴇʟ"
+    size: 27
+    player-search:
+      enabled: true
+      slot: 10
+      material: PLAYER_HEAD
+      name: "&ePlayer Search"
+      lore:
+        - "&7Search online players."
+        - "&7Access: %access_state%"
+        - "&7Verified: %verified_remaining%"
+    maintenance:
+      enabled: true
+      slot: 11
+      material: REDSTONE_TORCH
+      name: "&cMaintenance"
+      lore:
+        - "&7Status: %status%"
+        - "&eClick to toggle."
+    reload:
+      enabled: true
+      slot: 12
+      material: CLOCK
+      name: "&eReload Configs"
+      lore:
+        - "&7Reload ShotzokCore modules."
+    keyshop:
+      enabled: true
+      slot: 13
+      material: TRIPWIRE_HOOK
+      name: "&6Keyshop Tools"
+      lore:
+        - "&7Show keyshop admin commands."
+    commands:
+      enabled: true
+      slot: 17
+      material: COMMAND_BLOCK
+      name: "&dSafe Commands"
+      lore:
+        - "&7Run configured safe commands."
+    server-state:
+      enabled: true
+      slot: 18
+      material: BEACON
+      name: "&bServer State"
+      lore:
+        - "&7Read-only server status."
+        - "&7Verified: %verified_remaining%"
+    broadcasts:
+      enabled: true
+      slot: 20
+      material: BELL
+      name: "&6Broadcast Presets"
+      lore:
+        - "&7Send configured broadcast messages."
+        - "&cNo custom text input."
+    spawn:
+      enabled: true
+      slot: 15
+      material: COMPASS
+      name: "&bSet Spawn"
+      lore:
+        - "&7Set spawn to your location."
+        - "&cRequires confirmation."
+    modpanel:
+      enabled: true
+      slot: 16
+      material: IRON_SWORD
+      name: "&cOpen Mod Panel"
+      lore:
+        - "&7Open /modpanel."
+    lock:
+      enabled: true
+      slot: 22
+      material: BARRIER
+      name: "&cLock Session"
+      lore:
+        - "&7Require key again next time."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+    free-keys:
+      enabled: true
+      slot: 19
+      material: TRIPWIRE_HOOK
+      name: "&6Free Keys Campaigns"
+      lore:
+        - "&7Create, schedule, and inspect"
+        - "&7/freekeys promotions."
+
+  players:
+    title: "&8Admin Players &7(%page%/%max_page%)"
+    size: 54
+    player-slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+    player-item:
+      name: "&e%player%"
+      lore:
+        - "&7World: &f%world%"
+        - "&7Location: &f%x%, %y%, %z%"
+        - " "
+        - "&eClick to manage."
+    search:
+      enabled: true
+      slot: 45
+      material: OAK_SIGN
+      name: "&eSearch Players"
+      lore:
+        - "&7Current: &f%search%"
+        - "&7Click to type a search in chat."
+    clear-search:
+      enabled: true
+      slot: 46
+      material: BARRIER
+      name: "&cClear Search"
+      lore:
+        - "&7Show all online players."
+    previous:
+      enabled: true
+      slot: 48
+      material: ARROW
+      name: "&ePrevious Page"
+      lore:
+        - "&7Go back to page &e%page%&7."
+    next:
+      enabled: true
+      slot: 50
+      material: ARROW
+      name: "&eNext Page"
+      lore:
+        - "&7Go to page &e%page%&7."
+    back:
+      enabled: true
+      slot: 49
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to admin panel."
+    refresh:
+      enabled: true
+      slot: 53
+      material: CLOCK
+      name: "&eRefresh"
+      lore:
+        - "&7Reload the online player list."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  actions:
+    title: "&8Admin %player%"
+    size: 27
+    target:
+      slot: 4
+    snapshot:
+      enabled: true
+      slot: 13
+      material: SPYGLASS
+      name: "&bPlayer Snapshot"
+      lore:
+        - "&7Read-only status for %player%."
+    profile:
+      enabled: true
+      slot: 10
+      material: BOOK
+      name: "&eOpen Profile"
+      lore:
+        - "&7Run /profile %player%."
+    homes:
+      enabled: true
+      slot: 11
+      material: WHITE_BED
+      name: "&bView Homes"
+      lore:
+        - "&7Run /home admin %player%."
+    teleport:
+      enabled: true
+      slot: 12
+      material: ENDER_PEARL
+      name: "&dTeleport"
+      lore:
+        - "&7Teleport to %player%."
+        - "&cRequires confirmation."
+    keyshop:
+      enabled: true
+      slot: 14
+      material: TRIPWIRE_HOOK
+      name: "&6Keyshop Helper"
+      lore:
+        - "&7Grant, revoke, equip, or unequip cosmetics."
+    data:
+      enabled: true
+      slot: 17
+      material: TNT
+      name: "&cData Tools"
+      lore:
+        - "&7Reset ShotzokCore player data."
+        - "&cDouble confirmation required."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to player search."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  keyshop-actions:
+    title: "&8Keyshop Actions"
+    size: 27
+    buttons:
+      grant:
+        enabled: true
+        slot: 10
+        material: LIME_DYE
+        name: "&aGrant Cosmetic"
+        action: grant
+        lore:
+          - "&7Choose a cosmetic unlock."
+      revoke:
+        enabled: true
+        slot: 12
+        material: RED_DYE
+        name: "&cRevoke Cosmetic"
+        action: revoke
+        lore:
+          - "&7Choose a cosmetic unlock."
+      equip:
+        enabled: true
+        slot: 14
+        material: NAME_TAG
+        name: "&eEquip Cosmetic"
+        action: equip
+        lore:
+          - "&7Choose an owned cosmetic."
+      unequip:
+        enabled: true
+        slot: 16
+        material: BARRIER
+        name: "&6Unequip Category"
+        action: unequip
+        lore:
+          - "&7Choose a cosmetic category by item."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to player actions."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  keyshop-items:
+    title: "&8%action% Cosmetic"
+    size: 54
+    item-slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+    item:
+      material: NAME_TAG
+      name: "&e%item%"
+      lore:
+        - "&7Target: &f%player%"
+        - "&7Action: &f%action%"
+        - "&eClick to run."
+    back:
+      enabled: true
+      slot: 49
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to keyshop actions."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  data-actions:
+    title: "&8Data %player%"
+    size: 27
+    buttons:
+      homes:
+        enabled: true
+        slot: 10
+        material: WHITE_BED
+        name: "&cReset Homes"
+        label: Homes
+        scope: homes
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Backs up and clears homes."
+          - "&cDouble confirmation required."
+      levels:
+        enabled: true
+        slot: 11
+        material: EXPERIENCE_BOTTLE
+        name: "&cReset Levels"
+        label: Levels
+        scope: levels
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Backs up and clears level progress."
+          - "&cDouble confirmation required."
+      quests:
+        enabled: true
+        slot: 12
+        material: WRITABLE_BOOK
+        name: "&cReset Daily Quests"
+        label: Daily Quests
+        scope: quests
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Backs up and clears daily quest progress."
+          - "&cDouble confirmation required."
+      settings:
+        enabled: true
+        slot: 14
+        material: COMPARATOR
+        name: "&cReset Settings"
+        label: Settings
+        scope: settings
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Backs up settings data and clears their section."
+          - "&cDouble confirmation required."
+      all:
+        enabled: true
+        slot: 16
+        material: BARRIER
+        name: "&4Reset All Shotzok Data"
+        label: All Shotzok Data
+        scope: all
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Homes, levels, quests, and settings."
+          - "&cDouble confirmation required."
+      full:
+        enabled: true
+        slot: 22
+        material: WITHER_SKELETON_SKULL
+        name: "&4Full Player Wipe"
+        label: Full Player Wipe
+        scope: full
+        lore:
+          - "&7Target: &f%player%"
+          - "&7Shotzok data, keys, advancements,"
+          - "&7inventory, ender chest, vanilla XP,"
+          - "&7playtime, kills, deaths."
+          - "&cOnline target only."
+          - "&cDouble confirmation required."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to player actions."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  reload:
+    title: "&8Reload Configs"
+    size: 27
+    buttons:
+      settings:
+        slot: 10
+        material: COMPARATOR
+        name: "&eSettings"
+        command: settings reload
+      homes:
+        slot: 11
+        material: WHITE_BED
+        name: "&bHomes"
+        command: home reload
+      keyshop:
+        slot: 13
+        material: TRIPWIRE_HOOK
+        name: "&6Keyshop"
+        command: keyshop reload
+      profile:
+        slot: 14
+        material: PLAYER_HEAD
+        name: "&eProfile"
+        command: profile reload
+      rules:
+        slot: 15
+        material: BOOK
+        name: "&fRules"
+        command: rules reload
+      spawn:
+        slot: 16
+        material: COMPASS
+        name: "&bSpawn"
+        command: spawn reload
+      maintenance:
+        slot: 21
+        material: REDSTONE_TORCH
+        name: "&cMaintenance"
+        command: maintenance reload
+      modpanel:
+        slot: 23
+        material: IRON_SWORD
+        name: "&cMod Panel"
+        command: modpanel reload
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to admin panel."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  safe-commands:
+    title: "&8Safe Commands"
+    size: 27
+    buttons:
+      say_saved:
+        enabled: false
+        slot: 10
+        material: PAPER
+        name: "&eExample"
+        command: say Configure safe commands in admin-panel.yml
+        lore:
+          - "&7Disabled by default."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to admin panel."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  server-state:
+    title: "&8Server State"
+    size: 27
+    status:
+      enabled: true
+      slot: 10
+      material: PLAYER_HEAD
+      name: "&bPlayers"
+      lore:
+        - "&7Online: &f%online%/%max_players%"
+        - "&7Maintenance: %maintenance%"
+        - "&7Uptime: &f%uptime%"
+    performance:
+      enabled: true
+      slot: 12
+      material: REDSTONE
+      name: "&cPerformance"
+      lore:
+        - "&7TPS: &f%tps%"
+        - "&7MSPT: &f%mspt%"
+    memory:
+      enabled: true
+      slot: 14
+      material: BOOKSHELF
+      name: "&eMemory"
+      lore:
+        - "&7Used: &f%memory_used% MB"
+        - "&7Total: &f%memory_total% MB"
+        - "&7Max: &f%memory_max% MB"
+    worlds:
+      enabled: true
+      slot: 16
+      material: GRASS_BLOCK
+      name: "&aWorlds"
+      lore:
+        - "&7Loaded: &f%world_count%"
+        - "&7%worlds%"
+    refresh:
+      enabled: true
+      slot: 25
+      material: CLOCK
+      name: "&eRefresh"
+      lore:
+        - "&7Refresh server state."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to admin panel."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  snapshot:
+    title: "&8Snapshot %player%"
+    size: 27
+    keys-placeholder: "%excellenteconomy_balance_clean_keys%"
+    head:
+      slot: 4
+    location:
+      enabled: true
+      slot: 10
+      material: COMPASS
+      name: "&bLocation"
+      lore:
+        - "&7World: &f%world%"
+        - "&7XYZ: &f%x%, %y%, %z%"
+        - "&7Gamemode: &f%gamemode%"
+    stats:
+      enabled: true
+      slot: 12
+      material: APPLE
+      name: "&cStatus"
+      lore:
+        - "&7Health: &f%health%"
+        - "&7Food: &f%food%"
+        - "&7Ping: &f%ping%ms"
+    progression:
+      enabled: true
+      slot: 14
+      material: TRIPWIRE_HOOK
+      name: "&6Keys"
+      lore:
+        - "&7Balance: &f%keys%"
+    session:
+      enabled: true
+      slot: 16
+      material: CLOCK
+      name: "&eSession"
+      lore:
+        - "&7Playtime: &f%playtime%"
+        - "&7UUID: &8%uuid%"
+    refresh:
+      enabled: true
+      slot: 25
+      material: CLOCK
+      name: "&eRefresh"
+      lore:
+        - "&7Refresh player snapshot."
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&eBack"
+      lore:
+        - "&7Return to player actions."
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+  broadcasts:
+    title: "&8Broadcasts"
+    size: 27
+    buttons:
+      restart-soon:
+        enabled: true
+        slot: 11
+        material: CLOCK
+        name: "&cRestart Soon"
+        message: "&c[QUICK-RESTART SOON] &7Please finish up and get somewhere safe"
+        lore:
+          - "&7Send the restart warning."
+      maintenance-soon:
+        enabled: true
+        slot: 13
+        material: REDSTONE_TORCH
+        name: "&6Maintenance Soon"
+        message: "&6[MAINTENANCE SOON] &7The server may go offline shortly, please get somewhere safe"
+        lore:
+          - "&7Send the maintenance warning."
+      event-starting:
+        enabled: true
+        slot: 15
+        material: FIREWORK_ROCKET
+        name: "&aEvent Starting"
+        message: "&a[Event starting] &7Check chat and get ready"
+        lore:
+          - "&7Send the event announcement."
+      stream-live:
+        enabled: true
+        slot: 16
+        material: REDSTONE_TORCH
+        name: "&cShotzok Stream"
+        message: "&#FF00BE[SHOTZOK IS LIVE] &fhttps://www.youtube.com/@shotzok/live"
+        lore: []
+    back:
+      enabled: true
+      slot: 26
+      material: ARROW
+      name: "&fBack"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+    custom:
+      enabled: true
+      slot: 10
+      material: WRITABLE_BOOK
+      name: "&eCustom Broadcast"
+      lore: []
+  confirm-action:
+    title: "&8Confirm Action"
+    size: 27
+    info:
+      slot: 13
+      material: PAPER
+      name: "&e%action%"
+      lore:
+        - "&7Command: &f%command%"
+        - "&cThis action requires confirmation."
+    confirm:
+      enabled: true
+      slot: 11
+      material: LIME_CONCRETE
+      name: "&aConfirm"
+      lore: []
+    cancel:
+      enabled: true
+      slot: 15
+      material: RED_CONCRETE
+      name: "&cCancel"
+      lore: []
+    filler:
+      enabled: false
+      material: GRAY_STAINED_GLASS_PANE
+      name: " "
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+# OWNER-MANAGED: custom or deleted messages are not restored.
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can use this command."
+  reloaded: "&aAdmin panel config reloaded."
+  not-allowed: "&cYou are not listed in admin-panel.yml allowed-staff."
+  key-generated:
+    - "&c&lTHIS IS YOUR ADMIN KEY:"
+    - "&f%key%"
+    - "&eStore it securely. If compromised, instantly report to dev and owner."
+    - "&7You will not be shown this key again unless it is reset."
+  key-copy-hover: "&eClick to copy your admin key."
+  key-prompt: "&eType your admin key in chat, or type &ccancel&e."
+  key-verified: "&aAdmin panel access verified for this session."
+  key-invalid: "&cInvalid admin key."
+  input-cancelled: "&7Admin panel verification cancelled."
+  locked: "&aYour admin panel session has been locked."
+  player-not-found: "&cThat player is no longer online."
+  helper-keyshop:
+    - "&6Keyshop Admin Commands"
+    - "&e/keyshop admin grant <player> <item-id>"
+    - "&e/keyshop admin revoke <player> <item-id>"
+    - "&e/keyshop admin equip <player> <item-id>"
+    - "&e/keyshop admin unequip <player> <item-id>"
+  search-prompt: "&eType a player search in chat, or type &ccancel&e."
+  command-run: "&aRan &f/%command%&a."
+  data-reset: "&aReset &f%scope% &adata for &f%player%&a. Backups: &f%backups%&a."
+  data-reset-failed: "&cCould not reset &f%scope% &cdata for &f%player%&c: &f%error%"
+  key-rate-limited: "&cToo many invalid admin key attempts. Try again in &f%seconds%s&c."
+  player-offline: "&cThat player is offline. This action needs them online."
+  broadcast-prompt: "&eType the broadcast message in chat, or type &ccancel&e."
+  broadcast-usage: "&cUsage: /broadcast gui or /broadcast <message>"
+  adminwipe-usage: "&cUsage: /adminwipe <online-player> confirm"
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+# OWNER-MANAGED: custom or deleted sound events are not restored.
+sounds:
+  click:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.8
+    pitch: 1.0
+  confirm:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.2
+  failed:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 0.7
+    pitch: 0.6

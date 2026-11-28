@@ -1,0 +1,226 @@
+# ============================================================
+# SHOTZOKCORE - MONEY SHOP
+# ============================================================
+# Formatting: use ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based (0-26); controls on the same screen cannot overlap.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /moneyshop reload; invalid edits retain the last working config.
+# Existing files are never defaults-merged, and deleted products stay deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 1
+enabled: true
+currency-symbol: "$"
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  use: "shotzokcore.moneyshop.use"
+  reload: "shotzokcore.moneyshop.reload"
+
+# ------------------------------------------------------------
+# GUI - SHOP SELECTOR
+# ------------------------------------------------------------
+# /shop opens this selector. Both buttons intentionally have no lore.
+hub:
+  title: "&8ꜱʜᴏᴘ"
+  key-shop:
+    slot: 11
+    material: TRIAL_KEY
+    name: "&fKey Shop"
+    lore: []
+  money-shop:
+    slot: 15
+    material: EMERALD
+    name: "&fMoney Shop"
+    lore: []
+
+# ------------------------------------------------------------
+# GUI - MONEY SHOP
+# ------------------------------------------------------------
+# %price% includes currency-symbol and is the purchase price for ONE item.
+# Back is shown only when entered through /shop; Escape also returns there.
+catalogue:
+  title: "&8ᴍᴏɴᴇʏ ꜱʜᴏᴘ"
+  price-lore: "&#80FF00%price%"
+  back:
+    slot: 18
+    material: ARROW
+    name: "&fBack"
+    lore: []
+
+# ------------------------------------------------------------
+# GUI - PURCHASE
+# ------------------------------------------------------------
+# Quantities start at 1. Ender pearls cap at 16; all other products cap at 64.
+# Plus buttons cap at the product limit, including when the step is larger.
+# Minus buttons appear only when their exact result is at least 1.
+# %total% includes currency-symbol; %quantity% is the selected item count.
+# %amount% is the step size on increase/decrease buttons.
+# Buy keeps this screen and quantity open; Cancel returns to the catalogue.
+purchase:
+  title: "&8ᴘᴜʀᴄʜᴀꜱᴇ"
+  item-slot: 13
+  cancel:
+    slot: 4
+    material: RED_STAINED_GLASS_PANE
+    name: "&cCancel"
+    lore: []
+  buy:
+    slot: 22
+    material: LIME_STAINED_GLASS_PANE
+    name: "&aBuy &#80FF00%total%"
+    lore: []
+  increase:
+    material: LIME_STAINED_GLASS_PANE
+    name: "&a+%amount%"
+    lore: []
+  decrease:
+    material: RED_STAINED_GLASS_PANE
+    name: "&c-%amount%"
+    lore: []
+  steps:
+    1:
+      plus-slot: 14
+      minus-slot: 12
+    8:
+      plus-slot: 15
+      minus-slot: 11
+    16:
+      plus-slot: 16
+      minus-slot: 10
+    32:
+      plus-slot: 17
+      minus-slot: 9
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+# Purchase feedback placeholders: %quantity%, %item%, %total%.
+messages:
+  player-only:
+    text: "&cOnly players can use this command"
+    delivery: CHAT
+  no-permission:
+    text: "&cYou do not have permission"
+    delivery: ACTION_BAR
+  unavailable:
+    text: "&cMoney shop is currently unavailable"
+    delivery: ACTION_BAR
+  usage:
+    text: "&cUse /shop or /moneyshop"
+    delivery: ACTION_BAR
+  inventory-full:
+    text: "&cfree up inventory space"
+    delivery: ACTION_BAR
+  insufficient-funds:
+    text: "&cYou do not have enough money"
+    delivery: ACTION_BAR
+  busy:
+    text: "&#FFF000Your previous purchase is still processing"
+    delivery: ACTION_BAR
+  success:
+    text: "&aPurchased &f%quantity%x %item% &afor &#80FF00%total%"
+    delivery: ACTION_BAR
+  recovery-hold:
+    text: "&cYour purchase is safely on hold. Please contact staff"
+    delivery: ACTION_BAR
+  reloaded:
+    text: "&aMoney shop reloaded"
+    delivery: CHAT
+  reload-failed:
+    text: "&cInvalid money-shop.yml; the previous configuration is still active"
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+# Each sound can be disabled independently without silencing other actions.
+sounds:
+  open:
+    enabled: false
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  navigate:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.5
+    pitch: 1.0
+  adjust:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.4
+    pitch: 1.2
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.5
+    pitch: 1.2
+  failure:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_BASS
+    volume: 0.5
+    pitch: 0.8
+
+# ------------------------------------------------------------
+# PRODUCTS
+# ------------------------------------------------------------
+# Prices are Money per ONE item, independent of Sell/Worth. Edit them freely.
+# Use positive numbers with at most two decimal places (no currency symbol).
+# Keep purchase prices above sell prices to avoid buy/sell profit loops.
+# Names below are menu-only. Delivered items are plain vanilla stacks and use
+# vanilla stack limits (16 pearls per stack; shulker boxes do not stack).
+# Removing a product keeps it removed; no runtime load restores this list.
+products:
+  obsidian:
+    slot: 9
+    material: OBSIDIAN
+    name: "&fObsidian"
+    price: 250
+  crystal:
+    slot: 10
+    material: END_CRYSTAL
+    name: "&fEnd Crystal"
+    price: 1000
+  anchor:
+    slot: 11
+    material: RESPAWN_ANCHOR
+    name: "&fRespawn Anchor"
+    price: 2500
+  glowstone:
+    slot: 12
+    material: GLOWSTONE
+    name: "&fGlowstone"
+    price: 250
+  pearls:
+    slot: 13
+    material: ENDER_PEARL
+    name: "&fEnder Pearl"
+    price: 50
+  gapple:
+    slot: 14
+    material: GOLDEN_APPLE
+    name: "&fGolden Apple"
+    price: 1200
+  xp:
+    slot: 15
+    material: EXPERIENCE_BOTTLE
+    name: "&fExperience Bottle"
+    price: 1700
+  shulker:
+    slot: 16
+    material: SHULKER_BOX
+    name: "&fShulker Box"
+    price: 2000
+  enderchest:
+    slot: 17
+    material: ENDER_CHEST
+    name: "&fEnder Chest"
+    price: 4000

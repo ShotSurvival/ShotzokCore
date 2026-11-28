@@ -1,0 +1,538 @@
+# ============================================================
+# SHOTZOKCORE - ANALYTICS
+# ============================================================
+# Staff-only server statistics, shown with /analytics in game and by the
+# Discord bot. Nothing here is ever shown to players.
+# Stored in data/analytics/analytics.db: player UUID, last known name, join
+# and quit times, hourly online counts, hourly command counts and one Money
+# supply total per day. No IP addresses and no chat are stored. Economy totals
+# are read from the Money ledger when a report is built and never written.
+# Chat lines use & codes/&#RRGGBB or one complete MiniMessage string per line;
+# never mix them. Discord texts are plain Markdown; every value is escaped.
+# Placeholders are listed above each template. Message text "" sends nothing;
+# delivery is CHAT, ACTION_BAR, or DISABLED.
+# Reload with /analytics reload; invalid edits retain the last working config.
+# enabled needs a restart. Discord posting also needs channels.analytics
+# (a staff-only channel) in discord.yml.
+# OWNER-MANAGED feature list is never restored after it is deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 1
+# false records nothing and turns /analytics and the Discord reports off.
+enabled: true
+# Days, report times and dates use this timezone.
+timezone: "Europe/Brussels"
+# Wait between two in-game /analytics summaries of one player (0-300).
+command-cooldown-seconds: 5
+
+# ------------------------------------------------------------
+# COLLECTION AND RETENTION
+# ------------------------------------------------------------
+# Online players are counted once a minute and kept as hourly peak/average.
+collection:
+  # true: vanished staff are not counted as online.
+  exclude-vanished-from-online: true
+# Older data is deleted automatically. sessions-days (60-3650) keeps each
+# join/quit; aggregates-days (60-3650) keeps hourly counts, daily Money supply
+# and first/last-seen dates.
+retention:
+  sessions-days: 90
+  aggregates-days: 365
+
+# ------------------------------------------------------------
+# SESSIONS
+# ------------------------------------------------------------
+# A session lasts from join to quit. Length statistics use the sessions that
+# started in the period and have ended; players still online are counted once
+# they quit. After a crash a session ends at the last minute heartbeat.
+sessions:
+  # A session shorter than this is a bounce (1-3600 seconds).
+  bounce-seconds: 120
+  # Length buckets: 1-10 increasing edges in minutes. 1, 5, 15, 60, 180 gives
+  # <1m, 1m-5m, 5m-15m, 15m-1h, 1h-3h and >3h.
+  bucket-edges-minutes: [1, 5, 15, 60, 180]
+
+# ------------------------------------------------------------
+# DISCORD REPORTS
+# ------------------------------------------------------------
+# Posted to discord.yml channels.analytics. Times are "HH:mm" in the timezone
+# above. The daily report covers the previous day, the weekly report the
+# previous 7 days; deltas compare with the period before. A report missed
+# while the server was offline is sent once if it is back within
+# catch-up-hours (0-48; 0 still allows 5 minutes), otherwise it is skipped.
+reports:
+  daily:
+    enabled: true
+    time: "09:00"
+  weekly:
+    enabled: true
+    # MONDAY to SUNDAY.
+    day: MONDAY
+    time: "09:00"
+  catch-up-hours: 12
+  # Features (1-15) and top sellers (1-10) listed in a report.
+  top-features: 8
+  top-sellers: 5
+
+# ------------------------------------------------------------
+# FORMAT
+# ------------------------------------------------------------
+# Dates use Java date patterns (English names). %percent% is a whole number.
+format:
+  currency-symbol: "$"
+  date: "EEE d MMM yyyy"
+  date-time: "EEE d MMM HH:mm"
+  time: "HH:mm"
+  # Playtime and sessions of an hour or more: %hours% and %minutes%.
+  duration: "%hours%h %minutes%m"
+  # Shorter sessions: %minutes% and %seconds%.
+  short-duration: "%minutes%m %seconds%s"
+  # Bucket edges: %minutes% below an hour, %hours% for whole hours.
+  edge-minutes: "%minutes%m"
+  edge-hours: "%hours%h"
+  # Bucket names from the edges: %from% and %to%.
+  bucket-first: "<%to%"
+  bucket-middle: "%from%-%to%"
+  bucket-last: ">%from%"
+  unavailable: "n/a"
+  delta-up: "▲ %percent%%"
+  delta-down: "▼ %percent%%"
+  delta-flat: "= 0%"
+  # The previous period was 0 and this one is not.
+  delta-new: "▲ new"
+  # Both periods were 0.
+  delta-none: ""
+  # Lowest to highest, one character per level (2-16 characters).
+  sparkline: "▁▂▃▄▅▆▇█"
+  # An hour without samples, for example while the server was offline.
+  sparkline-no-data: "·"
+
+# ------------------------------------------------------------
+# PERIOD NAMES
+# ------------------------------------------------------------
+# %start% and %last% are the first and last day (format.date).
+periods:
+  today: "Today"
+  yesterday: "Yesterday"
+  7d: "Last 7 days"
+  30d: "Last 30 days"
+  daily: "%start%"
+  weekly: "%start% to %last%"
+
+# ------------------------------------------------------------
+# DISCORD TEXTS
+# ------------------------------------------------------------
+# Titles, description and footer: %period%, %start%, %end%, %timezone%,
+# %previous_start%, %previous_end%. A field is left out when every
+# placeholder in it is empty (for example the hourly chart of a weekly report).
+# Players: %unique%, %new%, %sessions%, %peak%, %peak_time%, %average_online%,
+# %playtime%, %average_playtime%, each with a %<name>_delta% version.
+# Retention: of new players first seen 1 (or 7) days before a day in the
+# period, how many joined again on that day: %day_one%, %day_one_returned%,
+# %day_one_cohort%, %day_seven%, %day_seven_returned%, %day_seven_cohort%.
+# Session lengths: %session_count%, %session_average%, %session_median% (each
+# with a %<name>_delta% version), %session_buckets%, %bounce_rate%, %bounces%,
+# %bounce_seconds%, and for new players' first session %new_sessions%,
+# %new_bounces%, %new_bounce_rate%.
+# Chart: %sparkline%, %chart_start%, %chart_end%.
+# Economy: %supply%, %supply_change%, %sell%, %auction_volume%, %auction_sales%,
+# %bank_tax%, %pay_tax%, %transfers%, %transfer_count%, each amount with a
+# %<name>_delta% version. Lists: %top_sellers%, %features%.
+# Reviews: %review_edition%, %review_count%, %review_rated%, %review_average%,
+# %review_new%, %review_distribution%.
+discord:
+  command:
+    description: "Show staff server analytics."
+    period-option: "The period to show. Default: last 7 days."
+    player-option: "Show one player's sessions instead of the server report."
+  colours:
+    daily: "#5865F2"
+    weekly: "#9B59B6"
+    command: "#80FF00"
+  titles:
+    daily: "Daily report: %period%"
+    weekly: "Weekly report: %period%"
+    command: "Server analytics: %period%"
+  description: "%start% to %end% (%timezone%)"
+  footer: "Compared with %previous_start% to %previous_end%"
+  # %position%, %player%, %amount%.
+  top-seller-line: "%position%. %player%: %amount%"
+  # %feature%, %uses%, %delta%.
+  feature-line: "%feature%: %uses% %delta%"
+  # %stars%, %count%.
+  review-distribution-entry: "%stars%★ %count%"
+  # %bucket%, %count%.
+  session-bucket-entry: "%bucket%: %count%"
+  empty-list: "Nothing yet."
+  fields:
+    players:
+      name: "Players"
+      value: "**Unique:** %unique% %unique_delta%\n**New:** %new% %new_delta%\n**Sessions:** %sessions% %sessions_delta%\n**Peak online:** %peak% at %peak_time% %peak_delta%\n**Average online:** %average_online% %average_online_delta%\n**Playtime:** %playtime% %playtime_delta%\n**Average per player:** %average_playtime% %average_playtime_delta%\n**Retention:** D1 %day_one% (%day_one_returned%/%day_one_cohort%), D7 %day_seven% (%day_seven_returned%/%day_seven_cohort%)"
+      inline: false
+    sessions:
+      name: "Session length"
+      value: "**Ended sessions:** %session_count%\n**Average:** %session_average% %session_average_delta%\n**Median:** %session_median% %session_median_delta%\n**Bounce rate:** %bounce_rate% (%bounces% under %bounce_seconds%s)\n**New players' first session:** %new_bounce_rate% bounced (%new_bounces%/%new_sessions%)\n%session_buckets%"
+      inline: false
+    online-chart:
+      name: "Online per hour (%chart_start% to %chart_end%)"
+      value: "`%sparkline%`"
+      inline: false
+    economy:
+      name: "Economy"
+      value: "**Money supply:** %supply% (%supply_change%)\n**Sell payouts:** %sell% %sell_delta%\n**Auction sales:** %auction_volume% in %auction_sales% sales %auction_volume_delta%\n**Bank tax burned:** %bank_tax% %bank_tax_delta%\n**Pay tax burned:** %pay_tax% %pay_tax_delta%\n**Transfers:** %transfers% in %transfer_count% payments %transfers_delta%"
+      inline: false
+    top-sellers:
+      name: "Top sellers"
+      value: "%top_sellers%"
+      inline: true
+    features:
+      name: "Most used features"
+      value: "%features%"
+      inline: true
+    reviews:
+      name: "Reviews: %review_edition%"
+      value: "**Average:** %review_average%★ from %review_rated% ratings (%review_count% reviews, %review_new% in this period)\n%review_distribution%"
+      inline: false
+
+# ------------------------------------------------------------
+# IN-GAME SUMMARY
+# ------------------------------------------------------------
+# /analytics [today|yesterday|7d|30d]; same placeholders as the Discord
+# fields plus %features_inline%. A line "" is skipped.
+chat:
+  feature-entry: "%feature% %uses%"
+  lines:
+    - "&8&m          &r &6Analytics &8- &f%period% &8&m          "
+    - "&7%start% to %end% &8(%timezone%)"
+    - "&7Players: &f%unique% &8%unique_delta% &7| New: &f%new% &8%new_delta%"
+    - "&7Peak online: &f%peak% &7at &f%peak_time% &7| Average: &f%average_online%"
+    - "&7Playtime: &f%playtime% &7| Per player: &f%average_playtime%"
+    - "&7Retention: &fD1 %day_one% &8(%day_one_returned%/%day_one_cohort%) &7| &fD7 %day_seven% &8(%day_seven_returned%/%day_seven_cohort%)"
+    - "&7Sessions: &f%session_count% &7| Average: &f%session_average% &7| Median: &f%session_median%"
+    - "&7Bounce rate: &f%bounce_rate% &7| New players: &f%new_bounce_rate% &8(%new_bounces%/%new_sessions%)"
+    - "&7Lengths: &f%session_buckets%"
+    - "&7Money supply: &#80FF00%supply% &8(%supply_change%)"
+    - "&7Sell: &#80FF00%sell% &8%sell_delta% &7| Auction: &#80FF00%auction_volume% &8(%auction_sales% sales)"
+    - "&7Tax burned: &fbank %bank_tax% &7| &fpay %pay_tax% &7| Transfers: &f%transfers%"
+    - "&7Features: &f%features_inline%"
+    - "&7Reviews %review_edition%: &f%review_average%★ &8(%review_count% reviews)"
+
+# ------------------------------------------------------------
+# PLAYER LOOKUP
+# ------------------------------------------------------------
+# /analytics player <name> in game and /analytics player:<name> in Discord.
+# %player%, %first_seen%, %last_seen%, %sessions%, %recent_sessions% (last 7
+# days), %playtime%, %average_session%, %longest_session% and
+# %retention_days%. Sessions and playtime cover the kept sessions only
+# (retention.sessions-days). A vanished player is never shown online to
+# Discord or to staff without shotzokcore.analytics.admin or
+# shotzokcore.vanish.use; their current session is then left out.
+player-lookup:
+  online-now: "Online now"
+  never: "Never"
+  discord-title: "Player analytics: %player%"
+  discord-description: "**First seen:** %first_seen%\n**Last seen:** %last_seen%\n**Sessions:** %sessions% (%recent_sessions% in the last 7 days)\n**Playtime:** %playtime%\n**Average session:** %average_session%\n**Longest session:** %longest_session%"
+  discord-footer: "Sessions and playtime cover the last %retention_days% days"
+  chat-lines:
+    - "&8&m          &r &6Player analytics &8- &f%player% &8&m          "
+    - "&7First seen: &f%first_seen% &7| Last seen: &f%last_seen%"
+    - "&7Sessions: &f%sessions% &8(%recent_sessions% in the last 7 days)"
+    - "&7Playtime: &f%playtime% &7| Average: &f%average_session% &7| Longest: &f%longest_session%"
+    - "&8Covers the last %retention_days% days of sessions."
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  no-permission:
+    text: "&cYou do not have permission."
+    delivery: CHAT
+  usage:
+    text: "&cUsage: /analytics [today|yesterday|7d|30d|player <name>|reload]"
+    delivery: CHAT
+  player-not-found:
+    text: "&cNo analytics data for that player."
+    delivery: CHAT
+  disabled:
+    text: "&7Analytics is turned off in analytics.yml."
+    delivery: CHAT
+  unavailable:
+    text: "&cAnalytics storage is unavailable. Check the console."
+    delivery: CHAT
+  loading:
+    text: "&7Collecting analytics..."
+    delivery: ACTION_BAR
+  failed:
+    text: "&cThe analytics summary could not be built. Try again shortly."
+    delivery: CHAT
+  # %seconds%.
+  cooldown:
+    text: "&cPlease wait %seconds%s before running /analytics again."
+    delivery: CHAT
+  reloaded:
+    text: "&aAnalytics reloaded."
+    delivery: CHAT
+  reload-failed:
+    text: "&canalytics.yml is invalid; the previous settings stay active. Check the console."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# OWNER-MANAGED FEATURE LIST
+# ------------------------------------------------------------
+# Counts how often each feature's commands are used, per hour. commands are
+# command names without "/" (lowercase); a command belongs to one feature.
+# Commands blocked by another plugin are not counted.
+feature-usage:
+  enabled: true
+  features:
+    sell:
+      label: "Sell"
+      commands: ["sell"]
+    auction:
+      label: "Auction House"
+      commands: ["ah", "auction"]
+    keyshop:
+      label: "Key Shop"
+      commands: ["keyshop", "keys"]
+    bank:
+      label: "Bank"
+      commands: ["bank", "deposit", "withdraw"]
+    pay:
+      label: "Pay"
+      commands: ["pay"]
+    tpa:
+      label: "TPA"
+      commands: ["tpa", "tpahere"]
+    homes:
+      label: "Homes"
+      commands: ["home", "homes"]
+    spawn:
+      label: "Spawn"
+      commands: ["spawn"]
+    rtp:
+      label: "Random Teleport"
+      commands: ["rtp"]
+    events:
+      label: "Events"
+      commands: ["event"]
+    challenges:
+      label: "Challenges"
+      commands: ["challenges", "challenge"]
+    whatsnew:
+      label: "What's New"
+      commands: ["whatsnew", "updates", "changelog"]
+    bounty:
+      label: "Bounties"
+      commands: ["bounty", "bounties"]
+    worth:
+      label: "Worth"
+      commands: ["worth", "prices"]
+
+# ------------------------------------------------------------
+# DETAILED DASHBOARD
+# ------------------------------------------------------------
+# Detailed collection additionally stores UUID/action/time, first milestones,
+# activity samples, staff classification and release/event markers. Never chat,
+# IPs, locations, command arguments or disconnect message text.
+# /analytics opens this chest menu; /analytics chat [period] keeps the old report.
+# Period/page buttons also appear on private Discord /analytics reports.
+# Balances are explicitly current; flows use the selected report window.
+dashboard:
+  enabled: true
+  # Staff = OP or the permission below. Changes to exclusion need a restart;
+  # historic session/action filters use classification recorded at collection.
+  # Economy is always server-wide, including staff, to keep ledger totals exact.
+  exclude-staff: false
+  staff-permission: "shotzokcore.analytics.staff"
+  # Inactivity estimate from movement and interactions, not an AFK punishment.
+  idle-seconds: 180
+  lag-mspt: 50
+  title: "&8Analytics - %page%"
+  # Shared page bodies are plain text. GUI styling lives in texts.lore-line.
+  lore-width: 56
+  refresh-slot: 8
+  close-slot: 49
+  period-start-slot: 9
+  content-slots: [19, 21, 23, 25, 28, 30, 32, 34]
+  controls:
+    period: CLOCK
+    refresh: COMPASS
+    close: BARRIER
+  alerts:
+    enabled: true
+    interval-minutes: 15
+    cooldown-minutes: 360
+    minimum-sessions: 20
+    minimum-samples: 30
+    bounce-increase-points: 20
+    online-drop-percent: 50
+    money-increase-percent: 100
+    minimum-created-cents: 1000000
+  texts:
+    lore-line: "&7%line%"
+    refresh: "Refresh"
+    close: "Close"
+    selected: "Selected"
+    page-title: "Analytics: %page% - %period%"
+    page-footer: "Compared with %previous_start% to %previous_end% | %scope%"
+    scope-all: "Players include staff; online samples exclude vanished players when configured. Economy is server-wide."
+    scope-players: "Staff excluded from player activity since collection; economy includes everyone."
+    coverage: "%coverage%% sampled coverage | Details since %details_since% | %dropped% events dropped this run"
+    partial: "This period is still in progress."
+    complete: "Completed report period."
+    collecting: "Not enough comparable history yet."
+    empty: "No recorded activity in this window."
+    metric-change: "%metric%: %current% vs %previous% (%delta%)"
+    metric-players: "Unique players"
+    metric-playtime: "Playtime"
+    metric-sales: "Sell payouts"
+    metric-bounce: "New-player bounce rate"
+    action-line: "%action%: %count% actions, %players% players, %repeat% repeat users"
+    durable-line: "%action%: %count% completed, %players% players"
+    milestone-line: "%action%: %reached%/%eligible% (%percent%); median %duration%"
+    cohort-line: "%week% (%players% new): next day %one%, day 7 %seven%, day 30 %thirty%"
+    retention-value: "%returned%/%cohort% (%percent%)"
+    flow-line: "%reason%: +%created%, -%destroyed%"
+    market-line: "%material%: %unit% each (%sales% trades, %quantity% items); %delta%"
+    marker-line: "%label% (%date%): %before_players% -> %after_players% players; %before_actions% -> %after_actions% recorded completions (%window% each side)"
+    marker-saved: "&aAnalytics marker saved: %label%"
+    marker-usage: "&cUsage: /analytics mark <short update or event label>"
+    usage: "&cUsage: /analytics [today|yesterday|7d|30d] [overview|players|economy|features|onboarding|health|updates], chat [period], player <name>, mark <label>, reload"
+    alert-title: "Analytics needs attention"
+    recovery-title: "Analytics recovered"
+    alert-footer: "Last 24 hours vs the same hours one week earlier. Open /analytics for details."
+    alert-bounce: "New-player bounce: %current%% vs %previous%% (+%points% percentage points, %samples% new sessions). Check onboarding."
+    alert-online: "Average online: %current% vs %previous% (%drop%% lower, %samples% samples). Check server health and recent changes."
+    alert-money: "Money created: %current% vs %previous% (%increase%% higher). Inspect the economy sources."
+    recovery-bounce: "New-player bounce is back below the alert threshold."
+    recovery-online: "Average online is back above the alert threshold."
+    recovery-money: "Money creation is back below the alert threshold."
+  action-labels:
+    sell-completed: "Sales"
+    auction-listed: "Auction listings"
+    auction-bought: "Auction purchases"
+    pay-completed: "Payments"
+    rtp-completed: "Exploration teleports"
+    home-saved: "Homes saved"
+    home-teleported: "Home teleports"
+    tpa-completed: "Player teleports"
+    sell-opened: "Sell menu opened"
+    auction-opened: "Auction menu opened"
+    homes-opened: "Homes menu opened"
+    keyshop-opened: "Key Shop opened"
+  reason-labels:
+    SELL: "Sell payouts"
+    ADMIN_ADJUSTMENT: "Admin adjustments"
+    RECOVERY_COMPENSATION: "Recovery adjustments"
+    MONEY_SHOP_PURCHASE: "Money Shop purchases"
+    BANK_TAX: "Bank tax"
+    TAXED_PLAYER_TRANSFER: "Payment tax"
+    AUCTION_TAX: "Legacy auction tax"
+  pages:
+    overview:
+      label: "Overview"
+      slot: 0
+      material: COMPASS
+      fields:
+        - name: "Players and activity"
+          value: "Unique: %unique% (%unique_delta%)\nNew: %new% | Returning: %returning_players%\nTypical session: %session_median%\nNew-player bounce: %new_bounce_rate% (%new_bounces%/%new_sessions%)"
+        - name: "Biggest changes"
+          value: "%highlights%"
+        - name: "Data coverage"
+          value: "%coverage_note%\n%period_state%\n%scope%"
+        - name: "Economy now"
+          value: "Total backed money: %total_money%\nBank balances: %bank_balance%\nCash backing: %cash_backing%\nBounty escrow: %bounty_escrow%\nSnapshot: %money_asof%"
+    players:
+      label: "Players"
+      slot: 1
+      material: PLAYER_HEAD
+      fields:
+        - name: "Population"
+          value: "Unique: %unique% | New: %new% | Returning: %returning_players%\nSessions started: %sessions%\nPlaytime: %playtime%\nMean per player: %average_playtime%"
+        - name: "Session quality"
+          value: "Ended: %session_count% | Mean: %session_average% | Median: %session_median%\nBounce: %bounce_rate%\nNew-player bounce: %new_bounce_rate% (%new_bounces%/%new_sessions%)\n%session_buckets%"
+        - name: "Active and idle estimates"
+          value: "Active player-minutes: %active_minutes%\nIdle player-minutes: %idle_minutes%\nStaff player-minutes: %staff_minutes%\nIdle means no observed input for %idle_seconds%s. Staff is a subset when included."
+        - name: "Weekly join cohorts (up to 8 weeks)"
+          value: "%cohorts%\nExact return days; only fully observed target days enter each denominator."
+        - name: "Data coverage"
+          value: "%coverage_note%\n%scope%"
+    economy:
+      label: "Economy"
+      slot: 2
+      material: GOLD_INGOT
+      fields:
+        - name: "Current balances"
+          value: "Bank: %bank_balance%\nCash backing: %cash_backing% (active %cash_active%, frozen %cash_frozen%, pending %cash_pending%)\nBounty escrow: %bounty_escrow%\nTotal: %total_money%\nSnapshot: %money_asof%\nCash subsets are already included. Auctions settle directly."
+        - name: "Money entering and leaving"
+          value: "Created: %money_created% | Destroyed: %money_destroyed%\n%money_flows%\nTransfers, bounty funding and cash conversions do not create money."
+        - name: "Bank balance distribution now"
+          value: "Accounts: %bank_accounts%\nMedian: %bank_median%\nTop 10% share: %bank_top_share%\nIncludes all accounts. Physical cash cannot be attributed to its current holder."
+        - name: "Trading in this period"
+          value: "Sell payouts: %sell%\nAuctions: %auction_volume% in %auction_sales% sales\nPayments: %transfers% in %transfer_count% transfers\n%top_sellers%"
+        - name: "Commonly traded materials"
+          value: "%market_prices%\nWeighted unit prices; items with different metadata share a material. This is not an inflation index."
+    features:
+      label: "Features"
+      slot: 3
+      material: CRAFTING_TABLE
+      fields:
+        - name: "Durable economy outcomes (all players)"
+          value: "%durable_actions%\nCompleted receipts, activated listings and settled purchases/payments."
+        - name: "Recorded gameplay outcomes"
+          value: "%completed_actions%\nRepeat users completed the same action more than once in this window."
+        - name: "Browsing"
+          value: "%opened_actions%\nOpening a menu is recorded separately from completing an action."
+        - name: "Command interest"
+          value: "%command_actions%\nA command can still fail validation. No arguments are stored."
+        - name: "Coverage"
+          value: "Gameplay detail collection began %details_since%.\nMenu opens, command interest and outcomes can occur independently; they are not a purchase conversion rate.\n%scope%"
+    onboarding:
+      label: "Onboarding"
+      slot: 4
+      material: OAK_SAPLING
+      fields:
+        - name: "First 24 hours"
+          value: "%milestones%\nOnly new joins in this period with a full 24-hour window are eligible. Milestones are independent; any order is allowed."
+        - name: "Do new players stay?"
+          value: "First-session bounce: %new_bounce_rate% (%new_bounces%/%new_sessions%)\nNext-day return: %day_one% (%day_one_returned%/%day_one_cohort%)\nDay-7 return: %day_seven% (%day_seven_returned%/%day_seven_cohort%)\nSee Players for mature weekly cohorts."
+        - name: "Observation limits"
+          value: "Milestones start with new joins after %details_since%. Older activity is not guessed. A low milestone rate points to something to investigate, not a proven reason someone left."
+    health:
+      label: "Server health"
+      slot: 5
+      material: REDSTONE
+      fields:
+        - name: "Performance"
+          value: "Mean sampled MSPT: %mspt%\nSamples at or above %lag_threshold% ms: %lag_samples%/%health_samples%\nExits within 2 minutes of a lag sample: %lag_exits%/%exits%\nThis overlap does not prove why a player disconnected."
+        - name: "Online activity"
+          value: "Peak: %peak% at %peak_time%\nAverage: %average_online%\n%sparkline%\n%coverage_note%"
+    updates:
+      label: "Updates and reviews"
+      slot: 6
+      material: WRITABLE_BOOK
+      fields:
+        - name: "Update and event comparisons"
+          value: "%markers%\nEqual elapsed windows, up to 7 days each. Changes may have other causes."
+        - name: "Current edition reviews"
+          value: "%review_edition%: %review_average% stars from %review_rated% ratings\n%review_count% reviews; %review_new% in this period\n%review_distribution%"
+        - name: "Add context"
+          value: "Update-book edition changes create a marker when first observed. Admins can use /analytics mark <label> for an event, outage or manual release."
+  # Additional fields in automatic daily and weekly Discord reports. An empty
+  # list hides them; existing owner files receive these safe defaults on reload.
+  # Command interest can include a command that later failed validation.
+  report-fields:
+    - name: "Completed gameplay"
+      value: "%completed_actions%"
+      inline: true
+    - name: "Completed economy activity"
+      value: "%durable_actions%"
+      inline: true
+    - name: "Browsing and command interest"
+      value: "**Menus opened**\n%opened_actions%\n**Commands**\n%command_actions%"
+      inline: false
+    - name: "Server health and data coverage"
+      value: "**Mean MSPT:** %mspt% | **Lag minutes:** %lag_samples%/%health_samples%\n**Mean ping:** %ping_mean% | **p95:** %ping_percentile% (previous %ping_percentile_previous%)\n**High-ping minutes:** %ping_high_minutes%/%ping_samples%\n**Coverage:** %coverage_note% | **Dropped events:** %dropped%"
+      inline: false

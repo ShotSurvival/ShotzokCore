@@ -1,0 +1,315 @@
+# ============================================================
+# SHOTZOKCORE - BOUNTIES
+# ============================================================
+# Formatting uses ampersand/hex or MiniMessage per complete string; never mix them.
+# Placeholders are inserted literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED disables that message.
+# Lore "" is omitted, " " is a visible blank separator, and [] means no custom lore.
+# GUI slots are zero-based and are never relocated automatically.
+# Sounds require enabled, a valid sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# Reload with /bounty reload; owner-managed limits, policy, layouts, and copy stay removed when deleted.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+config-version: 2
+enabled: true
+currency-symbol: "$"
+
+# ------------------------------------------------------------
+# PERMISSIONS
+# ------------------------------------------------------------
+permissions:
+  use: "shotzokcore.bounty.use"
+  add: "shotzokcore.bounty.add"
+
+# ------------------------------------------------------------
+# LIMITS, POLICY, AND NOTIFICATIONS
+# ------------------------------------------------------------
+# Bounty amounts are quoted exact decimals and are validated against the Money ledger.
+limits:
+  minimum-contribution: "1"
+  maximum-contribution: "100000000"
+  maximum-aggregate: "1000000000"
+  maximum-indexed-bounties: 500
+  maximum-query-length: 16
+policy:
+  allow-self-claim: false
+  allow-alt-claims: true
+  no-killer-pays-victim: true
+  last-attacker-window-seconds: 60
+  attribution:
+    direct: true
+    projectiles: true
+    indirect: true
+head-opens-add-flow: true
+notifications:
+  broadcast-placements: false
+  broadcast-payouts: false
+  notify-target: true
+  notify-victim: true
+
+# ------------------------------------------------------------
+# GUI, SEARCH, AND ADD DIALOG
+# ------------------------------------------------------------
+gui:
+  title: "&8ʙᴏᴜɴᴛɪᴇꜱ [%page%/%pages%]"
+  default-sort: HIGHEST_BOUNTY
+  selected-marker: "&a● "
+  unselected-marker: "&8○ "
+  search-none: "None"
+  slots:
+    filter: 46
+    search: 47
+    previous: 48
+    refresh: 49
+    next: 50
+    add: 52
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: "&8"
+    lore: []
+  head:
+    material: PLAYER_HEAD
+    name: "&f%player%"
+    lore:
+      - "&fBounty: &#80FF00%bounty%"
+  filter:
+    material: HOPPER
+    name: "&fFilter"
+    lore:
+      - "%highest_bounty%&7Highest Bounty"
+      - "%lowest_bounty%&7Lowest Bounty"
+      - "%recently_added%&7Recently Added"
+      - "%by_name%&7By Name"
+  search:
+    material: OAK_SIGN
+    name: "&fSearch"
+    lore:
+      - "&7Query: &f%query%"
+      - "&#FFF000Click to search"
+      - "%query-clear%&#FFF000Right-click to clear"
+  previous:
+    material: ARROW
+    name: "&fPrevious Page"
+    lore: []
+  refresh:
+    material: HEAVY_CORE
+    name: "&fRefresh"
+    lore: []
+  next:
+    material: ARROW
+    name: "&fNext Page"
+    lore: []
+  add:
+    material: GOLD_INGOT
+    name: "&fAdd Bounty"
+    lore:
+      - "&7Click to place a bounty"
+search-input:
+  modern-java: DIALOG
+  bedrock: FORM
+  legacy-java: SIGN
+  fallback: ANVIL
+  timeout-seconds: 60
+  dialog-title: "&fꜱᴇᴀʀᴄʜ"
+  dialog-label: "&fPlayer name"
+  dialog-placeholder: "Player name"
+  dialog-cancel: "&cCancel"
+  dialog-search: "&aSearch"
+  dialog-width: 300
+  bedrock-title: "Search Bounties"
+  bedrock-label: "Search bounties by player name"
+  bedrock-placeholder: "Player name"
+  sign-prompt: "Type a player name"
+  sign-default: ""
+add-input:
+  modern-java: DIALOG
+  bedrock: FORM
+  legacy-java: SIGN
+  fallback: ANVIL
+  timeout-seconds: 60
+  dialog-title: "&8Add Bounty"
+  dialog-player-label: "&fPlayer"
+  dialog-player-placeholder: "Player name"
+  dialog-amount-label: "&fAmount"
+  dialog-amount-placeholder: "100k"
+  dialog-confirm: "&aConfirm"
+  dialog-cancel: "&cCancel"
+  dialog-width: 300
+  bedrock-title: "Add Bounty"
+  bedrock-player-label: "Player"
+  bedrock-player-placeholder: "Player name"
+  bedrock-amount-label: "Amount"
+  bedrock-amount-placeholder: "100k"
+  sign-player-prompt: "Type a player name"
+  sign-amount-prompt: "Type an amount"
+  anvil-player-title: "&8Bounty Target"
+  anvil-amount-title: "&8Bounty Amount"
+  confirm-title: "&8Confirm Bounty"
+  slots:
+    summary: 13
+    confirm: 11
+    cancel: 15
+  summary:
+    material: PAPER
+    name: "&f%player%"
+    lore:
+      - "&fBounty: &a%bounty%"
+  confirm:
+    material: LIME_DYE
+    name: "&aConfirm"
+    lore:
+      - "&7Place this bounty"
+  cancel:
+    material: RED_DYE
+    name: "&cCancel"
+    lore:
+      - "&7Return to the bounty list"
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  player-only:
+    text: "&cThis command is player-only."
+    delivery: CHAT
+  no-permission:
+    text: "&cYou cannot do that"
+    delivery: CHAT
+  unavailable:
+    text: "&cBounties are unavailable right now"
+    delivery: CHAT
+  usage:
+    text: "&7Usage: &f/bounty add <player> <amount>"
+    delivery: CHAT
+  unknown-player:
+    text: "&cPlayer not found"
+    delivery: ACTION_BAR
+  ambiguous-player:
+    text: "&cThat name matches more than one player."
+    delivery: CHAT
+  invalid-amount:
+    text: "&cInvalid amount"
+    delivery: ACTION_BAR
+  below-minimum:
+    text: "&cSmallest amount is $1"
+    delivery: ACTION_BAR
+  above-maximum:
+    text: "&cThe largest bounty is %maximum%."
+    delivery: CHAT
+  aggregate-limit:
+    text: "&c%player% cannot carry more than %maximum%."
+    delivery: CHAT
+  insufficient-funds:
+    text: "&cInsufficient funds"
+    delivery: ACTION_BAR
+  added:
+    text: "&aAdded %bounty% to %player%'s bounty."
+    delivery: CHAT
+  target-notified:
+    text: "&#FFF000%player% added %bounty% to your bounty. It's now %total%"
+    delivery: DISABLED
+  broadcast:
+    text: "&#FFF000%player% now has a %total% bounty."
+    delivery: DISABLED
+  claimed:
+    text: "&aYou claimed %player%'s %bounty% bounty"
+    delivery: CHAT
+  claimed-own:
+    text: "&aYou claimed your own %bounty% bounty."
+    delivery: CHAT
+  victim-notified:
+    text: "&#FFF000%player% claimed your %bounty% bounty."
+    delivery: DISABLED
+  payout-broadcast:
+    text: "&#FFF000%player% claimed %target%'s %bounty% bounty."
+    delivery: DISABLED
+  invalid-search:
+    text: "&cThat search is invalid"
+    delivery: ACTION_BAR
+  busy:
+    text: "&7Finish your current bounty action first."
+    delivery: ACTION_BAR
+  add-cancelled:
+    text: "&7Bounty cancelled"
+    delivery: ACTION_BAR
+  storage-unavailable:
+    text: "&cBounties are busy. Nothing was charged ERROR"
+    delivery: CHAT
+  outcome-unknown:
+    text: "&cThat bounty could not be confirmed. Check your balance before retrying."
+    delivery: CHAT
+
+# ------------------------------------------------------------
+# SOUNDS
+# ------------------------------------------------------------
+sounds:
+  open:
+    enabled: false
+    sound: BLOCK_CHEST_OPEN
+    volume: 0.7
+    pitch: 1.0
+  success:
+    enabled: true
+    sound: ENTITY_EXPERIENCE_ORB_PICKUP
+    volume: 0.8
+    pitch: 1.0
+  failure:
+    enabled: true
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.8
+    pitch: 1.0
+  payout:
+    enabled: false
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.9
+    pitch: 1.25
+  navigate:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.0
+  # These controls used navigate before they received independent cues. Each
+  # falls back to navigate when absent, so older live files keep working.
+  page-next:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.2
+  page-previous:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 0.8
+  select:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.1
+  filter:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.7
+    pitch: 1.1
+  refresh:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.4
+  search:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_HAT
+    volume: 0.65
+    pitch: 1.3
+  confirm:
+    enabled: true
+    sound: BLOCK_NOTE_BLOCK_PLING
+    volume: 0.75
+    pitch: 1.2
+  cancel:
+    enabled: true
+    sound: UI_BUTTON_CLICK
+    volume: 0.9
+    pitch: 1.0

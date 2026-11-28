@@ -1,0 +1,206 @@
+# ============================================================
+# SHOTZOKCORE - LEADERBOARDS
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Lore "" is omitted, " " is a blank line,
+# and [] means no custom lore. GUI slots are zero-based.
+# Sounds use enabled, a Bukkit sound, volume 0.0-10.0, and pitch 0.0-2.0.
+# No public reload command is registered; changes apply after a full restart.
+# OWNER-MANAGED boards and result layouts stay removed when deleted.
+
+# ------------------------------------------------------------
+# METADATA
+# ------------------------------------------------------------
+config-migrations:
+  phase8: 1
+  leaderboard-six-row: 1
+  result-head-values: 1
+  progression-retirement: 1
+
+# ------------------------------------------------------------
+# GUI
+# ------------------------------------------------------------
+leaderboards-menu:
+  title: "&8ʟᴇᴀᴅᴇʀʙᴏᴀʀᴅꜱ"
+  size: 27
+  dialog:
+    enabled: true
+    minimum-protocol: 771
+    columns: 1
+    button-width: 340
+  open-slot: 4
+  open-item:
+    material: WRITABLE_BOOK
+    name: "Leaderboards"
+    lore: []
+  level-slot: 13
+  level-item:
+    material: EXPERIENCE_BOTTLE
+    name: "Level Leaderboard"
+    lore: []
+  back-slot: 22
+  back-item:
+    material: ARROW
+    name: "Back"
+    lore: []
+  back-to-menu-lore: []
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  max-entries: 500
+  entry-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+  money-unavailable-item:
+    material: CLOCK
+    name: "&fMoney Rankings"
+    lore:
+      - "&7Try again in a moment"
+
+  # OWNER-MANAGED: metric entries are never regenerated after deletion.
+  # Example: enabled, type, source currency/statistic, material, name, lore, slot.
+  entries:
+    levels:
+      enabled: false
+      type: ADVANCEMENT_LEVEL
+      material: EXPERIENCE_BOTTLE
+      name: "&fLevel Leaderboard"
+      lore: []
+      slot: 10
+    keys:
+      enabled: true
+      type: EXCELLENT_ECONOMY
+      currency: "keys"
+      material: TRIAL_KEY
+      name: "&fKeys Leaderboard"
+      lore: []
+      slot: 11
+    playtime:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: "minecraft:play_time"
+      material: CLOCK
+      name: "&fPlaytime Leaderboard"
+      lore: []
+      slot: 12
+    deaths:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: "minecraft:deaths"
+      material: SKELETON_SKULL
+      name: "&fDeaths Leaderboard"
+      lore: []
+      slot: 14
+    mob_kills:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: "minecraft:mob_kills"
+      material: ZOMBIE_SPAWN_EGG
+      name: "&fMob Kills Leaderboard"
+      lore: []
+      slot: 15
+    kills:
+      enabled: true
+      type: VANILLA_STATISTIC
+      statistic: "minecraft:player_kills"
+      material: DIAMOND_SWORD
+      name: "&fKills Leaderboard"
+      lore: []
+      slot: 16
+    money:
+      enabled: true
+      type: SHOTZOK_MONEY
+      material: SUNFLOWER
+      name: "&fMoney Leaderboard"
+      lore: []
+      slot: 13
+
+# OWNER-MANAGED: the five entry rows and sixth control row are preserved.
+# %board%, %player%, %position%, %value%, %page%, and %max_page% are available.
+top-gui:
+  generic-title: "&8%board% [%page%/%max_page%]"
+  size: 54
+  previous-slot: 45
+  own-slot: 49
+  next-slot: 53
+  slots:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 42
+    - 43
+    - 44
+  filler:
+    enabled: false
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  generic-player-item:
+    material: PLAYER_HEAD
+    name: "&6#%position% &f%player%"
+    lore:
+      - "&7%board%: &#80FF00%value%"
+  generic-own-item:
+    material: PLAYER_HEAD
+    name: "&fYour Position: &6#%position%"
+    lore:
+      - "&7Player: &#80FF00%player%"
+      - "&7%board%: &#80FF00%value%"
+  previous-item:
+    material: ARROW
+    name: "&fPrevious Page"
+    lore: []
+  next-item:
+    material: ARROW
+    name: "&fNext Page"
+    lore: []
+  sounds:
+    page-change:
+      enabled: true
+      sound: ENTITY_VILLAGER_WORK_LIBRARIAN
+      volume: 0.9
+      pitch: 1.0

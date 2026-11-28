@@ -1,0 +1,90 @@
+# ============================================================
+# SHOTZOKCORE - DOUBLE JUMP
+# ============================================================
+# Formatting: use & codes or one complete MiniMessage string; never mix them.
+# Placeholders are inserted safely and literally unless documented otherwise.
+# Message text "" sends nothing. Sound volume is 0.0-10.0 and pitch 0.0-2.0.
+# Disable one sound event with enabled: false.
+# Reload with /doublejump reload.
+# OWNER-MANAGED paths stay removed: use-permission, regions, tiers, effects, and messages.
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+enabled: true
+use-permission: shotzokcore.doublejump.use
+cooldown-millis: 650
+
+# Create regions with a WorldEdit/FAWE cuboid selection and:
+# /doublejump create <name>
+
+# ------------------------------------------------------------
+# OWNER-MANAGED REGIONS
+# ------------------------------------------------------------
+# Region example: select a WorldEdit/FAWE cuboid, then use /doublejump create <name>.
+# Every region needs a world and complete integer min/max coordinates.
+regions:
+  spawn:
+    enabled: true
+    world: world_spawn
+    min:
+      x: 12
+      y: 66
+      z: -20
+    max:
+      x: 285
+      y: 129
+      z: 253
+
+# Highest priority matching permission wins. Keep the default permission empty
+# so every player with shotzokcore.doublejump.use receives the base jump.
+
+# ------------------------------------------------------------
+# JUMP TIERS
+# ------------------------------------------------------------
+tiers:
+  rank:
+    enabled: true
+    permission: shotzokcore.doublejump.rank
+    priority: 100
+    forward-strength: 1.6
+    upward-strength: 0.5
+  default:
+    enabled: true
+    permission: ""
+    priority: 0
+    forward-strength: 1.2
+    upward-strength: 0.5
+
+# ------------------------------------------------------------
+# EFFECTS
+# ------------------------------------------------------------
+effects:
+  sound:
+    enabled: true
+    sound: ENTITY_SLIME_JUMP
+    volume: 0.7
+    pitch: 1.3
+  particles:
+    enabled: true
+    particle: SNEEZE
+    count: 100
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  prefix: ""
+  no-permission: "&cYou do not have permission."
+  player-only: "&cOnly players can create regions."
+  usage: "&cUsage: /doublejump <create <name>|delete <name>|list|reload>"
+  invalid-id: "&cUse only letters, numbers, dashes, and underscores."
+  worldedit-missing: "&cFastAsyncWorldEdit or WorldEdit is required to create a region."
+  selection-missing: "&cMake a complete WorldEdit cuboid selection first."
+  created: "&aCreated double-jump region &f%region%&a."
+  deleted: "&aDeleted double-jump region &f%region%&a."
+  not-found: "&cDouble-jump region &f%region% &cdoes not exist."
+  save-failed: "&cThe double-jump config could not be saved."
+  reloaded: "&aDouble-jump config reloaded."
+  list-header: "&eDouble-jump regions: &f%count%"
+  list-entry: "&8- &f%region% &7(&f%world%&7)"
