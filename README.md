@@ -58,7 +58,7 @@ The reason and the fix are logged. See the Money sections of [docs/SHOTZOKCORE.m
 
 ## Install On A Server
 
-1. Build the JAR (see below), or download it from the repository's releases if one is published.
+1. Download `ShotzokCore-<version>.jar` from the [latest release](https://github.com/ShotSurvival/ShotzokCore/releases/latest), or build it yourself (see below).
 2. Stop the server, put the JAR in its `plugins/` folder, and install the integrations you want from the table above.
 3. Start the server. ShotzokCore creates its config files and data under `plugins/ShotzokCore/`.
 4. Stop the server, edit the YAML files (branding, links, ranks, prices, permissions), and start it again. For later YAML-only edits most modules have a reload command; see the [lifecycle matrix](docs/CONFIG-RELEASE-DEPLOYMENT.md#lifecycle-matrix).

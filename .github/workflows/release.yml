@@ -1,0 +1,74 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build, test and publish a GitHub Release.
+# The tag must match the version in shotzok-core/build.gradle.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.1"
+
+      - name: Check the tag matches the project version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          project_version="$(gradle -q :shotzok-core:properties | sed -n 's/^version: //p')"
+          echo "Tag: ${tag_version}, project: ${project_version}"
+          if [ "$tag_version" != "$project_version" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match version ${project_version} in shotzok-core/build.gradle."
+            exit 1
+          fi
+
+      # build runs the full test suite and verifyJarContents.
+      - name: Build and test
+        run: gradle :shotzok-core:build --console=plain
+
+      - name: Prepare release files
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          cp "shotzok-core/build/libs/shotzok-core-${version}.jar" "dist/ShotzokCore-${version}.jar"
+          (cd dist && sha256sum "ShotzokCore-${version}.jar" > "ShotzokCore-${version}.jar.sha256")
+          cat dist/*.sha256
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: shotzok-core/build/reports/tests/test/
+          retention-days: 14
+
+      # Uses .github/release-notes/<tag>.md when it exists, otherwise
+      # GitHub's generated notes.
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          if [ -f "$notes" ]; then
+            set -- --notes-file "$notes"
+          else
+            set -- --generate-notes
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "ShotzokCore ${GITHUB_REF_NAME}" \
+            --verify-tag "$@"
