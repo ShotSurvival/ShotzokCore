@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Corrected the third-party list in `NOTICE` and the README. Not every bundled library is Apache-2.0: Trove, a JDA dependency, is LGPL-2.1, and two parsers inside Jackson are MIT. The LGPL-2.1 text is now in `licenses/` and inside the JAR at `META-INF/LICENSE-LGPL-2.1.txt`.
+
 ## 2026-11-28 - Open-source release
 
 - Published ShotzokCore as open source under the GNU GPL version 3 or later, with the additional terms in `NOTICE` (keep the credits, no false attribution, no trademark rights). The plugin JAR now carries `LICENSE` and `NOTICE` under `META-INF/`.
