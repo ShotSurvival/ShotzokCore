@@ -197,7 +197,7 @@ fallback-gui:
 
 main-menu:
   enabled: true
-  title: "&#00CBFFShotSurvival"
+  title: "&#00CBFFYour Server"
   button-width: 160
   columns: 2
   # OWNER-MANAGED: removed or reordered buttons are never restored.
@@ -281,7 +281,7 @@ main-menu:
       material: GOLD_INGOT
       slot: 21
   fallback-gui:
-    title: "&#00CBFFShotSurvival"
+    title: "&#00CBFFYour Server"
     size: 36
     item-lore:
       - "&7Click to open."

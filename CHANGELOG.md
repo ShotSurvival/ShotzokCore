@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2026-11-29 - 1.0.1
 
+- The shipped configs no longer carry ShotSurvival's name, links or stream. Server names now read "Your Server" or "the server", the store, Discord and website links point to `example.com` placeholders, the Discord bot advertises `play.example.com`, and the "Shotzok is live" broadcast preset became a generic "We are live" one with a placeholder channel. Built-in fallback texts and command descriptions follow the same rule. Existing installations keep their own config files; only new installations get the placeholders.
+- The Discord `/help` page now shows the configured `server-address` instead of a hardcoded address.
+- The `SHOTSURVIVAL_*` environment variable names for the Discord token and the report, bug and dupe webhooks are unchanged, so existing setups keep working.
 - Corrected the third-party list in `NOTICE` and the README. Not every bundled library is Apache-2.0: Trove, a JDA dependency, is LGPL-2.1, and two parsers inside Jackson are MIT. The LGPL-2.1 text is now in `licenses/` and inside the JAR at `META-INF/LICENSE-LGPL-2.1.txt`.
 
 ## 2026-11-28 - Open-source release

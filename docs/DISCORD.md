@@ -32,9 +32,9 @@ cannot announce itself in advance.
    to `@everyone` and allow the intended staff roles and the bot; the bot refuses
    case delivery into a channel that `@everyone` can see. Review other role
    overrides too.
-5. Replace the default ShotSurvival branding: `server-address`,
-   `presence.playable`, `style.footer`, `embeds.server.title`, `embeds.help` and
-   the other default texts name the original server.
+5. Replace the placeholders with your own server: `server-address` and
+   `presence.playable` default to `play.example.com`, and `style.footer`,
+   `embeds.server.title` and `embeds.help` say "Your Server".
 6. Set `enabled: true` and restart. Check `/discord bot status` in Minecraft, the
    startup log, that the slash commands appear in your Discord server (they are
    registered as guild commands when the bot connects), and a disposable test
@@ -320,7 +320,7 @@ See the Analytics section of `SHOTZOKCORE.md`.
 The bot's Discord status and custom-status text follow the server state. The
 texts are `presence.<state>` in `discord.yml`; the defaults are shown here.
 
-- Playable: online, `shotsurvival.net` (`presence.playable`; set your own address).
+- Playable: online, `play.example.com` (`presence.playable`; set your own address).
 - Maintenance (the built-in maintenance mode): do not disturb, `Server is in maintenance`.
 - Startup: idle, `Server starting...`, until the server-load event.
 - Planned restart: idle, `Server restarting...`.

@@ -23,7 +23,7 @@ public final class MainMenuChestMenu implements Listener {
 
     public void open(Player player) {
         MainMenuHolder holder = new MainMenuHolder();
-        Inventory inventory = Bukkit.createInventory(holder, size(), Text.legacy(plugin.getConfig().getString("main-menu.fallback-gui.title", "&6ShotSurvival")));
+        Inventory inventory = Bukkit.createInventory(holder, size(), Text.legacy(plugin.getConfig().getString("main-menu.fallback-gui.title", "&6Your Server")));
         holder.setInventory(inventory);
 
         fill(inventory);

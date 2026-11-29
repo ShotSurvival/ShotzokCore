@@ -58,7 +58,7 @@ public final class ShotzokPauseMenuBootstrap implements PluginBootstrap {
     }
 
     private Component title() {
-        return component(settingsConfig().getString("main-menu.title", "&6ShotSurvival"));
+        return component(settingsConfig().getString("main-menu.title", "&6Your Server"));
     }
 
     private int columns() {

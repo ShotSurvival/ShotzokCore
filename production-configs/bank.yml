@@ -557,7 +557,7 @@ webhook:
     enabled: true
     title: "Cash Review · Case #%case%"
     description: "%reason%"
-    footer: "ShotSurvival • Economy review • Updated"
+    footer: "Your Server • Economy review • Updated"
     colors:
       OPEN: "#ED4245"
       INVESTIGATING: "#FEE75C"

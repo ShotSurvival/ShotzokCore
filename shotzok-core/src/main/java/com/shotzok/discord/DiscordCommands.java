@@ -393,7 +393,7 @@ final class DiscordCommands extends ListenerAdapter {
     }
     private static boolean resolving(String action) { return Set.of("resolve", "reject", "release", "reissue").contains(action); }
     private CompletableFuture<Page> view(View view, String actor) {
-        Map<String, String> values = new HashMap<>(); values.put("id", "shotsurvival.net");
+        Map<String, String> values = new HashMap<>(); values.put("id", config.text("server-address"));
         switch (view.kind) {
             case "profile", "balance", "keys" -> { return bot.profile(UUID.fromString(view.target)).thenApply(profile -> page(view, actor, profile, 1)); }
             case "server" -> { return CompletableFuture.completedFuture(page(view, actor, bot.serverValues, 1)); }

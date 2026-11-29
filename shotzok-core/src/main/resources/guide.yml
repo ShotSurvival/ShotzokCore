@@ -80,7 +80,7 @@ menu:
       name: "&fʀᴜʟᴇꜱ"
       command: "rules"
       lore:
-        - "&7Read ShotSurvival's rules!"
+        - "&7Read the server rules!"
     keyshop:
       enabled: true
       slot: 22

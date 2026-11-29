@@ -62,7 +62,7 @@ Run these commands from the repository root:
 
 The output JAR is:
 
-  shotzok-core/build/libs/shotzok-core-1.0.0.jar
+  shotzok-core/build/libs/shotzok-core-<version>.jar
 
 With the server fully stopped, copy it to:
 
@@ -71,12 +71,12 @@ With the server fully stopped, copy it to:
 PowerShell:
 
   New-Item -ItemType Directory -Force "test-server/plugins" | Out-Null
-  Copy-Item -LiteralPath "shotzok-core/build/libs/shotzok-core-1.0.0.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
+  Copy-Item -Path "shotzok-core/build/libs/shotzok-core-*.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
 
 Bash:
 
   mkdir -p test-server/plugins
-  cp shotzok-core/build/libs/shotzok-core-1.0.0.jar test-server/plugins/ShotzokCore.jar
+  cp shotzok-core/build/libs/shotzok-core-*.jar test-server/plugins/ShotzokCore.jar
 
 Never overwrite ShotzokCore.jar while Purpur is running. Restart after every JAR
 or Java change. Do not use /reload, PlugMan, or another plugin hot-unload tool.

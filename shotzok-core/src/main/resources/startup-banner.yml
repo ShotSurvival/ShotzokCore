@@ -27,7 +27,7 @@ lines: |-
   &b |____/|_| |_|\___/ \__/___\___/ |_|\_\\_____\___/|_|  \___|
 
   &f                    SHOTZOK CORE
-  &7              ShotSurvival Runtime Engine
+  &7                 Server Runtime Engine
   &7                     Version &f%version%
 
   &8  ┌──────────────────────────────────────────────────────────┐
@@ -47,7 +47,7 @@ lines: |-
 
   &8  ────────────────────────────────────────────────────────────
   &b  SHOTZOK CORE &8// &aONLINE
-  &7  ShotSurvival is now under core control.
+  &7  Your server is now under core control.
   &7  Boot completed in &f%boot_ms%ms
   &8  ────────────────────────────────────────────────────────────
   &7 Made by Noah

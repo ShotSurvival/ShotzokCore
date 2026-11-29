@@ -1754,7 +1754,7 @@ gradle :shotzok-core:test
 The finished artifact is:
 
 ```text
-shotzok-core/build/libs/shotzok-core-1.0.0.jar
+shotzok-core/build/libs/shotzok-core-<version>.jar
 ```
 
 Before copying, make sure the server is fully stopped. Never overwrite a loaded plugin JAR.
@@ -1762,7 +1762,7 @@ Before copying, make sure the server is fully stopped. Never overwrite a loaded 
 Copy the built JAR to a local test server:
 
 ```powershell
-Copy-Item -LiteralPath "shotzok-core/build/libs/shotzok-core-1.0.0.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
+Copy-Item -Path "shotzok-core/build/libs/shotzok-core-*.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
 ```
 
 The Gradle build also verifies that every compiled class is present in the

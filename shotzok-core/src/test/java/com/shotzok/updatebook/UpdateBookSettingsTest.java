@@ -43,7 +43,7 @@ class UpdateBookSettingsTest {
         assertEquals(UpdateBookSettings.BedrockFallback.CHAT, settings.bedrockFallback());
         assertTrue(settings.bedrockLines().isEmpty());
         assertEquals("What's New", settings.title());
-        assertEquals("ShotSurvival", settings.author());
+        assertEquals("Your Server", settings.author());
         assertEquals(2, settings.pages().size());
         assertNotNull(settings.openSound());
         for (String key : UpdateBookSettings.MESSAGE_KEYS) {

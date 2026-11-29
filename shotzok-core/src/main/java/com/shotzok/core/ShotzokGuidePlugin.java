@@ -167,7 +167,7 @@ public final class ShotzokGuidePlugin implements Listener {
 
     private void openMenu(Player player, boolean returnToMenu) {
         GuideMenuHolder holder = new GuideMenuHolder(returnToMenu);
-        Inventory inventory = Bukkit.createInventory(holder, menuSize(), legacy(config.getString("menu.title", "&8ShotSurvival Guide")));
+        Inventory inventory = Bukkit.createInventory(holder, menuSize(), legacy(config.getString("menu.title", "&8Server Guide")));
         holder.setInventory(inventory);
         fill(inventory);
         ConfigurationSection buttons = config.getConfigurationSection("menu.buttons");

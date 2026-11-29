@@ -1,5 +1,6 @@
 package com.shotzok.configdesign;
 
+import static com.shotzok.configdesign.NeutralDefaults.forwardPort;
 import static com.shotzok.configdesign.C1ConfigTestSupport.leaves;
 import static com.shotzok.configdesign.C1ConfigTestSupport.parse;
 import static com.shotzok.configdesign.C1ConfigTestSupport.productionTemplate;
@@ -65,7 +66,7 @@ class C5StaffSecurityCanonicalConfigTest {
             String name = entry.getKey();
             byte[] source = source(name);
             assertEquals(entry.getValue(), sha256(source), name);
-            YamlConfiguration expected = parse("C5 source " + name, source);
+            YamlConfiguration expected = parse("C5 source " + name, forwardPort(name, source));
             normalizeLore(expected);
             if (name.equals("mod-panel.yml")) {
                 canonicalizeStaffInventoryCommands(expected);
@@ -92,7 +93,8 @@ class C5StaffSecurityCanonicalConfigTest {
         assertEquals(SANITIZED_MAINTENANCE_FIXTURE_SHA256,
                 sha256(maintenanceSource));
         YamlConfiguration expectedMaintenance = parse(
-                "C5 sanitized maintenance source", maintenanceSource);
+                "C5 sanitized maintenance source",
+                forwardPort("maintenance.yml", maintenanceSource));
         assertTrue(expectedMaintenance.getStringList("allowed-players").isEmpty());
         assertTrue(expectedMaintenance.getConfigurationSection(
                 "allowed-player-names").getKeys(false).isEmpty());
@@ -208,8 +210,8 @@ class C5StaffSecurityCanonicalConfigTest {
             throws Exception {
         YamlConfiguration legacyAdmin = parse(
                 "synthetic legacy admin",
-                resource("config-design/c5/synthetic/"
-                        + "admin-panel-legacy-synthetic.yml"));
+                forwardPort("admin-panel.yml", resource("config-design/c5/synthetic/"
+                        + "admin-panel-legacy-synthetic.yml")));
         assertTrue(legacyAdmin.getStringList("security.allowed-staff")
                 .getFirst().startsWith("Synthetic"));
         PRIVATE_ADMIN_ROOTS.forEach(path -> legacyAdmin.set(path, null));

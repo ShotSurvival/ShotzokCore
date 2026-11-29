@@ -1,5 +1,6 @@
 package com.shotzok.core;
 
+import static com.shotzok.configdesign.NeutralDefaults.forwardPort;
 import static com.shotzok.configdesign.C1ConfigTestSupport.leaves;
 import static com.shotzok.configdesign.C1ConfigTestSupport.parse;
 import static com.shotzok.configdesign.C1ConfigTestSupport.productionTemplate;
@@ -60,7 +61,7 @@ class C7CommunicationCanonicalConfigTest {
             String name = entry.getKey();
             byte[] source = source(name);
             assertEquals(entry.getValue(), sha256(source), name);
-            YamlConfiguration expected = parse("C7 source " + name, source);
+            YamlConfiguration expected = parse("C7 source " + name, forwardPort(name, source));
             YamlConfiguration actual = parse(
                     "C7 canonical " + name,
                     productionTemplate(name));
@@ -130,9 +131,9 @@ class C7CommunicationCanonicalConfigTest {
                         .getKeys(false)));
 
         YamlConfiguration links = parse("links", productionTemplate("links.yml"));
-        assertEquals("https://store.shotsurvival.net", links.getString("links.store.url"));
-        assertEquals("https://discord.gg/Xwd34CNwQj", links.getString("links.discord.url"));
-        assertEquals("https://www.shotsurvival.net", links.getString("links.website.url"));
+        assertEquals("https://example.com/store", links.getString("links.store.url"));
+        assertEquals("https://discord.gg/your-invite", links.getString("links.discord.url"));
+        assertEquals("https://example.com", links.getString("links.website.url"));
         assertEquals("&alink sent in chat!", links.getString("links.website.actionbar"));
         assertTrue(new String(productionTemplate("links.yml"), StandardCharsets.UTF_8)
                 .contains("Reload with /store reload, /discord reload, or /website reload."));
@@ -152,7 +153,7 @@ class C7CommunicationCanonicalConfigTest {
         assertTrue(freeKeys.getBoolean("sounds.click.enabled"));
 
         YamlConfiguration sourceBanner = parse(
-                "source banner", source("startup-banner.yml"));
+                "source banner", forwardPort("startup-banner.yml", source("startup-banner.yml")));
         YamlConfiguration canonicalBanner = parse(
                 "canonical banner", productionTemplate("startup-banner.yml"));
         assertEquals(StartupBanner.decodeLines(sourceBanner),
