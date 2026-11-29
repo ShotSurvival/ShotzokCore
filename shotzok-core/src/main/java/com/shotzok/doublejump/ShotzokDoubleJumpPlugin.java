@@ -1,16 +1,11 @@
 package com.shotzok.doublejump;
 
+import com.shotzok.core.WorldEditSelection;
 import com.shotzok.core.OwnerConfigLoader;
 import com.shotzok.core.OwnerConfigProfile;
 import com.shotzok.core.WorldTravelConfigValidation;
 import com.shotzok.core.ShotzokCorePlugin;
 import com.shotzok.core.text.ConfigText;
-import com.sk89q.worldedit.IncompleteRegionException;
-import com.sk89q.worldedit.LocalSession;
-import com.sk89q.worldedit.WorldEdit;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.regions.Region;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -348,23 +343,14 @@ public final class ShotzokDoubleJumpPlugin implements Listener {
     }
 
     private boolean worldEditAvailable() {
-        return plugin.getServer().getPluginManager().isPluginEnabled("FastAsyncWorldEdit")
-                || plugin.getServer().getPluginManager().isPluginEnabled("WorldEdit");
+        return WorldEditSelection.available(plugin.getServer());
     }
 
     private Selection worldEditSelection(Player player) {
-        try {
-            com.sk89q.worldedit.entity.Player actor = BukkitAdapter.adapt(player);
-            LocalSession session = WorldEdit.getInstance().getSessionManager().get(actor);
-            Region region = session.getSelection(actor.getWorld());
-            BlockVector3 min = region.getMinimumPoint();
-            BlockVector3 max = region.getMaximumPoint();
-            World world = BukkitAdapter.adapt(region.getWorld());
-            String worldName = world == null ? player.getWorld().getName() : world.getName();
-            return new Selection(worldName, min.x(), min.y(), min.z(), max.x(), max.y(), max.z());
-        } catch (IncompleteRegionException | RuntimeException | LinkageError exception) {
-            return null;
-        }
+        WorldEditSelection selection = WorldEditSelection.of(player);
+        return selection == null ? null : new Selection(selection.world(),
+                selection.minX(), selection.minY(), selection.minZ(),
+                selection.maxX(), selection.maxY(), selection.maxZ());
     }
 
     private void publishActiveConfig() {

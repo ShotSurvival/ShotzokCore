@@ -1,12 +1,6 @@
 package com.shotzok.core;
 
 import com.shotzok.core.text.ConfigText;
-import com.sk89q.worldedit.IncompleteRegionException;
-import com.sk89q.worldedit.LocalSession;
-import com.sk89q.worldedit.WorldEdit;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.regions.Region;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -450,8 +444,7 @@ public final class ShotzokRtpPortalPlugin implements Listener, TabCompleter {
                     Map.of("world", targetWorldName));
             return;
         }
-        if (!plugin.getServer().getPluginManager().isPluginEnabled("FastAsyncWorldEdit")
-                && !plugin.getServer().getPluginManager().isPluginEnabled("WorldEdit")) {
+        if (!WorldEditSelection.available(plugin.getServer())) {
             portalMessage(player, "worldedit-missing", Map.of());
             return;
         }
@@ -539,27 +532,15 @@ public final class ShotzokRtpPortalPlugin implements Listener, TabCompleter {
     }
 
     private Selection worldEditSelection(Player player) {
-        try {
-            com.sk89q.worldedit.entity.Player actor = BukkitAdapter.adapt(player);
-            LocalSession session = WorldEdit.getInstance().getSessionManager().get(actor);
-            Region region = session.getSelection(actor.getWorld());
-            BlockVector3 minimum = region.getMinimumPoint();
-            BlockVector3 maximum = region.getMaximumPoint();
-            World world = BukkitAdapter.adapt(region.getWorld());
-            String worldName = world == null
-                    ? player.getWorld().getName()
-                    : world.getName();
-            return new Selection(
-                    worldName,
-                    minimum.x(),
-                    minimum.y(),
-                    minimum.z(),
-                    maximum.x(),
-                    maximum.y(),
-                    maximum.z());
-        } catch (IncompleteRegionException | RuntimeException | LinkageError exception) {
-            return null;
-        }
+        WorldEditSelection selection = WorldEditSelection.of(player);
+        return selection == null ? null : new Selection(
+                selection.world(),
+                selection.minX(),
+                selection.minY(),
+                selection.minZ(),
+                selection.maxX(),
+                selection.maxY(),
+                selection.maxZ());
     }
 
     private void listPortals(CommandSender sender) {
