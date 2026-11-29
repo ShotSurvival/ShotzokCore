@@ -52,6 +52,18 @@ The suite has about 2,600 tests and must stay fully green. The **Build** check r
 - **Anything that moves or deletes a player's items must fail closed.**
 - **Keep the docs current.** A behaviour change that leaves the docs describing the old behaviour is unfinished.
 
+## Making a release (maintainers)
+
+1. Through a pull request, set `version` in `shotzok-core/build.gradle` to the new version, add a CHANGELOG entry, and optionally add release notes as `.github/release-notes/v<version>.md`.
+2. After it is merged, tag that commit on `main` and push the tag:
+
+   ```bash
+   git tag -a v1.2.3 -m "ShotzokCore 1.2.3"
+   git push origin v1.2.3
+   ```
+
+3. The **Release** workflow checks that the tag matches the project version, runs the full build and tests, and publishes a GitHub Release with `ShotzokCore-<version>.jar` and its SHA-256 checksum. Without a notes file it uses GitHub's generated notes.
+
 ## Reporting security issues
 
 Please do not open a public issue for a security problem such as an item duplication exploit or an admin-panel bypass. Use GitHub's private vulnerability reporting on this repository instead (Security tab, then "Report a vulnerability").
