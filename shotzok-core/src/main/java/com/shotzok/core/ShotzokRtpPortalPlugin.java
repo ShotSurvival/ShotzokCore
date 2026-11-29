@@ -807,11 +807,11 @@ public final class ShotzokRtpPortalPlugin implements Listener, TabCompleter {
         if (yaml == null || !yaml.getBoolean(path + ".enabled", true)) {
             return;
         }
-        String configured = yaml.getString(path + ".sound", Sound.UI_BUTTON_CLICK.name());
+        String configured = yaml.getString(path + ".sound", "UI_BUTTON_CLICK");
         try {
             player.playSound(
                     player.getLocation(),
-                    Sound.valueOf(configured),
+                    com.shotzok.core.sound.ConfiguredSoundAdapter.byName(configured),
                     (float) yaml.getDouble(path + ".volume", 0.8D),
                     (float) yaml.getDouble(path + ".pitch", 1.0D));
         } catch (IllegalArgumentException exception) {

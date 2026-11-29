@@ -513,7 +513,7 @@ public final class DailyQuestService {
             return;
         }
         try {
-            Sound sound = Sound.valueOf(config.string(path + ".sound", "UI_BUTTON_CLICK"));
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(config.string(path + ".sound", "UI_BUTTON_CLICK"));
             player.playSound(player.getLocation(), sound, (float) config.decimal(path + ".volume", 1.0D), (float) config.decimal(path + ".pitch", 1.0D));
         } catch (IllegalArgumentException exception) {
             plugin.getLogger().warning("Invalid daily quest sound at " + path + ".");

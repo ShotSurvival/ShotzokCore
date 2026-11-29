@@ -5,7 +5,7 @@
 
 ShotzokCore is the custom Paper plugin that ran the ShotSurvival Minecraft server. It is a single plugin made of about 30 internal modules: navigation, menus, settings, travel, an internal Money economy with selling, an Auction House and bounties, Keys rewards, sell-earnings Challenges, reusable event presets, staff tools, reporting, and server integrations.
 
-Target server: Paper `1.21.11`, or a Paper fork such as Purpur.
+Target server: Paper `26.3`, or a Paper fork such as Purpur. For Minecraft 1.21.11, use ShotzokCore 1.0.1, the last release for that version.
 
 > **Status:** ShotSurvival closed on 25 October 2026. ShotzokCore is no longer running in production and is published here as open source under the GPL-3.0-or-later. It is provided as-is; issues and pull requests are welcome, but there is no support commitment. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -35,7 +35,7 @@ Major staff systems:
 
 ## Runtime Requirements
 
-- Paper 1.21.11 (or a fork such as Purpur) on Java 21 or newer.
+- Paper 26.3 (or a fork such as Purpur) on Java 25. Players on older or newer clients can join through ViaVersion and ViaBackwards.
 - Every integration below is declared optional in `paper-plugin.yml`, so the server will not refuse to load ShotzokCore without it, but the features that use a missing integration are unavailable or reduced. ShotSurvival always ran with all of them installed, so running without one is largely untested. Install at least LuckPerms and ExcellentEconomy.
 
 | Plugin | What ShotzokCore uses it for |
@@ -84,7 +84,7 @@ Restart the server after replacing the JAR. Do not use `/reload`, PlugMan or ano
 Requirements:
 
 - Gradle available as `gradle`. There is no Gradle wrapper.
-- A JDK 21 installation. The build uses a Gradle Java 21 toolchain, so Gradle must be able to find a JDK 21 even if Gradle itself runs on a newer Java.
+- A JDK 25 installation. The build uses a Gradle Java 25 toolchain, so Gradle must be able to find a JDK 25 even if Gradle itself runs on another Java.
 - No Minecraft server or plugin jars: every build dependency comes from Maven repositories.
 
 From the repository root:

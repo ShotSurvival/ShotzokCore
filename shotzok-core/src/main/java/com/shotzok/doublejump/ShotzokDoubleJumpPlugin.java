@@ -460,7 +460,7 @@ public final class ShotzokDoubleJumpPlugin implements Listener {
         if (config.getBoolean("effects.sound.enabled", true)) {
             String soundName = config.getString("effects.sound.sound", "ENTITY_BREEZE_JUMP");
             try {
-                Sound sound = Sound.valueOf(soundName);
+                Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
                 player.playSound(player.getLocation(), sound,
                         (float) config.getDouble("effects.sound.volume", 0.8D),
                         (float) config.getDouble("effects.sound.pitch", 1.15D));

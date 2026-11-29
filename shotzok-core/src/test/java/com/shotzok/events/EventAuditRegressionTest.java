@@ -257,8 +257,9 @@ class EventAuditRegressionTest {
         f.manager.onInteractAtEntity(at);
         assertTrue(at.isCancelled());
         PlayerArmorStandManipulateEvent manipulate = new PlayerArmorStandManipulateEvent(
-                f.player, stand, new ItemStack(org.bukkit.Material.DIAMOND_SWORD),
-                new ItemStack(org.bukkit.Material.AIR), EquipmentSlot.HEAD, EquipmentSlot.HAND);
+                // Real ItemStacks need a running server on Paper 26.x; the guard only reads the event.
+                f.player, stand, mock(ItemStack.class),
+                mock(ItemStack.class), EquipmentSlot.HEAD, EquipmentSlot.HAND);
         f.manager.onArmorStandManipulate(manipulate);
         assertTrue(manipulate.isCancelled());
     }

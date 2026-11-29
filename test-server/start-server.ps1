@@ -1,5 +1,5 @@
-# Local ShotzokCore test server (Purpur 1.21.11).
-# Requires Java 25 for current ExcellentEconomy.
+# Local ShotzokCore test server (Paper 26.3).
+# Requires Java 25.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $javaCandidates = @(
@@ -8,4 +8,4 @@ $javaCandidates = @(
 )
 $java = $javaCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $java) { $java = "java" }
-& $java -Xms1G -Xmx2G -jar purpur-1.21.11-2568.jar --nogui
+& $java -Xms1G -Xmx2G -jar server.jar --nogui

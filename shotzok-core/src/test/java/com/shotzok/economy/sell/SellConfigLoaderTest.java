@@ -164,7 +164,7 @@ class SellConfigLoaderTest {
             throws Exception {
         SellConfigLoader loader = generatedLoader();
         String old = Files.readString(loader.file(), StandardCharsets.UTF_8)
-                .replace("config-version: 2\n", "")
+                .replace("config-version: " + SellConfigLoader.LATEST_CONFIG_VERSION + "\n", "")
                 .replace("  SEA_PICKLE: \"3.00\"", "  SEA_PICKLE: \"7.00\"")
                 .replace("# SOUNDS", "# Owner comment stays\n# SOUNDS");
         old = removeSound(old, "history-page-next");
@@ -174,7 +174,7 @@ class SellConfigLoaderTest {
         SellConfig migrated = loader.load();
 
         String migratedRaw = Files.readString(loader.file(), StandardCharsets.UTF_8);
-        assertTrue(migratedRaw.contains("config-version: 2"));
+        assertTrue(migratedRaw.contains("config-version: " + SellConfigLoader.LATEST_CONFIG_VERSION));
         assertTrue(migratedRaw.contains("  history-page-next:"));
         assertTrue(migratedRaw.contains("  history-page-previous:"));
         assertTrue(migratedRaw.contains("# Owner comment stays"));
@@ -219,6 +219,41 @@ class SellConfigLoaderTest {
                 StandardCharsets.UTF_8);
         IOException malformedPrice = assertThrows(IOException.class, loader::load);
         assertTrue(malformedPrice.getMessage().contains("Invalid sell.yml price entry for " + material));
+    }
+
+    @Test
+    void versionTwoAddsMinecraft26ItemsWithBundledPricesAndKeepsOwnerPrices() throws Exception {
+        SellConfigLoader loader = generatedLoader();
+        String old = versionTwoWithoutMinecraft26Items(Files.readString(loader.file(), StandardCharsets.UTF_8))
+                .replace("  SEA_PICKLE: \"3.00\"", "  SEA_PICKLE: \"7.00\"");
+        assertFalse(old.contains("  POPLAR_LOG:"));
+        Files.writeString(loader.file(), old, StandardCharsets.UTF_8);
+
+        SellConfig migrated = loader.load();
+
+        String migratedRaw = Files.readString(loader.file(), StandardCharsets.UTF_8);
+        assertTrue(migratedRaw.contains("config-version: " + SellConfigLoader.LATEST_CONFIG_VERSION));
+        assertTrue(migratedRaw.contains(priceLine("POPLAR_LOG")));
+        assertTrue(migratedRaw.contains(priceLine("CINNABAR_BRICKS")));
+        assertEquals(MoneyAmount.parse("7.00"), migrated.prices().unitPrice(Material.SEA_PICKLE));
+        assertEquals(MoneyAmount.parse("30.00"), migrated.prices().unitPrice(Material.POPLAR_LOG));
+        try (var backups = Files.list(temporaryDirectory.resolve("backups").resolve("configs"))) {
+            assertTrue(backups.findAny().isPresent());
+        }
+    }
+
+    @Test
+    void versionTwoMigrationNeverRestoresAnOlderItemTheOwnerRemoved() throws Exception {
+        SellConfigLoader loader = generatedLoader();
+        String old = versionTwoWithoutMinecraft26Items(Files.readString(loader.file(), StandardCharsets.UTF_8))
+                .replace(priceLine("ACACIA_BOAT") + "\n", "");
+        Files.writeString(loader.file(), old, StandardCharsets.UTF_8);
+        byte[] before = Files.readAllBytes(loader.file());
+
+        IOException failure = assertThrows(IOException.class, loader::load);
+
+        assertTrue(failure.getMessage().contains("ACACIA_BOAT"), failure.getMessage());
+        assertArrayEquals(before, Files.readAllBytes(loader.file()));
     }
 
     @Test
@@ -381,8 +416,26 @@ class SellConfigLoaderTest {
                 .orElseThrow();
     }
 
-    private String priceLine(String material) {
-        return "  " + material + ": \"2.00\"";
+    /** The material's price line exactly as the bundled sell.yml ships it. */
+    private String priceLine(String material) throws IOException {
+        String template;
+        try (InputStream input = packagedTemplate()) {
+            template = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        java.util.regex.Matcher line = java.util.regex.Pattern.compile(
+                "(?m)^  " + java.util.regex.Pattern.quote(material) + ": \"[0-9.]+\"$").matcher(template);
+        assertTrue(line.find(), material + " has no bundled price");
+        return line.group();
+    }
+
+    /** A pre-26.x sell.yml: version 2 and none of the items Minecraft 26.x added. */
+    private String versionTwoWithoutMinecraft26Items(String current) {
+        String old = current.replace(
+                "config-version: " + SellConfigLoader.LATEST_CONFIG_VERSION + "\n", "config-version: 2\n");
+        for (String name : Minecraft26Items.ADDED) {
+            old = old.replaceFirst("(?m)^  " + name + ": \"[0-9.]+\"\\R", "");
+        }
+        return old;
     }
 
     private static String removeSound(String raw, String event) {

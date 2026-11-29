@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-29 - 2.0.0
+
+- ShotzokCore now targets Minecraft 26.x: Paper 26.3 on Java 25. It no longer runs on 1.21.11; use 1.0.1 there. Players on other client versions can still join through ViaVersion.
+- Minecraft 26.x added 153 items. The bundled `sell.yml` prices them like their closest existing item. `sell.yml` `config-version: 3` adds those items to an existing file before its prices are validated, so a 1.21.11 `sell.yml` keeps loading after the upgrade. It never restores a price the owner removed, and it backs the file up first.
+- Sounds named in config are now resolved through one helper, `ConfiguredSoundAdapter.byName`, instead of `Sound.valueOf` in 13 places. Paper has marked `valueOf` for removal.
+- `paper-plugin.yml` declares `api-version: "26.3"`, so older servers refuse the jar instead of loading it with missing items.
+- Build and CI use JDK 25, the Paper 26.3 API and Mockito 5.25. Tests follow Adventure 5's click-event API.
+
 ## 2026-11-29 - 1.0.1
 
 - The shipped configs no longer carry ShotSurvival's name, links or stream. Server names now read "Your Server" or "the server", the store, Discord and website links point to `example.com` placeholders, the Discord bot advertises `play.example.com`, and the "Shotzok is live" broadcast preset became a generic "We are live" one with a placeholder channel. Built-in fallback texts and command descriptions follow the same rule. Existing installations keep their own config files; only new installations get the placeholders.

@@ -18,7 +18,7 @@ class BroadcastTextTest {
         List<ClickEvent> clicks = clicks(typed, new ArrayList<>());
         assertEquals(1, clicks.size());
         assertEquals(ClickEvent.Action.OPEN_URL, clicks.getFirst().action());
-        assertEquals("https://shotsurvival.net/vote", clicks.getFirst().value());
+        assertEquals("https://shotsurvival.net/vote", ((ClickEvent.Payload.Text) clicks.getFirst().payload()).value());
     }
 
     @Test

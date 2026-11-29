@@ -2,7 +2,7 @@
 
 ShotzokCore is the combined Paper plugin written for the ShotSurvival Minecraft server, which closed on 25 October 2026; the code is now published as open source. One JAR owns the internal Money ledger, secure Sell flow, server menu, settings, homes, spawn, levels, sell-earnings Challenges, leaderboards, keyshop, profiles, rules, links, ranks, TPA, personal AFK rewards, Free Keys campaigns, PvP rewards, event presets and kits, regional double jump, reports, broadcasts, maintenance, moderation, administration, purchase notifications, RTP portals, and pause-menu integration. Daily Quests and the old item/kill/mining Challenge collector model are archived and no longer active.
 
-The target platform is Paper/Purpur `1.21.11`. The Java source targets Java `21` bytecode; the original server ran on Java `25` because some companion plugins required it. Newer supported Java clients receive Paper dialogs and vanilla Quick Actions; older, Bedrock, or unsupported clients receive chest-menu fallbacks where implemented.
+The target platform is Paper/Purpur `26.3` on Java `25`; the Java source targets Java `25` bytecode. ShotSurvival itself ran on 1.21.11, and ShotzokCore 1.0.1 is the last release for that version. Minecraft numbers releases by year since 26.1, so 26.x directly follows 1.21.11. Newer supported Java clients receive Paper dialogs and vanilla Quick Actions; older, Bedrock, or unsupported clients receive chest-menu fallbacks where implemented.
 
 The economy work was built in numbered phases (Phase 1 to Phase 8). Section names keep those phase numbers because the schema and config versions refer to them.
 
@@ -277,10 +277,21 @@ bypass that guard.
 
 `plugins/ShotzokCore/sell.yml` is a separate strict owner-facing file. On its
 first creation it receives one explicit quoted positive price for every Paper
-`1.21.11` `Material` where `isItem()` is true. The packaged template contains
+`Material` where `isItem()` is true on the running server. The packaged template contains
 the seed prices used on the original server; every unlisted material is generated
 at the explicit `$0.01` all-items-sellable fallback. Generation is alphabetical
 and happens only when `sell.yml` does not exist.
+
+Every item the server knows must have a price, or `sell.yml` fails to load.
+Minecraft 26.x added 153 items (listed in `Minecraft26Items`), so a file
+written for 1.21.11 cannot list them. `config-version: 3` migrates such a file
+before its prices are validated: it adds each of those items that is missing,
+at its bundled price, after the last existing price line, and writes a backup
+first. The bundled prices copy the closest existing item (poplar like oak,
+cinnabar and sulfur stone like tuff, slabs `0.25`, stairs `0.50`). Because
+those items did not exist before, the migration never restores a price an
+owner removed; a missing older item still stops the load with the usual
+message, and the owner's file is left untouched.
 
 After first creation, `prices` is owner-managed. Missing entries are not
 restored and later bundled seed changes are not applied. Missing, unknown,
@@ -1736,8 +1747,8 @@ claim. Focused tests now cover both.
 Prerequisites:
 
 - Gradle available as `gradle`
-- JDK 21 or newer for compilation (there is no Gradle wrapper)
-- Java 25 if you run the same companion plugin stack the original server used
+- JDK 25 for compilation (there is no Gradle wrapper)
+- Java 25 to run the server
 
 Run a clean build and all tests:
 
@@ -1799,8 +1810,8 @@ Path: `test-server`
 
 The repository ships only the start scripts and `README-LOCAL.txt` for this
 folder; it does not ship a server jar, worlds or plugin jars. The original
-local server ran `purpur-1.21.11-2568.jar`. Download a Paper or Purpur
-1.21.11 build yourself, accept the Minecraft EULA, and install the
+local server ran Purpur 1.21.11. Download a Paper or Purpur 26.3 build
+yourself, save it as `server.jar`, accept the Minecraft EULA, and install the
 integrations you need into `test-server/plugins/`.
 
 Support plugins used alongside ShotzokCore on the original server:

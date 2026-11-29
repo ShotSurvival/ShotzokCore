@@ -671,7 +671,7 @@ public final class ShotzokModPanelPlugin implements Listener, TabCompleter {
         }
         Sound sound;
         try {
-            sound = Sound.valueOf(config.getString(path + ".sound", Sound.UI_BUTTON_CLICK.name()));
+            sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(config.getString(path + ".sound", "UI_BUTTON_CLICK"));
         } catch (IllegalArgumentException exception) {
             return;
         }

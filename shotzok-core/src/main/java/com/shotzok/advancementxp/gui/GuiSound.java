@@ -17,7 +17,7 @@ public final class GuiSound {
         float volume = (float) config.decimal(path + ".volume", 1.0D);
         float pitch = (float) config.decimal(path + ".pitch", 1.0D);
         try {
-            Sound sound = Sound.valueOf(soundName);
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
             player.playSound(player.getLocation(), sound, volume, pitch);
         } catch (IllegalArgumentException ignored) {
             plugin.getLogger().warning("Invalid GUI sound in config at " + path + ".sound: " + soundName);

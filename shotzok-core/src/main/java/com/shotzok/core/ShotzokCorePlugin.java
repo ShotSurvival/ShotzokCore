@@ -1581,9 +1581,9 @@ public final class ShotzokCorePlugin extends JavaPlugin implements ShotzokSettin
         if (!settingsBoolean("purchase-notifications.sound.enabled", true)) {
             return;
         }
-        String soundName = settingsString("purchase-notifications.sound.sound", Sound.ENTITY_EXPERIENCE_ORB_PICKUP.name());
+        String soundName = settingsString("purchase-notifications.sound.sound", "ENTITY_EXPERIENCE_ORB_PICKUP");
         try {
-            Sound sound = Sound.valueOf(soundName);
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
             float volume = (float) settingsDouble("purchase-notifications.sound.volume", 0.7D);
             float pitch = (float) settingsDouble("purchase-notifications.sound.pitch", 1.35D);
             target.playSound(target.getLocation(), sound, volume, pitch);
