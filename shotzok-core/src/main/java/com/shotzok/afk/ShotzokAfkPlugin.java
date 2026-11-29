@@ -1,11 +1,6 @@
 package com.shotzok.afk;
 
-import com.sk89q.worldedit.IncompleteRegionException;
-import com.sk89q.worldedit.LocalSession;
-import com.sk89q.worldedit.WorldEdit;
-import com.sk89q.worldedit.bukkit.BukkitAdapter;
-import com.sk89q.worldedit.math.BlockVector3;
-import com.sk89q.worldedit.regions.Region;
+import com.shotzok.core.WorldEditSelection;
 import com.shotzok.core.OwnerConfigLoader;
 import com.shotzok.core.OwnerConfigProfile;
 import com.shotzok.core.ShotzokCorePlugin;
@@ -139,8 +134,7 @@ public final class ShotzokAfkPlugin implements Listener {
             message(player, "area-exists", Map.of("area", id));
             return true;
         }
-        if (!plugin.getServer().getPluginManager().isPluginEnabled("FastAsyncWorldEdit")
-                && !plugin.getServer().getPluginManager().isPluginEnabled("WorldEdit")) {
+        if (!WorldEditSelection.available(plugin.getServer())) {
             message(player, "area-worldedit-missing", Map.of());
             return true;
         }
@@ -311,29 +305,10 @@ public final class ShotzokAfkPlugin implements Listener {
     }
 
     private AreaSelection worldEditSelection(Player player) {
-        try {
-            return WorldEditSelection.read(player);
-        } catch (RuntimeException | LinkageError exception) {
-            return null;
-        }
-    }
-
-    /** Load WorldEdit classes only when an administrator actually creates an area. */
-    private static final class WorldEditSelection {
-        private static AreaSelection read(Player player) {
-        try {
-            com.sk89q.worldedit.entity.Player actor = BukkitAdapter.adapt(player);
-            LocalSession session = WorldEdit.getInstance().getSessionManager().get(actor);
-            Region region = session.getSelection(actor.getWorld());
-            BlockVector3 min = region.getMinimumPoint();
-            BlockVector3 max = region.getMaximumPoint();
-            org.bukkit.World world = BukkitAdapter.adapt(region.getWorld());
-            String worldName = world == null ? player.getWorld().getName() : world.getName();
-            return new AreaSelection(worldName, min.x(), min.y(), min.z(), max.x(), max.y(), max.z());
-        } catch (IncompleteRegionException exception) {
-            return null;
-        }
-        }
+        WorldEditSelection selection = WorldEditSelection.of(player);
+        return selection == null ? null : new AreaSelection(selection.world(),
+                selection.minX(), selection.minY(), selection.minZ(),
+                selection.maxX(), selection.maxY(), selection.maxZ());
     }
 
     private boolean saveAreaConfig(

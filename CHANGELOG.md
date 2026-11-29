@@ -6,6 +6,8 @@
 - Minecraft 26.x added 153 items. The bundled `sell.yml` prices them like their closest existing item. `sell.yml` `config-version: 3` adds those items to an existing file before its prices are validated, so a 1.21.11 `sell.yml` keeps loading after the upgrade. It never restores a price the owner removed, and it backs the file up first.
 - Sounds named in config are now resolved through one helper, `ConfiguredSoundAdapter.byName`, instead of `Sound.valueOf` in 13 places. Paper has marked `valueOf` for removal.
 - `paper-plugin.yml` declares `api-version: "26.3"`, so older servers refuse the jar instead of loading it with missing items.
+- WorldEdit really is optional now. RTP portals and double jump referenced WorldEdit classes directly, so ShotzokCore failed to enable on any server without WorldEdit or FastAsyncWorldEdit. All three selection readers (RTP portals, double jump, AFK areas) now share `WorldEditSelection`, which loads WorldEdit only when an administrator reads a selection.
+- On a fresh install, the first config loaded (the startup banner) no longer fails because `plugins/ShotzokCore/` does not exist yet: the shared config loader creates a missing data folder before writing a config's first copy.
 - Build and CI use JDK 25, the Paper 26.3 API and Mockito 5.25. Tests follow Adventure 5's click-event API.
 
 ## 2026-11-29 - 1.0.1

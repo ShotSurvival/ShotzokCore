@@ -293,6 +293,13 @@ public final class OwnerConfigLoader {
         } else {
             raw = bundledRaw();
         }
+        // On a fresh install the plugin's data folder may not exist yet,
+        // whichever config is loaded first. Create only a missing folder; the
+        // writer still refuses an existing symlink or non-directory parent.
+        Path parent = configFile.toAbsolutePath().normalize().getParent();
+        if (parent != null && Files.notExists(parent, LinkOption.NOFOLLOW_LINKS)) {
+            Files.createDirectories(parent);
+        }
         writeOperation.write(configFile, raw.getBytes(StandardCharsets.UTF_8));
         StrictYamlConfigLoader.LoadedYaml written =
                 StrictYamlConfigLoader.load(configFile);
