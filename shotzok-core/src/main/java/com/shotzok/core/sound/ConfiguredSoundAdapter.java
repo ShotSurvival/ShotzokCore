@@ -70,6 +70,20 @@ public final class ConfiguredSoundAdapter {
         }
     }
 
+    /**
+     * The one way to turn a configured sound name such as
+     * {@code UI_BUTTON_CLICK} into a {@link Sound}. It replaces
+     * {@code Sound.valueOf}, which Paper has marked for removal, and keeps
+     * the same contract: an unknown name throws {@link IllegalArgumentException}.
+     */
+    public static Sound byName(String identifier) {
+        try {
+            return sound(identifier);
+        } catch (ReflectiveOperationException | IllegalStateException exception) {
+            throw new IllegalArgumentException("Unknown sound: " + identifier, exception);
+        }
+    }
+
     private static Sound sound(String identifier)
             throws ReflectiveOperationException {
         String constant = identifier.trim().toUpperCase(Locale.ROOT);

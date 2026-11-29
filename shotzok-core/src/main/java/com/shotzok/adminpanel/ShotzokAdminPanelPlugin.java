@@ -893,7 +893,7 @@ public final class ShotzokAdminPanelPlugin implements Listener, TabCompleter {
             return;
         }
         try {
-            Sound sound = Sound.valueOf(config.getString(path + ".sound", Sound.UI_BUTTON_CLICK.name()));
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(config.getString(path + ".sound", "UI_BUTTON_CLICK"));
             player.playSound(player.getLocation(), sound, (float) config.getDouble(path + ".volume", 0.8D), (float) config.getDouble(path + ".pitch", 1.0D));
         } catch (IllegalArgumentException ignored) {
         }

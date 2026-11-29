@@ -365,7 +365,7 @@ public final class ShotzokSpawnPlugin implements Listener {
         }
         String soundName = config.getString(path + ".sound", "UI_BUTTON_CLICK");
         try {
-            Sound sound = Sound.valueOf(soundName);
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
             player.playSound(player.getLocation(), sound, (float) config.getDouble(path + ".volume", 1.0D), (float) config.getDouble(path + ".pitch", 1.0D));
         } catch (IllegalArgumentException exception) {
             getLogger().warning("Invalid spawn sound in config at " + path + ".sound: " + soundName);

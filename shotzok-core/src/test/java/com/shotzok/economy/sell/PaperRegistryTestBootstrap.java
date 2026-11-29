@@ -146,7 +146,7 @@ public final class PaperRegistryTestBootstrap {
 
     @SuppressWarnings("unchecked")
     private static Registry<?> dataComponentRegistry() {
-        Set<String> unvalued = Set.of("unbreakable", "intangible_projectile", "glider");
+        Set<String> unvalued = Set.of("unbreakable", "intangible_projectile", "glider", "waxed");
         ConcurrentHashMap<String, Object> components = new ConcurrentHashMap<>();
         return (Registry<?>) Proxy.newProxyInstance(
                 Registry.class.getClassLoader(),

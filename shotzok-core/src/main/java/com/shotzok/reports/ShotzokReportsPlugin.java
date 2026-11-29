@@ -562,7 +562,7 @@ public final class ShotzokReportsPlugin implements Listener {
     private void play(Player player, String path) {
         if (!config.getBoolean(path + ".enabled", true)) return;
         try {
-            player.playSound(player.getLocation(), Sound.valueOf(config.getString(path + ".sound", "UI_BUTTON_CLICK")),
+            player.playSound(player.getLocation(), com.shotzok.core.sound.ConfiguredSoundAdapter.byName(config.getString(path + ".sound", "UI_BUTTON_CLICK")),
                     (float) config.getDouble(path + ".volume", 0.8), (float) config.getDouble(path + ".pitch", 1.0));
         } catch (IllegalArgumentException ignored) { }
     }

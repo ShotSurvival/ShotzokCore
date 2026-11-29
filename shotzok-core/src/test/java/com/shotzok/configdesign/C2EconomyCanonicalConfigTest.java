@@ -1,5 +1,6 @@
 package com.shotzok.configdesign;
 
+import com.shotzok.economy.sell.Minecraft26Items;
 import static com.shotzok.configdesign.C1ConfigTestSupport.leaves;
 import static com.shotzok.configdesign.C1ConfigTestSupport.parse;
 import static com.shotzok.configdesign.C1ConfigTestSupport.productionTemplate;
@@ -70,7 +71,10 @@ class C2EconomyCanonicalConfigTest {
                 canonicalizeLegacySounds(expected);
             }
             if (name.equals("sell.yml")) {
-                expected.set("config-version", 2);
+                // Version 3 adds prices for the items Minecraft 26.x
+                // introduced; every older price stays fixture-exact.
+                expected.set("config-version", 3);
+                Minecraft26Items.ADDED.forEach(item -> canonical.set("prices." + item, null));
                 // Sell History and the worth-projection controls are deliberate
                 // post-C2 additive surfaces. Keep the immutable production
                 // fixture authoritative for every older leaf.
@@ -103,9 +107,17 @@ class C2EconomyCanonicalConfigTest {
         YamlConfiguration source = parse("C2 source sell", source("sell.yml"));
         YamlConfiguration canonical = parse("C2 canonical sell", productionTemplate("sell.yml"));
         ConfigurationSection sourcePrices = source.getConfigurationSection("prices");
-        ConfigurationSection canonicalPrices = canonical.getConfigurationSection("prices");
-        assertEquals(new LinkedHashSet<>(sourcePrices.getKeys(false)),
-                new LinkedHashSet<>(canonicalPrices.getKeys(false)));
+        // The shipped catalogue is the fixture's catalogue plus exactly the
+        // items Minecraft 26.x added; none of those existed in the fixture.
+        java.util.Set<String> expectedKeys = new java.util.TreeSet<>(sourcePrices.getKeys(false));
+        assertTrue(java.util.Collections.disjoint(expectedKeys, Minecraft26Items.ADDED));
+        expectedKeys.addAll(Minecraft26Items.ADDED);
+        assertEquals(expectedKeys,
+                new java.util.TreeSet<>(canonical.getConfigurationSection("prices").getKeys(false)));
+        Minecraft26Items.ADDED.forEach(item -> {
+            assertTrue(canonical.isString("prices." + item), item);
+            canonical.set("prices." + item, null);
+        });
         assertEquals(subtree(source, "prices"), subtree(canonical, "prices"));
         assertEquals("250000.00", canonical.getString("prices.DRAGON_EGG"));
         assertEquals("10000.00", canonical.getString("prices.ELYTRA"));

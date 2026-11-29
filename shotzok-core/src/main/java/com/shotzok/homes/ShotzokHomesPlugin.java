@@ -686,7 +686,7 @@ public final class ShotzokHomesPlugin implements Listener {
         String soundName = getConfig().getString(path + ".sound", "UI_BUTTON_CLICK");
         Sound sound;
         try {
-            sound = Sound.valueOf(soundName);
+            sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
         } catch (IllegalArgumentException exception) {
             getLogger().warning("Invalid homes sound in config at " + path + ".sound: " + soundName);
             return;

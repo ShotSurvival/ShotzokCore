@@ -79,7 +79,7 @@ public final class FeedbackService {
 
     private void playSound(Player player, String soundName) {
         try {
-            Sound sound = Sound.valueOf(soundName);
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(soundName);
             player.playSound(player.getLocation(), sound, 1.0F, 1.0F);
         } catch (IllegalArgumentException ignored) {
             plugin.getLogger().warning("Invalid level-up sound in config: " + soundName);

@@ -1,5 +1,6 @@
 package com.shotzok.discord;
 
+import net.kyori.adventure.text.event.ClickEvent;
 import com.shotzok.core.StrictYamlConfigLoader;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -29,7 +30,7 @@ class DiscordUnlinkCommandTest {
             bot.command(player, new String[]{"unlink"});
             var message = ArgumentCaptor.forClass(Component.class);
             verify(player).sendMessage(message.capture());
-            String[] confirmation = message.getValue().clickEvent().value().substring("/discord ".length()).split(" ");
+            String[] confirmation = ((ClickEvent.Payload.Text) message.getValue().clickEvent().payload()).value().substring("/discord ".length()).split(" ");
 
             bot.command(other, confirmation);
             assertEquals(DiscordStoreTest.USER, bot.store.discord(id).get());

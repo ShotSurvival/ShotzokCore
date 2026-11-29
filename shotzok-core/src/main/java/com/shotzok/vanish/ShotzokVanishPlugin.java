@@ -995,7 +995,7 @@ public final class ShotzokVanishPlugin implements Listener {
             return;
         }
         try {
-            Sound sound = Sound.valueOf(config.getString(path + ".sound", "UI_BUTTON_CLICK"));
+            Sound sound = com.shotzok.core.sound.ConfiguredSoundAdapter.byName(config.getString(path + ".sound", "UI_BUTTON_CLICK"));
             player.playSound(player.getLocation(), sound,
                     (float) config.getDouble(path + ".volume", 0.8D),
                     (float) config.getDouble(path + ".pitch", 1D));

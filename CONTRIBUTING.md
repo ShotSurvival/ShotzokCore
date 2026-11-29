@@ -31,7 +31,7 @@ Contributions are accepted under the same terms as the project: the GNU General 
 
 ## Build and test
 
-You need a JDK 21 and Gradle (there is no Gradle wrapper; use a system `gradle`, version 9 or later). The build downloads every dependency from Maven repositories; no Minecraft server or plugin jars are needed to build or test.
+You need a JDK 25 and Gradle (there is no Gradle wrapper; use a system `gradle`, version 9 or later). The build downloads every dependency from Maven repositories; no Minecraft server or plugin jars are needed to build or test.
 
 ```bash
 gradle :shotzok-core:test

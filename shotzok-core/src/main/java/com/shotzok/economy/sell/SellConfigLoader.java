@@ -39,7 +39,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 /** Strict owner-facing sell config. Existing catalogues are never auto-filled. */
 public final class SellConfigLoader {
     public static final String RESOURCE_NAME = "sell.yml";
-    static final int LATEST_CONFIG_VERSION = 2;
+    static final int LATEST_CONFIG_VERSION = 3;
     private static final MoneyAmount FALLBACK_UNIT_PRICE = MoneyAmount.ofCents(1L);
     private static final Pattern PRICE_LINE = Pattern.compile("^  ([A-Z0-9_]+): \"([0-9]+(?:\\.[0-9]{1,2})?)\"\\s*$");
     private static final Pattern MAPPING_LINE = Pattern.compile("^  ([^#][^:]*):.*$");
@@ -60,23 +60,17 @@ public final class SellConfigLoader {
             throw new IOException("sell.yml must be a regular, non-symbolic file.");
         }
         StrictYamlConfigLoader.LoadedYaml loaded = StrictYamlConfigLoader.load(file);
-        String raw = loaded.raw();
-        YamlConfiguration yaml = loaded.yaml();
-        SellPriceSnapshot prices = parsePrices(raw);
-        SellConfig decoded = decode(yaml, prices);
-        int version = yaml.isInt("config-version")
-                ? yaml.getInt("config-version") : 1;
+        int version = loaded.yaml().isInt("config-version")
+                ? loaded.yaml().getInt("config-version") : 1;
         if (version < 1 || version > LATEST_CONFIG_VERSION) {
             throw new IOException("Unsupported sell.yml config-version: " + version);
         }
+        // Migrate before validating prices: a pre-26.x file cannot list the
+        // items 26.x added, and the migration is what adds them.
         if (version < LATEST_CONFIG_VERSION) {
             loaded = migrate(loaded);
-            raw = loaded.raw();
-            yaml = loaded.yaml();
-            prices = parsePrices(raw);
-            decoded = decode(yaml, prices);
         }
-        return decoded;
+        return decode(loaded.yaml(), parsePrices(loaded.raw()));
     }
 
     private SellConfig decode(
@@ -124,6 +118,7 @@ public final class SellConfigLoader {
                 migrated = appendDefaultSound(migrated, defaultsRaw, event);
             }
         }
+        migrated = addMinecraft26Prices(migrated, defaultsRaw);
         migrated = setVersion(migrated, LATEST_CONFIG_VERSION);
         StrictYamlConfigLoader.LoadedYaml prepared = StrictYamlConfigLoader.parse(
                 "migrated sell.yml", migrated);
@@ -155,6 +150,73 @@ public final class SellConfigLoader {
             }
             throw failure;
         }
+    }
+
+    /**
+     * Adds a price for each item Minecraft 26.x introduced that this server
+     * knows and the owner's file does not list yet. These items could not be
+     * in a pre-26.x file, so nothing an owner removed is restored. Prices come
+     * from the bundled sell.yml; new lines go after the last existing price.
+     */
+    private static String addMinecraft26Prices(String ownerRaw, String defaultsRaw)
+            throws IOException {
+        Map<String, String> bundled = new TreeMap<>();
+        boolean inDefaults = false;
+        for (String line : defaultsRaw.split("\\R", -1)) {
+            if (!inDefaults) {
+                inDefaults = line.equals("prices:");
+                continue;
+            }
+            Matcher matcher = PRICE_LINE.matcher(line);
+            if (matcher.matches()) {
+                bundled.put(matcher.group(1), matcher.group(2));
+            }
+        }
+        Set<String> serverItems = new HashSet<>();
+        for (Material material : itemMaterials()) {
+            serverItems.add(material.name());
+        }
+
+        String lineEnding = lineEnding(ownerRaw);
+        Matcher pricesHeader = Pattern.compile("(?m)^prices:(?:\\r\\n|\\r|\\n)").matcher(ownerRaw);
+        if (!pricesHeader.find()) {
+            throw new IOException("Missing sell.yml prices mapping.");
+        }
+        Set<String> listed = new HashSet<>();
+        int insertAt = pricesHeader.end();
+        int position = pricesHeader.end();
+        Matcher lines = Pattern.compile("(?m)^(.*)(?:\\r\\n|\\r|\\n|\\z)").matcher(ownerRaw);
+        while (position < ownerRaw.length() && lines.find(position) && lines.end() > position) {
+            String line = lines.group(1);
+            if (!line.isBlank() && !line.stripLeading().startsWith("#")) {
+                if (!line.startsWith("  ")) {
+                    break;
+                }
+                Matcher price = PRICE_LINE.matcher(line);
+                if (price.matches()) {
+                    listed.add(price.group(1));
+                }
+                insertAt = lines.end();
+            }
+            position = lines.end();
+        }
+
+        StringBuilder added = new StringBuilder();
+        for (String name : new java.util.TreeSet<>(Minecraft26Items.ADDED)) {
+            if (!serverItems.contains(name) || listed.contains(name)) {
+                continue;
+            }
+            String price = bundled.getOrDefault(name, FALLBACK_UNIT_PRICE.format());
+            added.append("  ").append(name).append(": \"").append(price).append('"').append(lineEnding);
+        }
+        if (added.isEmpty()) {
+            return ownerRaw;
+        }
+        String before = ownerRaw.substring(0, insertAt);
+        if (!before.endsWith("\n") && !before.endsWith("\r")) {
+            before += lineEnding;
+        }
+        return before + added + ownerRaw.substring(insertAt);
     }
 
     private static String appendDefaultSound(

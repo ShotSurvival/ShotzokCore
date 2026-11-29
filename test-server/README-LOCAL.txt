@@ -3,23 +3,22 @@ SHOTZOKCORE LOCAL TEST SERVER
 
 Purpose
 -------
-This folder is the home of a local Purpur 1.21.11 server for testing the
+This folder is the home of a local Paper 26.3 server for testing the
 ShotzokCore plugin and its integrations. In the repository it contains only the
 launch scripts (start-server.ps1, start-server.bat) and this guide. The server
 jar, plugin jars, worlds and player data are not included; you add them
 yourself, and .gitignore keeps them out of Git.
 
 Address:  localhost:25565
-Server:   purpur-1.21.11-2568.jar (the name the launch scripts expect)
-Runtime:  Java 21 or newer for ShotzokCore. The original test stack used
-          Java 25 because its ExcellentEconomy version required it.
+Server:   server.jar (the name the launch scripts expect)
+Runtime:  Java 25
 
 
 FIRST-TIME SETUP
 ----------------
-1. Download Purpur 1.21.11 build 2568 from https://purpurmc.org and save it in
-   this folder as purpur-1.21.11-2568.jar. To use another build, or Paper,
-   change the jar name in both launch scripts.
+1. Download a Paper 26.3 build from https://papermc.io/downloads/paper (or a
+   Purpur 26.3 build from https://purpurmc.org) and save it in this folder as
+   server.jar.
 2. Create a plugins/ folder here and add the integrations you want (see
    INTEGRATIONS below). Install at least LuckPerms and ExcellentEconomy.
 3. Build ShotzokCore and copy it to plugins/ShotzokCore.jar (see BUILD AND
@@ -44,9 +43,9 @@ Both scripts look for a JDK 25 in C:\Program Files\Java\jdk-25 and in the
 Eclipse Adoptium folder, then fall back to the java on your PATH. Edit them if
 your Java is elsewhere. On Linux or macOS, run the equivalent command yourself:
 
-  java -Xms1G -Xmx2G -jar purpur-1.21.11-2568.jar --nogui
+  java -Xms1G -Xmx2G -jar server.jar --nogui
 
-Wait for Purpur's "Done" line before joining. Stop the server with:
+Wait for the server's "Done" line before joining. Stop the server with:
 
   stop
 

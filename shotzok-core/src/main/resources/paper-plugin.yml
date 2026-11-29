@@ -2,7 +2,7 @@ name: ShotzokCore
 version: ${version}
 main: com.shotzok.core.ShotzokCorePlugin
 bootstrapper: com.shotzok.pausemenu.ShotzokPauseMenuBootstrap
-api-version: "1.21"
+api-version: "26.3"
 author: Shotzok
 description: "Core Shotzok server features: settings, menu, homes, Key rewards, moderation, and events."
 dependencies:
