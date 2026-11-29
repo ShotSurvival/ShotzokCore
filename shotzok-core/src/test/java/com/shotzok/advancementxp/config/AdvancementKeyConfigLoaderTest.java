@@ -250,6 +250,51 @@ class AdvancementKeyConfigLoaderTest {
     }
 
     @Test
+    void freshInstallWritesTheBundledTableWhenNeitherConfigExists() throws Exception {
+        Path active = activeFile();
+        Path legacy = legacyFile();
+        byte[] bundled = resource("advancement-keys.yml");
+        List<String> warnings = new ArrayList<>();
+
+        AdvancementKeyConfigLoader.LoadedConfig loaded = new AdvancementKeyConfigLoader(
+                active, legacy, warnings::add, () -> bundled.clone()).loadInitial();
+
+        assertTrue(loaded.rewards().enabled(), String.valueOf(warnings));
+        assertFalse(loaded.converted());
+        assertEquals(2, loaded.rewards().keysFor("minecraft:story/mine_stone"));
+        assertArrayEquals(bundled, Files.readAllBytes(active));
+        assertFalse(Files.exists(legacy));
+        assertTrue(warnings.isEmpty(), String.valueOf(warnings));
+    }
+
+    @Test
+    void liveLegacyTableStillWinsOverTheBundledDefault() throws Exception {
+        Path active = activeFile();
+        Path legacy = legacyFile();
+        Files.writeString(legacy, legacyYaml("\n"), StandardCharsets.UTF_8);
+
+        AdvancementKeyConfigLoader.LoadedConfig loaded = new AdvancementKeyConfigLoader(
+                active, legacy, ignored -> { }, () -> resource("advancement-keys.yml")).loadInitial();
+
+        assertTrue(loaded.converted());
+        assertTrue(loaded.rewards().enabled());
+    }
+
+    @Test
+    void invalidBundledDefaultFailsClosedWithoutWriting() {
+        Path active = activeFile();
+        List<String> warnings = new ArrayList<>();
+
+        AdvancementKeyConfigLoader.LoadedConfig loaded = new AdvancementKeyConfigLoader(
+                active, legacyFile(), warnings::add,
+                () -> "advancement-keys:\n  rewards: {}\n".getBytes(StandardCharsets.UTF_8)).loadInitial();
+
+        assertFalse(loaded.rewards().enabled());
+        assertFalse(Files.exists(active));
+        assertEquals(1, warnings.size());
+    }
+
+    @Test
     void validActiveConfigTakesPrecedenceOverMalformedLegacySource()
             throws Exception {
         Path active = activeFile();

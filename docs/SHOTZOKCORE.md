@@ -1849,7 +1849,7 @@ Main config files:
 - `settings.yml` - `/menu`, `/settings`, scoreboard preference defaults.
 - `homes.yml` - homes GUI, limits, locked home upsell, teleport timing.
 - `spawn.yml` - `/spawn` location, warmup, cooldowns.
-- `advancement-keys.yml` - active Advancement Key rewards and ignored advancements. It is created once from the preserved legacy XP table using `max(1, round(XP / 10))`.
+- `advancement-keys.yml` - active Advancement Key rewards and ignored advancements. When it is missing, it is created once: from a live legacy `advancement-xp.yml` using `max(1, round(XP / 10))` if one exists, otherwise (a fresh install) from the reviewed table bundled in the JAR.
 - `advancement-xp.yml` / `advancement-xp-messages.yml` - preserved legacy owner configuration; no active Level or Rebirth product reads these rewards.
 - `leaderboards.yml` - leaderboard menu colors/text/items.
 - `keyshop.yml` - tag colors, suffixes/tags, gear, prices.
@@ -3031,9 +3031,11 @@ from disk after a crash - is treated as a manual hold. If a chain itself stops
 on a manual hold, any advancements still queued are named in a `SECURITY` log
 line for manual review instead of being dropped silently. Advancements are not
 rescanned on join, so nothing already done before rewards existed is paid
-retroactively. `advancement-keys.yml` is generated from the existing
-legacy XP reward table with `max(1, round(XP / 10))`; the default 25 XP therefore
-becomes 3 Keys. The existing `rewarded-advancements` set is reused, so already
+retroactively. On an upgrade, `advancement-keys.yml` is generated from the
+existing legacy XP reward table with `max(1, round(XP / 10))`; the default 25 XP
+therefore becomes 3 Keys. A fresh install has no legacy table, so it gets the
+reviewed table bundled in the JAR instead; that table is validated before it is
+written, and an existing active table is never replaced. The existing `rewarded-advancements` set is reused, so already
 rewarded advancements never receive a retroactive second payout.
 
 Advancements earned inside a managed event world, or while the player still

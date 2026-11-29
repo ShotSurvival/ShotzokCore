@@ -10,8 +10,9 @@ configuration.
 
 A fresh installation does not need the package: on first start the JAR creates
 its config files from its bundled defaults, which tests keep byte-identical to
-`production-configs/`. The one exception is `advancement-keys.yml`, which is not
-bundled; the plugin generates it from `advancement-xp.yml`.
+`production-configs/`. `advancement-keys.yml` is a special case: an existing
+active table is always kept, a live `advancement-xp.yml` from an older install is
+converted, and only a fresh install gets the bundled table.
 
 ## Prerequisites
 

@@ -8,7 +8,7 @@ import static com.shotzok.configdesign.C1ConfigTestSupport.sha256;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,8 +79,13 @@ class C3ProgressionCanonicalConfigTest {
             normalizeExpected(name, expected);
             assertEquals(leaves(expected), leaves(canonical), name);
         }
-        assertNull(getClass().getClassLoader()
-                .getResource("advancement-keys.yml"));
+        // Since 2.0.0 the reviewed active table is bundled for fresh installs
+        // (an existing table or a live legacy XP table still wins), and the
+        // bundled copy is byte-identical to the production one.
+        try (var bundled = getClass().getClassLoader().getResourceAsStream("advancement-keys.yml")) {
+            assertNotNull(bundled);
+            assertArrayEquals(productionTemplate("advancement-keys.yml"), bundled.readAllBytes());
+        }
     }
 
     @Test

@@ -17,6 +17,7 @@ public final class AdvancementKeyConfigLoader {
     private final Path legacyFile;
     private final Consumer<String> warning;
     private final WriteOperation writeOperation;
+    private final BundledDefault bundledDefault;
     private LoadedConfig active = LoadedConfig.disabled();
 
     public AdvancementKeyConfigLoader(
@@ -24,7 +25,21 @@ public final class AdvancementKeyConfigLoader {
             Path legacyFile,
             Consumer<String> warning
     ) {
-        this(activeFile, legacyFile, warning, AtomicConfigWriter::write);
+        this(activeFile, legacyFile, warning, AtomicConfigWriter::write, () -> null);
+    }
+
+    /**
+     * @param bundledDefault the reviewed advancement-keys.yml shipped in the
+     *     JAR, used only on a fresh install where neither an active table nor
+     *     a live legacy XP table exists; returns {@code null} when absent
+     */
+    public AdvancementKeyConfigLoader(
+            Path activeFile,
+            Path legacyFile,
+            Consumer<String> warning,
+            BundledDefault bundledDefault
+    ) {
+        this(activeFile, legacyFile, warning, AtomicConfigWriter::write, bundledDefault);
     }
 
     AdvancementKeyConfigLoader(
@@ -33,6 +48,17 @@ public final class AdvancementKeyConfigLoader {
             Consumer<String> warning,
             WriteOperation writeOperation
     ) {
+        this(activeFile, legacyFile, warning, writeOperation, () -> null);
+    }
+
+    AdvancementKeyConfigLoader(
+            Path activeFile,
+            Path legacyFile,
+            Consumer<String> warning,
+            WriteOperation writeOperation,
+            BundledDefault bundledDefault
+    ) {
+        this.bundledDefault = Objects.requireNonNull(bundledDefault, "bundledDefault");
         this.activeFile = Objects.requireNonNull(activeFile, "activeFile")
                 .toAbsolutePath()
                 .normalize();
@@ -83,8 +109,7 @@ public final class AdvancementKeyConfigLoader {
             return loadActive();
         }
         if (!Files.exists(legacyFile, LinkOption.NOFOLLOW_LINKS)) {
-            throw new IOException(
-                    "Neither an active nor a live legacy reward config exists.");
+            return installBundledDefault();
         }
 
         StrictYamlConfigLoader.LoadedYaml legacy =
@@ -105,6 +130,29 @@ public final class AdvancementKeyConfigLoader {
         return new LoadedConfig(validated.yaml(), activeRewards, true);
     }
 
+    /**
+     * Fresh install: no active table and no legacy XP table to convert. The
+     * reviewed bundled table is validated before it is written, so a broken
+     * JAR still fails closed with rewards disabled.
+     */
+    private LoadedConfig installBundledDefault() throws IOException {
+        byte[] bundled = bundledDefault.read();
+        if (bundled == null) {
+            throw new IOException(
+                    "Neither an active nor a live legacy reward config exists.");
+        }
+        StrictYamlConfigLoader.LoadedYaml validated = StrictYamlConfigLoader.parse(
+                "bundled advancement-keys.yml",
+                new String(bundled, StandardCharsets.UTF_8));
+        AdvancementKeyRewards rewards = AdvancementKeyRewards.fromActive(validated.yaml());
+        Path parent = activeFile.getParent();
+        if (parent != null && Files.notExists(parent, LinkOption.NOFOLLOW_LINKS)) {
+            Files.createDirectories(parent);
+        }
+        writeOperation.write(activeFile, bundled);
+        return new LoadedConfig(validated.yaml(), rewards, false);
+    }
+
     private LoadedConfig loadActive() throws IOException {
         StrictYamlConfigLoader.LoadedYaml loaded =
                 StrictYamlConfigLoader.load(activeFile);
@@ -122,6 +170,12 @@ public final class AdvancementKeyConfigLoader {
         return singleLine.length() <= 240
                 ? singleLine
                 : singleLine.substring(0, 240) + "...";
+    }
+
+    /** Reads the bundled default table; returns {@code null} when it is absent. */
+    @FunctionalInterface
+    public interface BundledDefault {
+        byte[] read() throws IOException;
     }
 
     public record LoadedConfig(

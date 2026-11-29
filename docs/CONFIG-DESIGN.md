@@ -205,9 +205,11 @@ authorities. `advancement-keys.yml` is the active owner reward table. When it is
 absent, the strict loader reads the preserved `advancement-xp.yml` once and
 creates the active table with `max(1, round(XP / 10))`; it never overwrites or
 deletes the legacy source. `advancement-xp-messages.yml` remains a separate
-legacy scalar/list message surface. No bundled `advancement-keys.yml` exists, so
-the reviewed configuration language does not change first-install selection or
-reactivate the retired Level/Rebirth product. These files use preserved-owner
+legacy scalar/list message surface. Since 2.0.0 the reviewed `advancement-keys.yml`
+is also bundled, but only as the last choice: an existing active table wins, then
+a live legacy XP table is converted, and only a fresh install with neither gets
+the bundled table. It holds Key rewards only and does not reactivate the retired
+Level/Rebirth product. These files use preserved-owner
 wording rather than an `OWNER-MANAGED` label because they do not use an
 `OwnerConfigProfile` merge.
 
