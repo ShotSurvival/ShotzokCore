@@ -52,7 +52,7 @@ final class ConfigTextTest {
         if (component.clickEvent() != null || component.hoverEvent() != null
                 || component.insertion() != null
                 || component instanceof net.kyori.adventure.text.SelectorComponent
-                || component instanceof net.kyori.adventure.text.NBTComponent<?>) {
+                || component instanceof net.kyori.adventure.text.NBTComponent) {
             return true;
         }
         return component.children().stream().anyMatch(ConfigTextTest::hasInteractivity);

@@ -38,7 +38,7 @@ gradle :shotzok-core:test
 gradle :shotzok-core:build
 ```
 
-The suite has about 2,600 tests and must stay fully green. The **Build** check runs the same build on every pull request and attaches the test report when it fails. The plugin JAR ends up in `shotzok-core/build/libs/`. To try it in game, see [test-server/README-LOCAL.txt](test-server/README-LOCAL.txt).
+The suite has about 2,600 tests and must stay fully green. The build compiles against the oldest supported Paper API (26.1.2); to check a newer release, run `gradle :shotzok-core:test -PpaperApi=26.3.build.265-stable`. The **Build** check runs the same build on every pull request and attaches the test report when it fails. The plugin JAR ends up in `shotzok-core/build/libs/`. To try it in game, see [test-server/README-LOCAL.txt](test-server/README-LOCAL.txt).
 
 ## Before you open a pull request
 
