@@ -1,5 +1,8 @@
 # ShotzokCore
 
+[![Build](https://github.com/ShotSurvival/ShotzokCore/actions/workflows/build.yml/badge.svg)](https://github.com/ShotSurvival/ShotzokCore/actions/workflows/build.yml)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 ShotzokCore is the custom Paper plugin that ran the ShotSurvival Minecraft server. It is a single plugin made of about 30 internal modules: navigation, menus, settings, travel, an internal Money economy with selling, an Auction House and bounties, Keys rewards, sell-earnings Challenges, reusable event presets, staff tools, reporting, and server integrations.
 
 Target server: Paper `1.21.11`, or a Paper fork such as Purpur.

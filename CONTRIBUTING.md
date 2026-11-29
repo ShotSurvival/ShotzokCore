@@ -38,7 +38,7 @@ gradle :shotzok-core:test
 gradle :shotzok-core:build
 ```
 
-The suite has about 2,600 tests and must stay fully green. The plugin JAR ends up in `shotzok-core/build/libs/`. To try it in game, see [test-server/README-LOCAL.txt](test-server/README-LOCAL.txt).
+The suite has about 2,600 tests and must stay fully green. The **Build** check runs the same build on every pull request and attaches the test report when it fails. The plugin JAR ends up in `shotzok-core/build/libs/`. To try it in game, see [test-server/README-LOCAL.txt](test-server/README-LOCAL.txt).
 
 ## Before you open a pull request
 
