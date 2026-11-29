@@ -1,0 +1,154 @@
+# ============================================================
+# SHOTZOKCORE - ADVANCEMENT KEYS
+# ============================================================
+# Formatting: use & colors, &#RRGGBB hex, or MiniMessage per string; never mix syntaxes in one string.
+# Placeholders such as %keys% are replaced literally and cannot inject formatting.
+# Message text "" sends nothing; delivery DISABLED explicitly disables the message.
+# No public reload command is registered; changes apply after a full restart.
+# Preserved owner data: active reward IDs and ignore entries are never merged from defaults.
+
+# ------------------------------------------------------------
+# METADATA AND GENERAL
+# ------------------------------------------------------------
+schema-version: 1
+
+# ------------------------------------------------------------
+# GENERAL
+# ------------------------------------------------------------
+settings:
+  default-advancement-keys: 3
+  ignore-advancements:
+    - minecraft:recipes/
+
+  # ------------------------------------------------------------
+  # ACTIVE ADVANCEMENT REWARDS
+  # ------------------------------------------------------------
+  # Map a complete advancement ID to the exact number of Keys awarded.
+  # Example: minecraft:story/mine_stone: 2
+advancement-keys:
+  rewards:
+    minecraft:story/mine_stone: 2
+    minecraft:story/upgrade_tools: 2
+    minecraft:story/smelt_iron: 3
+    minecraft:story/obtain_armor: 3
+    minecraft:story/lava_bucket: 4
+    minecraft:story/iron_tools: 4
+    minecraft:story/deflect_arrow: 4
+    minecraft:story/form_obsidian: 5
+    minecraft:story/mine_diamond: 6
+    minecraft:story/enter_the_nether: 8
+    minecraft:story/shiny_gear: 8
+    minecraft:story/enchant_item: 6
+    minecraft:story/cure_zombie_villager: 15
+    minecraft:story/follow_ender_eye: 10
+    minecraft:story/enter_the_end: 15
+    minecraft:nether/return_to_sender: 10
+    minecraft:nether/find_bastion: 8
+    minecraft:nether/obtain_ancient_debris: 15
+    minecraft:nether/fast_travel: 12
+    minecraft:nether/find_fortress: 8
+    minecraft:nether/obtain_crying_obsidian: 8
+    minecraft:nether/distract_piglin: 6
+    minecraft:nether/ride_strider: 8
+    minecraft:nether/uneasy_alliance: 25
+    minecraft:nether/loot_bastion: 9
+    minecraft:nether/use_lodestone: 9
+    minecraft:nether/netherite_armor: 50
+    minecraft:nether/get_wither_skull: 15
+    minecraft:nether/obtain_blaze_rod: 9
+    minecraft:nether/charge_respawn_anchor: 10
+    minecraft:nether/ride_strider_in_overworld_lava: 20
+    minecraft:nether/explore_nether: 35
+    minecraft:nether/summon_wither: 20
+    minecraft:nether/brew_potion: 8
+    minecraft:nether/create_beacon: 25
+    minecraft:nether/all_potions: 40
+    minecraft:nether/create_full_beacon: 35
+    minecraft:nether/all_effects: 60
+    minecraft:end/kill_dragon: 30
+    minecraft:end/dragon_egg: 20
+    minecraft:end/enter_end_gateway: 12
+    minecraft:end/respawn_dragon: 30
+    minecraft:end/dragon_breath: 12
+    minecraft:end/find_end_city: 15
+    minecraft:end/elytra: 25
+    minecraft:end/levitate: 35
+    minecraft:adventure/kill_a_mob: 3
+    minecraft:adventure/sleep_in_bed: 2
+    minecraft:adventure/shoot_arrow: 3
+    minecraft:adventure/trade: 4
+    minecraft:adventure/honey_block_slide: 5
+    minecraft:adventure/ol_betsy: 4
+    minecraft:adventure/throw_trident: 8
+    minecraft:adventure/sniper_duel: 12
+    minecraft:adventure/bullseye: 15
+    minecraft:adventure/summon_iron_golem: 8
+    minecraft:adventure/totem_of_undying: 15
+    minecraft:adventure/voluntary_exile: 10
+    minecraft:adventure/hero_of_the_village: 25
+    minecraft:adventure/whos_the_pillager_now: 6
+    minecraft:adventure/two_birds_one_arrow: 12
+    minecraft:adventure/arbalistic: 40
+    minecraft:adventure/very_very_frightening: 25
+    minecraft:adventure/lightning_rod_with_villager_no_fire: 25
+    minecraft:adventure/spyglass_at_parrot: 6
+    minecraft:adventure/spyglass_at_ghast: 10
+    minecraft:adventure/spyglass_at_dragon: 20
+    minecraft:adventure/fall_from_world_height: 10
+    minecraft:adventure/kill_mob_near_sculk_catalyst: 8
+    minecraft:adventure/avoid_vibration: 6
+    minecraft:adventure/salvage_sherd: 12
+    minecraft:adventure/craft_decorated_pot_using_only_sherds: 15
+    minecraft:adventure/read_power_of_chiseled_bookshelf: 6
+    minecraft:adventure/play_jukebox_in_meadows: 8
+    minecraft:adventure/walk_on_powder_snow_with_leather_boots: 6
+    minecraft:adventure/trade_at_world_height: 20
+    minecraft:adventure/adventuring_time: 50
+    minecraft:adventure/kill_all_mobs: 50
+    minecraft:adventure/trim_with_any_armor_pattern: 6
+    minecraft:adventure/trim_with_all_exclusive_armor_patterns: 45
+    minecraft:adventure/minecraft_trials_edition: 8
+    minecraft:adventure/under_lock_and_key: 12
+    minecraft:adventure/revaulting: 30
+    minecraft:adventure/blowback: 15
+    minecraft:adventure/who_needs_rockets: 10
+    minecraft:adventure/crafters_crafting_crafters: 8
+    minecraft:adventure/lighten_up: 8
+    minecraft:adventure/overoverkill: 40
+    minecraft:adventure/heart_transplanter: 12
+    minecraft:husbandry/plant_seed: 2
+    minecraft:husbandry/breed_an_animal: 3
+    minecraft:husbandry/tame_an_animal: 3
+    minecraft:husbandry/fishy_business: 4
+    minecraft:husbandry/safely_harvest_honey: 6
+    minecraft:husbandry/silk_touch_nest: 8
+    minecraft:husbandry/make_a_sign_glow: 4
+    minecraft:husbandry/ride_a_boat_with_a_goat: 10
+    minecraft:husbandry/wax_on: 5
+    minecraft:husbandry/wax_off: 5
+    minecraft:husbandry/tactical_fishing: 6
+    minecraft:husbandry/axolotl_in_a_bucket: 10
+    minecraft:husbandry/kill_axolotl_target: 12
+    minecraft:husbandry/tadpole_in_a_bucket: 10
+    minecraft:husbandry/leash_all_frog_variants: 20
+    minecraft:husbandry/froglights: 30
+    minecraft:husbandry/balanced_diet: 40
+    minecraft:husbandry/obtain_netherite_hoe: 35
+    minecraft:husbandry/bred_all_animals: 50
+    minecraft:husbandry/complete_catalogue: 25
+    minecraft:husbandry/allay_deliver_item_to_player: 12
+    minecraft:husbandry/allay_deliver_cake_to_note_block: 15
+    minecraft:husbandry/obtain_sniffer_egg: 20
+    minecraft:husbandry/feed_snifflet: 12
+    minecraft:husbandry/plant_any_sniffer_seed: 10
+    minecraft:husbandry/repair_wolf_armor: 10
+    minecraft:husbandry/remove_wolf_armor: 6
+    minecraft:husbandry/whole_pack: 40
+
+# ------------------------------------------------------------
+# MESSAGES
+# ------------------------------------------------------------
+messages:
+  advancement-reward:
+    text: "&a+%keys% Keys &7for completing an advancement!"
+    delivery: ACTION_BAR

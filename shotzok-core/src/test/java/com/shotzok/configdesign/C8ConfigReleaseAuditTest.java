@@ -85,7 +85,6 @@ final class C8ConfigReleaseAuditTest {
         assertEquals(new HashSet<>(EXPECTED_FILES), actualProduction);
 
         Set<String> expectedResources = new HashSet<>(EXPECTED_FILES);
-        expectedResources.remove("advancement-keys.yml");
         expectedResources.add("paper-plugin.yml");
         assertEquals(expectedResources, fileNames(resources));
 

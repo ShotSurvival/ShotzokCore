@@ -110,7 +110,12 @@ public final class AdvancementXpPlugin {
         this.keyConfigLoader = new AdvancementKeyConfigLoader(
                 configFile.toPath(),
                 legacyConfigFile.toPath(),
-                message -> getLogger().severe(message));
+                message -> getLogger().severe(message),
+                () -> {
+                    try (java.io.InputStream input = plugin.getResource(CONFIG_RESOURCE)) {
+                        return input == null ? null : input.readAllBytes();
+                    }
+                });
         AdvancementKeyConfigLoader.LoadedConfig keyConfig =
                 keyConfigLoader.loadInitial();
         this.config = keyConfig.yaml();

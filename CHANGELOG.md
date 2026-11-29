@@ -7,6 +7,7 @@
 - Sounds named in config are now resolved through one helper, `ConfiguredSoundAdapter.byName`, instead of `Sound.valueOf` in 13 places. Paper has marked `valueOf` for removal.
 - `paper-plugin.yml` declares `api-version: "26.3"`, so older servers refuse the jar instead of loading it with missing items.
 - WorldEdit really is optional now. RTP portals and double jump referenced WorldEdit classes directly, so ShotzokCore failed to enable on any server without WorldEdit or FastAsyncWorldEdit. All three selection readers (RTP portals, double jump, AFK areas) now share `WorldEditSelection`, which loads WorldEdit only when an administrator reads a selection.
+- A fresh install now gets working Advancement Key rewards. `advancement-keys.yml` was never bundled, so a new server logged an ERROR and kept the rewards off. The reviewed table is now in the JAR and used only when neither an active table nor a live legacy `advancement-xp.yml` exists; existing tables and the legacy conversion behave as before.
 - On a fresh install, the first config loaded (the startup banner) no longer fails because `plugins/ShotzokCore/` does not exist yet: the shared config loader creates a missing data folder before writing a config's first copy.
 - Build and CI use JDK 25, the Paper 26.3 API and Mockito 5.25. Tests follow Adventure 5's click-event API.
 
