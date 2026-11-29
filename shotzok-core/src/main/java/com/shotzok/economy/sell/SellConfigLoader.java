@@ -153,8 +153,9 @@ public final class SellConfigLoader {
     }
 
     /**
-     * Adds a price for each item Minecraft 26.x introduced that this server
-     * knows and the owner's file does not list yet. These items could not be
+     * Adds a price for each item Minecraft 26.x introduced that the owner's
+     * file does not list yet, including items from a newer 26.x release than
+     * the one this server runs (loading skips those until the server has them). These items could not be
      * in a pre-26.x file, so nothing an owner removed is restored. Prices come
      * from the bundled sell.yml; new lines go after the last existing price.
      */
@@ -172,11 +173,6 @@ public final class SellConfigLoader {
                 bundled.put(matcher.group(1), matcher.group(2));
             }
         }
-        Set<String> serverItems = new HashSet<>();
-        for (Material material : itemMaterials()) {
-            serverItems.add(material.name());
-        }
-
         String lineEnding = lineEnding(ownerRaw);
         Matcher pricesHeader = Pattern.compile("(?m)^prices:(?:\\r\\n|\\r|\\n)").matcher(ownerRaw);
         if (!pricesHeader.find()) {
@@ -203,7 +199,7 @@ public final class SellConfigLoader {
 
         StringBuilder added = new StringBuilder();
         for (String name : new java.util.TreeSet<>(Minecraft26Items.ADDED)) {
-            if (!serverItems.contains(name) || listed.contains(name)) {
+            if (listed.contains(name)) {
                 continue;
             }
             String price = bundled.getOrDefault(name, FALLBACK_UNIT_PRICE.format());
@@ -335,12 +331,18 @@ public final class SellConfigLoader {
                 .replace('\r', '\n');
         InitialCatalogueTemplate initial = parseInitialCatalogueTemplate(normalized);
         StringBuilder generated = new StringBuilder(initial.prefix());
-        itemMaterials().stream().sorted(Comparator.comparing(Material::name))
-                .forEach(material -> generated.append("  ")
-                        .append(material.name())
-                        .append(": \"")
-                        .append(initial.seedPrices().getOrDefault(material, FALLBACK_UNIT_PRICE).format())
-                        .append("\"\n"));
+        // Every item this server has, plus the bundled prices of 26.x items a
+        // newer release adds, so updating the server later needs no new prices.
+        Map<String, String> entries = new TreeMap<>(initial.laterItemPrices());
+        for (Material material : itemMaterials()) {
+            entries.put(material.name(),
+                    initial.seedPrices().getOrDefault(material, FALLBACK_UNIT_PRICE).format());
+        }
+        entries.forEach((name, price) -> generated.append("  ")
+                .append(name)
+                .append(": \"")
+                .append(price)
+                .append("\"\n"));
         atomicWrite(file, generated.toString().getBytes(StandardCharsets.UTF_8));
     }
 
@@ -368,6 +370,7 @@ public final class SellConfigLoader {
             allowed.put(material.name(), material);
         }
         EnumMap<Material, MoneyAmount> seedPrices = new EnumMap<>(Material.class);
+        Map<String, String> laterItemPrices = new TreeMap<>();
         for (int index = pricesLine + 1; index < lines.size(); index++) {
             String line = lines.get(index);
             if (line.isBlank() || line.stripLeading().startsWith("#")) {
@@ -383,6 +386,12 @@ public final class SellConfigLoader {
                         "Invalid packaged sell.yml default price entry: " + line.strip() + ".");
             }
             Material material = allowed.get(matcher.group(1));
+            if (material == null && Minecraft26Items.ADDED.contains(matcher.group(1))) {
+                // An item from a newer 26.x release: keep its price in the
+                // generated file so a later server update finds it there.
+                laterItemPrices.put(matcher.group(1), matcher.group(2));
+                continue;
+            }
             if (material == null) {
                 throw new IOException(
                         "Unknown or non-item packaged sell.yml material price: "
@@ -407,7 +416,7 @@ public final class SellConfigLoader {
         }
 
         String prefix = String.join("\n", lines.subList(0, pricesLine + 1)) + "\n";
-        return new InitialCatalogueTemplate(prefix, Map.copyOf(seedPrices));
+        return new InitialCatalogueTemplate(prefix, Map.copyOf(seedPrices), Map.copyOf(laterItemPrices));
     }
 
     private SellPriceSnapshot parsePrices(String raw) throws IOException {
@@ -453,6 +462,10 @@ public final class SellConfigLoader {
                 throw new IOException("Duplicate sell.yml material price: " + name);
             }
             Material material = required.get(name);
+            if (material == null && Minecraft26Items.ADDED.contains(name)) {
+                // Priced for a newer 26.x release than this server runs.
+                continue;
+            }
             if (material == null) {
                 throw new IOException("Unknown or non-item sell.yml material price: " + name);
             }
@@ -535,7 +548,8 @@ public final class SellConfigLoader {
 
     private record InitialCatalogueTemplate(
             String prefix,
-            Map<Material, MoneyAmount> seedPrices
+            Map<Material, MoneyAmount> seedPrices,
+            Map<String, String> laterItemPrices
     ) {}
 
     private static boolean requiredBoolean(YamlConfiguration yaml, String path) throws IOException {

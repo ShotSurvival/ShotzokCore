@@ -3,7 +3,7 @@ SHOTZOKCORE LOCAL TEST SERVER
 
 Purpose
 -------
-This folder is the home of a local Paper 26.3 server for testing the
+This folder is the home of a local Paper 26.x server for testing the
 ShotzokCore plugin and its integrations. In the repository it contains only the
 launch scripts (start-server.ps1, start-server.bat) and this guide. The server
 jar, plugin jars, worlds and player data are not included; you add them
@@ -16,8 +16,8 @@ Runtime:  Java 25
 
 FIRST-TIME SETUP
 ----------------
-1. Download a Paper 26.3 build from https://papermc.io/downloads/paper (or a
-   Purpur 26.3 build from https://purpurmc.org) and save it in this folder as
+1. Download a Paper 26.1, 26.2 or 26.3 build from https://papermc.io/downloads/paper
+   (or a Purpur build from https://purpurmc.org) and save it in this folder as
    server.jar.
 2. Create a plugins/ folder here and add the integrations you want (see
    INTEGRATIONS below). Install at least LuckPerms and ExcellentEconomy.

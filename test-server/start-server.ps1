@@ -1,4 +1,4 @@
-# Local ShotzokCore test server (Paper 26.3).
+# Local ShotzokCore test server (Paper 26.x).
 # Requires Java 25.
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot

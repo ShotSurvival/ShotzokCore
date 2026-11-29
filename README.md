@@ -5,7 +5,7 @@
 
 ShotzokCore is the custom Paper plugin that ran the ShotSurvival Minecraft server. It is a single plugin made of about 30 internal modules: navigation, menus, settings, travel, an internal Money economy with selling, an Auction House and bounties, Keys rewards, sell-earnings Challenges, reusable event presets, staff tools, reporting, and server integrations.
 
-Target server: Paper `26.3`, or a Paper fork such as Purpur. For Minecraft 1.21.11, use ShotzokCore 1.0.1, the last release for that version.
+Target server: Paper `26.1` to `26.3`, or a Paper fork such as Purpur. For Minecraft 1.21.11, use ShotzokCore 1.0.1, the last release for that version.
 
 > **Status:** ShotSurvival closed on 25 October 2026. ShotzokCore is no longer running in production and is published here as open source under the GPL-3.0-or-later. It is provided as-is; issues and pull requests are welcome, but there is no support commitment. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -35,7 +35,7 @@ Major staff systems:
 
 ## Runtime Requirements
 
-- Paper 26.3 (or a fork such as Purpur) on Java 25. Players on older or newer clients can join through ViaVersion and ViaBackwards.
+- Paper 26.1, 26.2 or 26.3 (or a fork such as Purpur) on Java 25. Players on older or newer clients can join through ViaVersion and ViaBackwards.
 - Every integration below is declared optional in `paper-plugin.yml`, so the server will not refuse to load ShotzokCore without it, but the features that use a missing integration are unavailable or reduced. ShotSurvival always ran with all of them installed, so running without one is largely untested. Install at least LuckPerms and ExcellentEconomy.
 
 | Plugin | What ShotzokCore uses it for |

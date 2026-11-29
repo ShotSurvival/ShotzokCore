@@ -2,7 +2,7 @@
 
 ShotzokCore is the combined Paper plugin written for the ShotSurvival Minecraft server, which closed on 25 October 2026; the code is now published as open source. One JAR owns the internal Money ledger, secure Sell flow, server menu, settings, homes, spawn, levels, sell-earnings Challenges, leaderboards, keyshop, profiles, rules, links, ranks, TPA, personal AFK rewards, Free Keys campaigns, PvP rewards, event presets and kits, regional double jump, reports, broadcasts, maintenance, moderation, administration, purchase notifications, RTP portals, and pause-menu integration. Daily Quests and the old item/kill/mining Challenge collector model are archived and no longer active.
 
-The target platform is Paper/Purpur `26.3` on Java `25`; the Java source targets Java `25` bytecode. ShotSurvival itself ran on 1.21.11, and ShotzokCore 1.0.1 is the last release for that version. Minecraft numbers releases by year since 26.1, so 26.x directly follows 1.21.11. Newer supported Java clients receive Paper dialogs and vanilla Quick Actions; older, Bedrock, or unsupported clients receive chest-menu fallbacks where implemented.
+The target platform is Paper/Purpur `26.1` to `26.3` on Java `25`. The build compiles against the oldest, 26.1.2, so newer API cannot creep in; the Java source targets Java `25` bytecode. ShotSurvival itself ran on 1.21.11, and ShotzokCore 1.0.1 is the last release for that version. Minecraft numbers releases by year since 26.1, so 26.x directly follows 1.21.11. Newer supported Java clients receive Paper dialogs and vanilla Quick Actions; older, Bedrock, or unsupported clients receive chest-menu fallbacks where implemented.
 
 The economy work was built in numbered phases (Phase 1 to Phase 8). Section names keep those phase numbers because the schema and config versions refer to them.
 
@@ -292,6 +292,11 @@ cinnabar and sulfur stone like tuff, slabs `0.25`, stairs `0.50`). Because
 those items did not exist before, the migration never restores a price an
 owner removed; a missing older item still stops the load with the usual
 message, and the owner's file is left untouched.
+
+The file holds prices for all 153 items whichever 26.x release the server
+runs, so updating from 26.1 to 26.3 needs no new prices. Loading skips a
+price for a `Minecraft26Items` item that this release does not have yet;
+any other unknown name, such as a typo, still stops the load.
 
 After first creation, `prices` is owner-managed. Missing entries are not
 restored and later bundled seed changes are not applied. Missing, unknown,
@@ -1810,7 +1815,7 @@ Path: `test-server`
 
 The repository ships only the start scripts and `README-LOCAL.txt` for this
 folder; it does not ship a server jar, worlds or plugin jars. The original
-local server ran Purpur 1.21.11. Download a Paper or Purpur 26.3 build
+local server ran Purpur 1.21.11. Download a Paper or Purpur 26.x build
 yourself, save it as `server.jar`, accept the Minecraft EULA, and install the
 integrations you need into `test-server/plugins/`.
 

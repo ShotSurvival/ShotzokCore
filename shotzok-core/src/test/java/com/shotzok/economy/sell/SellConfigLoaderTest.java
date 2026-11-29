@@ -74,11 +74,11 @@ class SellConfigLoaderTest {
                         "  [A-Z0-9_]+: \"[0-9]+(?:\\.[0-9]{1,2})?\""))
                 .map(line -> line.substring(2, line.indexOf(':')))
                 .toList();
-        List<String> expectedMaterialNames = required.stream()
-                .map(Material::name)
-                .sorted()
-                .toList();
-        assertEquals(expectedMaterialNames, generatedMaterialNames);
+        // Every item this server has, plus every 26.x item (some may belong
+        // to a newer release than this API), once each and alphabetically.
+        java.util.TreeSet<String> expectedMaterialNames = new java.util.TreeSet<>(Minecraft26Items.ADDED);
+        required.forEach(material -> expectedMaterialNames.add(material.name()));
+        assertEquals(List.copyOf(expectedMaterialNames), generatedMaterialNames);
     }
 
     @Test
@@ -236,10 +236,25 @@ class SellConfigLoaderTest {
         assertTrue(migratedRaw.contains(priceLine("POPLAR_LOG")));
         assertTrue(migratedRaw.contains(priceLine("CINNABAR_BRICKS")));
         assertEquals(MoneyAmount.parse("7.00"), migrated.prices().unitPrice(Material.SEA_PICKLE));
-        assertEquals(MoneyAmount.parse("30.00"), migrated.prices().unitPrice(Material.POPLAR_LOG));
+        // GOLDEN_DANDELION is the one 26.x item every supported release has;
+        // POPLAR_LOG and CINNABAR_BRICKS are written even where this API
+        // does not have them yet, so a later server update finds them.
+        assertEquals(MoneyAmount.parse("0.25"), migrated.prices().unitPrice(Material.GOLDEN_DANDELION));
         try (var backups = Files.list(temporaryDirectory.resolve("backups").resolve("configs"))) {
             assertTrue(backups.findAny().isPresent());
         }
+    }
+
+    @Test
+    void freshCatalogueKeepsBundledPricesForEveryMinecraft26Item() throws Exception {
+        SellConfigLoader loader = generatedLoader();
+        String generated = Files.readString(loader.file(), StandardCharsets.UTF_8);
+
+        for (String item : Minecraft26Items.ADDED) {
+            assertTrue(generated.contains(priceLine(item) + "\n"), item);
+        }
+        // The file loads on this API whether or not it has every 26.x item.
+        assertEquals(SellConfigLoader.itemMaterials().size(), loader.load().prices().unitPrices().size());
     }
 
     @Test

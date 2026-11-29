@@ -11,6 +11,10 @@ java {
     }
 }
 
+// Compile against the oldest supported Paper so the plugin cannot use newer
+// API by accident. Check another release with -PpaperApi=<version>.
+def paperApi = findProperty("paperApi") ?: "26.1.2.build.74-stable"
+
 configurations {
     sqliteBundle
     discordBundle
@@ -25,7 +29,7 @@ dependencies {
         exclude module: "tink"
         exclude group: "org.slf4j"
     }
-    compileOnly "io.papermc.paper:paper-api:26.3.build.265-stable"
+    compileOnly "io.papermc.paper:paper-api:${paperApi}"
     compileOnly "me.clip:placeholderapi:2.11.6"
     compileOnly "com.sk89q.worldedit:worldedit-bukkit:7.3.0"
     compileOnly "com.github.retrooper:packetevents-spigot:2.13.0"
@@ -37,7 +41,7 @@ dependencies {
         transitive = false
     }
 
-    testImplementation "io.papermc.paper:paper-api:26.3.build.265-stable"
+    testImplementation "io.papermc.paper:paper-api:${paperApi}"
     testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation "org.mockito:mockito-core:5.25.0"
