@@ -40,8 +40,31 @@ in a modified version.
 THIRD-PARTY COMPONENTS
 ----------------------
 
-The built plugin JAR bundles these libraries, each under the Apache License 2.0:
-JDA, Jackson, OkHttp, the Kotlin standard library and sqlite-jdbc.
+The built plugin JAR bundles these libraries. Each remains under its own
+license; all of them are compatible with the GNU GPL version 3.
+
+Apache License 2.0 (text in META-INF/LICENSE inside the JAR):
+  - JDA (net.dv8tion:JDA)
+  - Jackson core, databind and annotations (com.fasterxml.jackson.core)
+  - OkHttp and Okio (com.squareup.okhttp3, com.squareup.okio)
+  - nv-websocket-client (com.neovisionaries)
+  - Kotlin standard library and JetBrains annotations (org.jetbrains)
+  - Apache Commons Collections (org.apache.commons:commons-collections4)
+    Copyright 2001-2026 The Apache Software Foundation. This product
+    includes software developed at The Apache Software Foundation
+    (https://www.apache.org/).
+  - sqlite-jdbc (org.xerial), which also contains code under a BSD-style
+    license (Copyright (c) 2006, David Crawshaw) and SQLite itself, which is
+    in the public domain
+
+GNU Lesser General Public License 2.1 (text in licenses/LGPL-2.1.txt, and
+META-INF/LICENSE-LGPL-2.1.txt inside the JAR):
+  - Trove (net.sf.trove4j:core), a dependency of JDA. Its source code is
+    available from Maven Central as net.sf.trove4j:core:3.1.0 (sources JAR).
+
+MIT License (texts in META-INF inside the JAR), included in Jackson core:
+  - FastDoubleParser, Copyright (c) 2024 Werner Randelshofer
+  - Schubfach, Copyright 2018-2020 Raffaello Giulietti
 
 The Paper, PlaceholderAPI, WorldEdit, PacketEvents, LuckPerms and LiteBans APIs
 are used at compile time only and are not redistributed.
