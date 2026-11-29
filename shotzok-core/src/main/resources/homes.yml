@@ -156,7 +156,7 @@ messages:
 locked-homes:
   enabled: true
   display-slots: 5
-  store-link: https://store.shotsurvival.net
+  store-link: https://example.com/store
   chat-message: "&7Unlock more homes with &#0077FFSurvival+ rank &7{storelink}"
   actionbar: "&aLink sent in chat"
   dialog-label: "&cLOCKED"

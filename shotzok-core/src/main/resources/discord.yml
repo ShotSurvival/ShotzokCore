@@ -20,7 +20,7 @@ token: ""
 # Optional fallback when token is empty; set to "" to disable the fallback.
 token-environment-variable: "SHOTSURVIVAL_DISCORD_TOKEN"
 guild-id: ""
-server-address: "shotsurvival.net"
+server-address: "play.example.com"
 channels:
   reports: ""
   bugs: ""
@@ -73,7 +73,7 @@ role-sync:
 # PRESENTATION
 # ------------------------------------------------------------
 presence:
-  playable: "shotsurvival.net"
+  playable: "play.example.com"
   maintenance: "Server is in maintenance"
   restarting: "Server restarting..."
   starting: "Server starting..."
@@ -82,25 +82,25 @@ style:
   colour: "#80FF00"
   warning-colour: "#FFF000"
   closed-colour: "#747F8D"
-  footer: "ShotSurvival • %id%"
+  footer: "Your Server • %id%"
 # Startup and maintenance-off use playable. No announcements for player-count changes.
 status:
   playable:
     colour: "#80FF00"
     title: "Server Online"
-    description: "ShotSurvival is online. You can join now!"
+    description: "The server is online. You can join now!"
   maintenance:
     colour: "#3498DB"
     title: "Maintenance Enabled"
-    description: "ShotSurvival is undergoing maintenance. We will let you know when you can join again."
+    description: "The server is undergoing maintenance. We will let you know when you can join again."
   restarting:
     colour: "#FFF000"
     title: "Server Restarting"
-    description: "ShotSurvival is restarting. Please reconnect once the server is back online."
+    description: "The server is restarting. Please reconnect once the server is back online."
   stopping:
     colour: "#FF5555"
     title: "Server Offline"
-    description: "ShotSurvival is shutting down. We will let you know when the server is back online."
+    description: "The server is shutting down. We will let you know when the server is back online."
 labels:
   none: "None"
   unavailable: "Unavailable"
@@ -244,7 +244,7 @@ embeds:
     fields:
       keys: {name: "Keys", value: "%keys%", inline: true}
   server:
-    title: "ShotSurvival"
+    title: "Your Server"
     description: "%state%"
     fields:
       address: {name: "Join", value: "%address%", inline: true}
@@ -273,8 +273,8 @@ embeds:
     title: "Your Reports & Bugs"
     description: "%entries%"
   help:
-    title: "ShotSurvival • Help"
-    description: "Use /discord link in Minecraft, click to copy your five-letter code, then use /link here. That's it!\n\n/profile me • /profile player • /profile user\n/balance • /keys • /server • /online\n/top • /events • /auction • /watch • /notifications • /myreports\nRight-click a message → Apps → Report message\nStaff: /staff\n\nJoin: shotsurvival.net"
+    title: "Your Server • Help"
+    description: "Use /discord link in Minecraft, click to copy your five-letter code, then use /link here. That's it!\n\n/profile me • /profile player • /profile user\n/balance • /keys • /server • /online\n/top • /events • /auction • /watch • /notifications • /myreports\nRight-click a message → Apps → Report message\nStaff: /staff\n\nJoin: play.example.com"
   case:
     title: "%type% • %id%"
     description: "%summary%"
@@ -318,7 +318,7 @@ messages:
   invalid-search: "This auction search is invalid. Use item names or the search filters available in /ah."
   cancelled: "Cancelled."
   expired: "This interaction expired. Open the command again."
-  guild-only: "Use this command in the ShotSurvival Discord server."
+  guild-only: "Use this command in the server's Discord."
   invalid-recipient: "Enter the exact name of a known Minecraft recipient."
   cash-rejected: "The cash action was not confirmed (%reason%). Check the case history before trying again."
   loading: "Loading the latest data. Use Refresh in a moment."

@@ -114,11 +114,11 @@ final class DiscordRoleSync {
                 if (!stillLinked || !bot.usable()) { request(); return CompletableFuture.completedFuture(null); }
                 if (present) return CompletableFuture.completedFuture(null);
                 // Atomic individual-role endpoints preserve unrelated concurrent role changes.
-                return guild.addRoleToMember(member, role).reason("ShotSurvival LuckPerms role sync").submit();
+                return guild.addRoleToMember(member, role).reason("LuckPerms role sync").submit();
             });
         }
         CompletableFuture<Void> remove = present ? guild.removeRoleFromMember(member, role)
-                .reason("ShotSurvival rank expired, removed or account unlinked").submit() : CompletableFuture.completedFuture(null);
+                .reason("Rank expired, removed or account unlinked").submit() : CompletableFuture.completedFuture(null);
         return remove.thenCompose(ignored -> bot.store.forgetRole(guild.getId(), member.getId(), id));
     }
 

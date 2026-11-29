@@ -1,5 +1,6 @@
 package com.shotzok.updatebook;
 
+import static com.shotzok.configdesign.NeutralDefaults.forwardPort;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -36,9 +37,10 @@ class UpdateBookCanonicalConfigTest {
         while (!Files.isDirectory(root.resolve("production-configs"))) {
             root = root.getParent();
         }
-        assertArrayEquals(fixture,
+        byte[] shipped = forwardPort("update-book.yml", fixture);
+        assertArrayEquals(shipped,
                 Files.readAllBytes(root.resolve("production-configs/update-book.yml")));
-        assertArrayEquals(fixture, Files.readAllBytes(
+        assertArrayEquals(shipped, Files.readAllBytes(
                 root.resolve("shotzok-core/src/main/resources/update-book.yml")));
     }
 

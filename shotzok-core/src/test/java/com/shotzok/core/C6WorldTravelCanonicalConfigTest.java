@@ -1,5 +1,6 @@
 package com.shotzok.core;
 
+import static com.shotzok.configdesign.NeutralDefaults.forwardPort;
 import static com.shotzok.configdesign.C1ConfigTestSupport.leaves;
 import static com.shotzok.configdesign.C1ConfigTestSupport.parse;
 import static com.shotzok.configdesign.C1ConfigTestSupport.productionTemplate;
@@ -54,7 +55,7 @@ class C6WorldTravelCanonicalConfigTest {
             String name = entry.getKey();
             byte[] source = source(name);
             assertEquals(entry.getValue(), sha256(source), name);
-            YamlConfiguration expected = parse("C6 source " + name, source);
+            YamlConfiguration expected = parse("C6 source " + name, forwardPort(name, source));
             if (name.equals("rtp-portals.yml")) {
                 canonicalizeRtpCenterExclusion(expected);
             }
@@ -134,7 +135,7 @@ class C6WorldTravelCanonicalConfigTest {
                 .getFirst().get("homes"));
         assertEquals(List.of(10, 11, 12, 13, 14),
                 homes.getIntegerList("fallback-gui.home-slots"));
-        assertEquals("https://store.shotsurvival.net",
+        assertEquals("https://example.com/store",
                 homes.getString("locked-homes.store-link"));
 
         YamlConfiguration rtp = parse("rtp", productionTemplate("rtp-portals.yml"));

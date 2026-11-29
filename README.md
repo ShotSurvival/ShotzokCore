@@ -9,7 +9,7 @@ Target server: Paper `1.21.11`, or a Paper fork such as Purpur.
 
 > **Status:** ShotSurvival closed on 25 October 2026. ShotzokCore is no longer running in production and is published here as open source under the GPL-3.0-or-later. It is provided as-is; issues and pull requests are welcome, but there is no support commitment. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The plugin was written for one server, so its shipped configs, texts and links are ShotSurvival's. Everything players see is configurable YAML, but expect to rewrite branding, links, ranks and prices before you run it yourself.
+The plugin was written for one server. Since 1.0.1 the shipped configs use neutral placeholders ("Your Server", `example.com` links) instead of ShotSurvival's name and links, but the ranks, prices, rewards and menus are still the ones ShotSurvival used. Everything players see is configurable YAML, so set your server name and links first, then adjust the rest.
 
 ## What Is Included
 
@@ -96,7 +96,7 @@ gradle :shotzok-core:clean :shotzok-core:test :shotzok-core:build
 The resulting JAR is:
 
 ```text
-shotzok-core/build/libs/shotzok-core-1.0.0.jar
+shotzok-core/build/libs/shotzok-core-<version>.jar
 ```
 
 Run only the tests with:
@@ -115,7 +115,7 @@ PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force "test-server/plugins" | Out-Null
-Copy-Item -LiteralPath "shotzok-core/build/libs/shotzok-core-1.0.0.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
+Copy-Item -Path "shotzok-core/build/libs/shotzok-core-*.jar" -Destination "test-server/plugins/ShotzokCore.jar" -Force
 Set-Location "test-server"
 .\start-server.ps1
 ```
@@ -124,7 +124,7 @@ Bash (the launch scripts themselves are for Windows):
 
 ```bash
 mkdir -p test-server/plugins
-cp shotzok-core/build/libs/shotzok-core-1.0.0.jar test-server/plugins/ShotzokCore.jar
+cp shotzok-core/build/libs/shotzok-core-*.jar test-server/plugins/ShotzokCore.jar
 ```
 
 Join at `localhost:25565`. Shut the server down with the normal `stop` command so cached progression is flushed.

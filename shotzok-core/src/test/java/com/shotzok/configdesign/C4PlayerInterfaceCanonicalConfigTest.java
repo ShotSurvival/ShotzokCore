@@ -1,5 +1,6 @@
 package com.shotzok.configdesign;
 
+import static com.shotzok.configdesign.NeutralDefaults.forwardPort;
 import static com.shotzok.configdesign.C1ConfigTestSupport.leaves;
 import static com.shotzok.configdesign.C1ConfigTestSupport.parse;
 import static com.shotzok.configdesign.C1ConfigTestSupport.productionTemplate;
@@ -67,7 +68,7 @@ class C4PlayerInterfaceCanonicalConfigTest {
                     .startsWith("# ============================================================\n"
                             + "# SHOTZOKCORE - "), name);
 
-            YamlConfiguration expected = parse("C4 source " + name, source);
+            YamlConfiguration expected = parse("C4 source " + name, forwardPort(name, source));
             normalizeNoLore(expected);
             YamlConfiguration canonical = parse(
                     "C4 canonical " + name, production);
@@ -87,8 +88,8 @@ class C4PlayerInterfaceCanonicalConfigTest {
     @Test
     void settingsCategoriesLabelsDefaultsAndScoreboardRemainExact()
             throws Exception {
-        YamlConfiguration source = parse("C4 settings source", source(
-                "settings.yml"));
+        YamlConfiguration source = parse("C4 settings source", forwardPort("settings.yml", source(
+                "settings.yml")));
         YamlConfiguration canonical = parse("C4 settings", productionTemplate(
                 "settings.yml"));
         canonicalizePostC4Settings(source);

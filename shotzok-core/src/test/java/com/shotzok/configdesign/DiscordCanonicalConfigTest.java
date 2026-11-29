@@ -11,10 +11,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class DiscordCanonicalConfigTest {
     @Test void shippedDiscordConfigMatchesItsImmutableSourceAndSafeDefaults() throws Exception {
         byte[] resource = Files.readAllBytes(Path.of("src/main/resources/discord.yml"));
-        assertEquals("A444C6FA8B715662C218DB68CC06E117CE410097C3303852523A710FEF3A0B68", HexFormat.of().withUpperCase().formatHex(MessageDigest.getInstance("SHA-256").digest(resource)));
+        assertEquals("50D1AFE414978FE42C6426746D90A5B9542EE0D80E76A16E6ECC153FBCDA563E", HexFormat.of().withUpperCase().formatHex(MessageDigest.getInstance("SHA-256").digest(resource)));
         assertArrayEquals(resource, Files.readAllBytes(Path.of("../production-configs/discord.yml")));
         try (var input = new GZIPInputStream(Files.newInputStream(Path.of("src/test/resources/config-design/discord/source/discord.yml.gz")))) {
-            assertArrayEquals(resource, input.readAllBytes());
+            assertArrayEquals(resource, NeutralDefaults.forwardPort("discord.yml", input.readAllBytes()));
         }
         DiscordConfig config = DiscordConfig.load(Path.of("src/main/resources/discord.yml"));
         assertFalse(config.enabled()); assertTrue(config.guild().isEmpty()); assertTrue(config.roles().isEmpty());

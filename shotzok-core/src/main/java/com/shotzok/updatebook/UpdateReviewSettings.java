@@ -128,7 +128,7 @@ public record UpdateReviewSettings(
                 "Update review - %edition%",
                 "Player",
                 "Rating",
-                "ShotSurvival update reviews",
+                "Update reviews",
                 "https://mc-heads.net/avatar/%uuid%/64",
                 Map.of(0, 0x5865F2, 1, 0xE74C3C, 2, 0xE67E22, 3, 0xF1C40F,
                         4, 0x9ACD32, 5, 0x2ECC71));

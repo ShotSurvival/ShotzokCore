@@ -178,7 +178,7 @@ reviews:
     title: "Update review - %edition%"
     player-label: "Player"
     rating-label: "Rating"
-    footer: "ShotSurvival update reviews"
+    footer: "Update reviews"
     avatar-url: "https://mc-heads.net/avatar/%uuid%/64"
     colours:
       no-rating: "#5865F2"
@@ -196,7 +196,7 @@ reviews:
 # about 14 short lines; the book does not scroll. Max 1024 visible characters.
 book:
   title: "What's New"
-  author: "ShotSurvival"
+  author: "Your Server"
   pages:
     - - "&1&lWhat's New"
       - "&8Edition %edition%"

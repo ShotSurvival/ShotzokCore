@@ -32,7 +32,7 @@ class UpdateBookRendererTest {
         Book book = UpdateBookRenderer.book(settings, PLACEHOLDERS);
 
         assertEquals("What's New", PLAIN.serialize(book.title()));
-        assertEquals("ShotSurvival", PLAIN.serialize(book.author()));
+        assertEquals("Your Server", PLAIN.serialize(book.author()));
         assertEquals(2, book.pages().size());
         String first = PLAIN.serialize(book.pages().getFirst());
         assertEquals("What's New\nEdition 2026-09-27\n\nWelcome back, <red>Steve&c!\n\n"

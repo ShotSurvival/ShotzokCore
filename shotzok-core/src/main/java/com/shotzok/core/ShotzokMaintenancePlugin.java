@@ -119,7 +119,7 @@ public final class ShotzokMaintenancePlugin implements Listener {
         if (!enabled() || !config.getBoolean("motd.enabled", true)) {
             return;
         }
-        event.motd(legacy(config.getString("motd.line-1", "&b&lShotSurvival") + "\n" + config.getString("motd.line-2", "&cmaintenance")));
+        event.motd(legacy(config.getString("motd.line-1", "&b&lYour Server") + "\n" + config.getString("motd.line-2", "&cmaintenance")));
     }
 
     private void setEnabled(CommandSender sender, boolean enabled) {

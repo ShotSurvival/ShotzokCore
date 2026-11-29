@@ -675,8 +675,8 @@ menus:
         enabled: true
         slot: 16
         material: REDSTONE_TORCH
-        name: "&cShotzok Stream"
-        message: "&#FF00BE[SHOTZOK IS LIVE] &fhttps://www.youtube.com/@shotzok/live"
+        name: "&cStream Live"
+        message: "&#FF00BE[WE ARE LIVE] &fhttps://www.youtube.com/@YourChannel/live"
         lore: []
     back:
       enabled: true

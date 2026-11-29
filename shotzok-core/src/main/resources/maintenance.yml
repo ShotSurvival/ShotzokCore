@@ -30,14 +30,14 @@ allowed-player-names: {}
 # ------------------------------------------------------------
 motd:
   enabled: true
-  line-1: "&b&lShotSurvival"
+  line-1: "&b&lYour Server"
   line-2: "&c&omaintenance"
 
 # ------------------------------------------------------------
 # MESSAGES
 # ------------------------------------------------------------
 messages:
-  prefix: "&9[Shot Survival] "
+  prefix: "&9[Server] "
   no-permission: "&cYou do not have permission to use this"
   player-only: "&cOnly players can use this command"
   reloaded: "&aMaintenance config reloaded"
@@ -57,11 +57,11 @@ messages:
   list-empty: "&7No players are on the maintenance bypass list"
   list-header: "&7Maintenance bypass players: &f%players%"
   join-denied:
-    - "&cShotSurvival is now in maintenance"
+    - "&cThe server is now in maintenance"
     - ""
     - "&7Please try again soon"
   kick:
-    - "&cShotSurvival is now in maintenance"
+    - "&cThe server is now in maintenance"
     - ""
     - "&7Please try again soon, we'll be back soon"
   broadcast-enabled: "&aMaintenance mode is now enabled"

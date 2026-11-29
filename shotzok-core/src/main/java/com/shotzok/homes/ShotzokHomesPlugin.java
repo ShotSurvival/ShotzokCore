@@ -250,7 +250,7 @@ public final class ShotzokHomesPlugin implements Listener {
     }
 
     public void sendLockedHomeUpsell(Player player) {
-        String storeLink = getConfig().getString("locked-homes.store-link", "https://store.shotsurvival.com");
+        String storeLink = getConfig().getString("locked-homes.store-link", "https://example.com/store");
         Map<String, String> replacements = Map.of(
                 "store_link", storeLink,
                 "storelink", storeLink

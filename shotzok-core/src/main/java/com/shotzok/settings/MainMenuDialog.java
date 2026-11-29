@@ -22,7 +22,7 @@ public final class MainMenuDialog {
 
     public void open(Player player) {
         player.showDialog(Dialog.create(factory -> factory.empty()
-                .base(DialogBase.builder(Text.legacy(plugin.getConfig().getString("main-menu.title", "&6ShotSurvival")))
+                .base(DialogBase.builder(Text.legacy(plugin.getConfig().getString("main-menu.title", "&6Your Server")))
                         .canCloseWithEscape(true)
                         .pause(false)
                         .afterAction(DialogBase.DialogAfterAction.CLOSE)

@@ -24,7 +24,7 @@ messages:
 # Example link: url, chat lines, hover text, actionbar text, and one sound.
 links:
   store:
-    url: "https://store.shotsurvival.net"
+    url: "https://example.com/store"
     chat:
       - "&aStore: &7%url%"
     hover: "&fClick to open the store"
@@ -35,7 +35,7 @@ links:
       volume: 0.8
       pitch: 1.2
   discord:
-    url: "https://discord.gg/Xwd34CNwQj"
+    url: "https://discord.gg/your-invite"
     chat:
       - "&9Discord: &7%url%"
     hover: "&fClick to open the Discord"
@@ -46,7 +46,7 @@ links:
       volume: 0.8
       pitch: 1.2
   website:
-    url: "https://www.shotsurvival.net"
+    url: "https://example.com"
     chat:
       - "&bWebsite: &7%url%"
     hover: "&fClick to open the website"

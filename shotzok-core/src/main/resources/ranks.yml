@@ -44,7 +44,7 @@ menu:
       name: "&#FF005B&lCreator"
       command: "creator"
       lore:
-        - "&7Create content for ShotSurvival"
+        - "&7Create content for the server"
         - "&7and unlock the Creator rank"
         - "&7"
         - "&7Click to view requirements"
@@ -87,7 +87,7 @@ creator-menu:
       name: "&fNotices"
       lore:
         - "&7- The content must be focused on"
-        - "&7ShotSurvival"
+        - "&7this server"
         - "&7- The server IP must shown at"
         - "&7  some point on screen or included"
         - "&7  in the description"

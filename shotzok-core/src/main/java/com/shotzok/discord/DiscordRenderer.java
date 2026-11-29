@@ -17,7 +17,7 @@ final class DiscordRenderer {
         String root = "embeds." + kind;
         String title = clip(render(config.text(root + ".title"), values), 256);
         String description = clip(render(config.text(root + ".description"), values), 3000);
-        var builder = new EmbedBuilder().setTitle(title.isBlank() ? "ShotSurvival" : title)
+        var builder = new EmbedBuilder().setTitle(title.isBlank() ? "Server" : title)
                 .setColor(config.colour("style.colour")).setTimestamp(Instant.now());
         if (!description.isBlank()) builder.setDescription(description);
         String footer = clip(render(config.text("style.footer"), values), 256);
